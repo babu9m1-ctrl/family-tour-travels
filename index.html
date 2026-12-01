@@ -160,12 +160,22 @@ $('loginForm').addEventListener('submit',async e=>{
  await claimThenVerify();
 });
 $('signupBtn').addEventListener('click',async()=>{
+ const button=$('signupBtn');
  const password=$('adminPassword').value;
- if(password.length<8){notice('authNotice','অ্যাকাউন্ট তৈরির আগে কমপক্ষে ৮ অক্ষরের একটি পাসওয়ার্ড লিখুন।','err');return;}
- const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password});
- if(error){notice('authNotice','অ্যাকাউন্ট তৈরি হয়নি: '+error.message,'err');return;}
- if(data.session){await claimThenVerify();}
- else{notice('authNotice','অ্যাকাউন্টের অনুরোধ তৈরি হয়েছে। babu9m1@gmail.com ইমেইলে Supabase-এর ভেরিফিকেশন মেইল দেখুন। ভেরিফাই করার পর এই পেজে ফিরে লগইন করুন।','ok');}
+ if(password.length<8){notice('authNotice','আগে পাসওয়ার্ড ঘরে কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড লিখুন।','err');$('adminPassword').focus();return;}
+ button.disabled=true;button.textContent='অ্যাকাউন্ট তৈরি হচ্ছে...';
+ notice('authNotice','Supabase-এর সঙ্গে সংযোগ করা হচ্ছে...','ok');
+ try{
+  const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password});
+  if(error){notice('authNotice','অ্যাকাউন্ট তৈরি হয়নি: '+error.message,'err');return;}
+  if(data.session){await claimThenVerify();}
+  else{notice('authNotice','অ্যাকাউন্ট তৈরির অনুরোধ হয়েছে। babu9m1@gmail.com ইমেইলে ভেরিফিকেশন মেইল দেখুন। ভেরিফাই করার পর এই পেজে ফিরে লগইন করুন।','ok');}
+ }catch(err){
+  console.error('Admin signup error:',err);
+  notice('authNotice','সংযোগে সমস্যা হয়েছে: '+(err?.message||'ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।'),'err');
+ }finally{
+  button.disabled=false;button.textContent='প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি';
+ }
 });
 $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
 async function loadBookings(){
