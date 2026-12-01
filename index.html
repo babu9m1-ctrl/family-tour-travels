@@ -100,12 +100,34 @@ label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{widt
 </section>
 </main>
 <footer><p>© 2026 <span id="footerName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</span></p><p>ধন্যবাদ আমাদের সাথে থাকার জন্য</p><a href="#home">উপরে ফিরে যান</a></footer>
+<script>
+/* Show a visible message if the Supabase module cannot start. */
+(function(){
+  function report(message){
+    var box=document.getElementById('authNotice');
+    if(box){box.textContent=message;box.className='notice err';}
+  }
+  window.addEventListener('error',function(e){
+    if(e && e.message) report('অ্যাডমিন সিস্টেম চালু হয়নি: '+e.message+'। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।');
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    var reason=e && e.reason;
+    report('অ্যাডমিন সিস্টেমে সংযোগ সমস্যা: '+(reason && reason.message ? reason.message : 'অজানা সমস্যা'));
+  });
+  window.setTimeout(function(){
+    if(!window.__familyAppReady){
+      report('অ্যাডমিন সিস্টেমের প্রয়োজনীয় ফাইল লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি রিফ্রেশ করুন।');
+    }
+  },7000);
+})();
+</script>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL = 'https://kjrdvxnssrqvlbjmwvag.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j';
 const ADMIN_EMAIL = 'babu9m1@gmail.com';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+window.__familyAppReady = true;
 const $ = id => document.getElementById(id);
 const defaults = {business_name:'ফ্যামিলি ট্যুর এন্ড ট্রাভেলস',tagline:'আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী',phone:'01708000018',whatsapp:'01708000018',address:'নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।',facebook_url:'https://www.facebook.com/share/1AkRxurPgU/'};
 let currentSettings = {...defaults};
