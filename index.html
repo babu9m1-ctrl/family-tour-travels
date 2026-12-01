@@ -142,7 +142,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 }
 
 
-.top-clock{max-width:1180px;margin:16px auto 20px;padding:14px 22px;text-align:center;border:1px solid #d8e9e8;border-radius:18px;background:linear-gradient(120deg,#f2fbfa,#fff 55%,#f7f4e9);box-shadow:0 8px 24px #173b4b12;position:relative;z-index:2}.top-clock-label{font-size:13px;font-weight:800;letter-spacing:.5px;color:var(--navy);margin-bottom:3px}#clockTime{font-size:clamp(27px,5vw,38px);font-weight:900;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.2}#clockDate{color:var(--muted);font-size:13px;font-weight:650;margin:4px 0 0}@media(max-width:600px){.top-clock{margin:10px 12px 14px;padding:11px 14px;border-radius:14px}}
+.top-clock{position:relative;z-index:1;margin:14px 0 0;padding:10px 16px;text-align:left;display:inline-block;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;box-shadow:0 8px 24px #061c2a25}.top-clock-label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#ffe09a;margin-bottom:3px}header #clockTime{font-size:clamp(25px,4vw,34px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}header #clockDate{color:#d8f1ef;font-size:13px;font-weight:650;margin:4px 0 0}@media(max-width:600px){.top-clock{margin-top:11px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -150,11 +150,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
 <p id="tagline">আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
+<div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p></div>
 </header>
 <nav>
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#team">আমাদের টিম</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
-<section class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p></section>
 <div class="hero" id="home">
 <p style="font-weight:800;letter-spacing:1px;color:#ffe09a;margin-bottom:10px">✦ FAMILY TOUR &amp; TRAVELS ✦</p><h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
 <p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
