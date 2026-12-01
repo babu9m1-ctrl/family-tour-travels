@@ -402,6 +402,108 @@ form button{background:linear-gradient(110deg,#087f8c,#0b4565);border-radius:999
 }
 @media(prefers-reduced-motion:reduce){.scene-plane,.scene-car,.scene-train{animation:none!important}}
 
+
+/* THEME 01 — Sky Blue & Sunshine Yellow: Family Tour and Travels */
+:root{
+ --ink:#102d50;--muted:#5e7897;--navy:#073b78;--teal:#0879c9;
+ --gold:#ffd21f;--paper:#f2f8ff;--line:#d9e9f8;--white:#fff;
+}
+body{
+ color:var(--ink);
+ background:linear-gradient(180deg,#eaf5ff 0%,#f8fbff 45%,#edf6ff 100%);
+}
+header{
+ min-height:150px;
+ background:linear-gradient(112deg,#052d68 0%,#0759ad 58%,#12a4dc 100%);
+ box-shadow:0 12px 34px #063a7540;
+}
+header:before{border-color:#ffffff45;box-shadow:0 0 0 38px #ffffff12,0 0 0 78px #ffffff0b}
+header:after{background:#ffd21f45;box-shadow:0 0 50px #ffd21f44}
+header h1{color:#fff;text-shadow:0 3px 18px #001b4d80}
+header p{color:#e7f6ff}
+header .top-clock{background:#ffffff18;border-color:#ffffff55;backdrop-filter:blur(10px)}
+header .top-clock-label{color:#ffe36c}
+header #clockTime{color:#fff}
+nav{
+ justify-content:center;background:#ffffffef;border-bottom:2px solid #ffd21f;
+ box-shadow:0 8px 28px #06417a18;
+}
+nav a{color:#123f75;font-weight:800}
+nav a:hover,nav a:focus{background:#fff3b8;color:#064b9b}
+.hero{
+ min-height:540px;
+ background:
+  linear-gradient(90deg,#052b62f2 0%,#0758a9d9 48%,#0879c94d 100%),
+  url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=90") center 48%/cover no-repeat;
+ border-bottom:7px solid #ffd21f;
+}
+.hero:before{
+ background:
+  radial-gradient(circle at 82% 18%,#fff4a866 0 7%,transparent 22%),
+  radial-gradient(ellipse at 75% 100%,#62d7ff55,transparent 40%),
+  linear-gradient(120deg,#052b6215,transparent 65%);
+ animation:sky-cloud-glow 9s ease-in-out infinite alternate;
+}
+.hero:after{
+ content:"✈️";right:7%;top:16%;width:auto;height:auto;
+ background:none;font-size:clamp(68px,10vw,126px);
+ filter:drop-shadow(0 12px 12px #062d5b55);
+ animation:sky-plane-loop 13s ease-in-out infinite;
+}
+.hero h2{color:#fff;font-weight:950;text-shadow:0 4px 24px #001c48a6}
+.hero>p:first-child{color:#ffe36c!important;border:1px solid #ffffff66;background:#ffffff18;border-radius:30px;padding:8px 15px;backdrop-filter:blur(8px)}
+.hero p{color:#eff9ff;text-shadow:0 2px 12px #00234d77}
+.btn{
+ color:#092e5b;background:linear-gradient(110deg,#ffe66d,#ffc400);
+ border:1px solid #fff1a6;border-radius:999px;font-weight:900;
+ box-shadow:0 11px 28px #001d4c55;
+}
+.btn.secondary{color:#fff;background:#ffffff1c;border:1px solid #ffffffb8}
+main{max-width:1180px}
+section{
+ border:1px solid #dceafa;border-radius:24px;
+ background:linear-gradient(145deg,#fff 0%,#f7fbff 100%);
+ box-shadow:0 15px 42px #104b8210;
+}
+section>h2{color:#073b78}
+section>h2:before{background:linear-gradient(#087bd0,#ffd21f)}
+.feature,.team-card,.package-card,.gallery-card,.review-card{
+ border-color:#dceafa;background:linear-gradient(145deg,#fff,#f0f8ff);
+ box-shadow:0 10px 28px #104b8212;
+}
+.feature b,.destination strong,.team-card h3{color:#0757a4}
+.destination{border-color:#d8e9f8;background:#fff;box-shadow:0 12px 30px #104b8217}
+.destination .destination-copy{background:linear-gradient(180deg,#fff,#f2f8ff)}
+.info{border-color:#cde5fb;background:linear-gradient(110deg,#eaf6ff,#fff9dc)}
+input,select,textarea{border-color:#cbdff2;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#1689d2;box-shadow:0 0 0 4px #1689d21c}
+form button{background:linear-gradient(110deg,#087bd0,#064b9b);border-radius:999px}
+.ticket-banner{box-shadow:0 12px 28px #073b7828}
+.bus-banner{background:linear-gradient(125deg,#0755a5,#0c9bd0)}
+.air-banner{background:linear-gradient(125deg,#063b82,#168cce)}
+.train-banner{background:linear-gradient(125deg,#0a5278,#0d9d9a)}
+.site-footer,footer{background:linear-gradient(120deg,#052b62,#0759a8 62%,#078bc5)}
+.site-footer h3{color:#ffe36c}
+.footer-contact-item{border-color:#ffffff42;background:#ffffff12}
+#clockTime{color:#087bd0}
+@keyframes sky-cloud-glow{from{opacity:.65;transform:scale(1)}to{opacity:1;transform:scale(1.07)}}
+@keyframes sky-plane-loop{
+ 0%{transform:translate3d(0,0,0) rotate(-7deg)}
+ 45%{transform:translate3d(-34px,-17px,0) rotate(-2deg)}
+ 100%{transform:translate3d(8px,5px,0) rotate(-7deg)}
+}
+@keyframes sky-sunshine{0%,100%{filter:drop-shadow(0 0 0 #ffd21f00)}50%{filter:drop-shadow(0 0 12px #ffd21f88)}}
+@media(prefers-reduced-motion:no-preference){
+ header h1{animation:sky-sunshine 5s ease-in-out infinite}
+ section>h2:before{animation:sky-sunshine 4s ease-in-out infinite}
+ .btn{animation:sky-sunshine 7s ease-in-out infinite}
+}
+@media(max-width:700px){
+ header{min-height:0}
+ .hero{min-height:470px;background-position:58% center}
+ .hero:after{right:4%;top:10%;font-size:72px;opacity:.85}
+}
+
 </style>
 </head>
 <body>
