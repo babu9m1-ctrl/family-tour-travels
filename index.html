@@ -1,143 +1,197 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ফ্যামিলি ট্যুর এন্ড ট্রাভেলস — আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী।">
 <title>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f8fc;color:#222;line-height:1.6}
-header{background:#073b70;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0}
-nav{background:#052b50;text-align:center;padding:12px}
-nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#0878c9,#073b70);color:white;text-align:center;padding:55px 15px}
-.hero h2{font-size:28px;margin:0 0 10px}
-.btn{display:inline-block;background:#ffb900;color:#222;padding:11px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px 4px}
-section{max-width:900px;margin:22px auto;padding:22px;background:white;border-radius:12px;box-shadow:0 2px 10px #0001}
-h2{color:#073b70}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #bbb;border-radius:6px;font-size:16px}
-button{background:#0878c9;color:white;border:0;padding:13px 22px;border-radius:7px;font-size:17px;cursor:pointer;width:100%}
-.info{background:#eaf5ff;padding:14px;border-radius:8px}
-#clockTime{font-size:25px;font-weight:bold;color:#0878c9}
-iframe{width:100%;height:300px;border:0;border-radius:8px}
-footer{background:#052b50;color:white;text-align:center;padding:20px}
+:root{--navy:#082f55;--blue:#0879c9;--gold:#f5b82e;--ink:#172b3c;--muted:#617386;--paper:#f3f7fb;--line:#dce6ef;--green:#137b52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#062747,#0b5791);color:#fff;text-align:center;padding:30px 16px}header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:5px 0;color:#e6f2ff}
+nav{position:sticky;top:0;z-index:5;background:#052744;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:11px}nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:7px}nav a:hover{background:#ffffff20}
+.hero{padding:64px 16px;text-align:center;color:white;background:linear-gradient(120deg,#0879c9,#06345f)}.hero h2{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.hero p{margin:0 auto 18px;max-width:650px;color:#e8f5ff}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:11px 18px;font-weight:800;background:var(--gold);color:#182535;margin:5px;cursor:pointer}.btn.secondary{background:#fff;color:var(--navy)}main{max-width:1040px;margin:24px auto;padding:0 14px}section{background:#fff;margin:18px 0;padding:clamp(18px,4vw,28px);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 22px #173d5b0b}h2{color:var(--navy);margin:0 0 12px}.info{background:#edf6ff;border-radius:10px;padding:12px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.feature{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.feature b{color:var(--navy)}
+label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #c7d4e0;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #8cc8f5;border-color:var(--blue)}button{font:inherit}form button{width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:9px;padding:13px;font-weight:800;cursor:pointer}form button:hover{background:var(--navy)}.hint{font-size:14px;color:var(--muted)}.notice{padding:12px;border-radius:9px;margin-top:12px;display:none}.notice.ok{display:block;background:#e8f7ef;color:#145b3e}.notice.err{display:block;background:#fff0ef;color:#9a2d27}#clockTime{font-size:30px;font-weight:800;color:var(--blue)}iframe{width:100%;height:280px;border:0;border-radius:10px}
+#adminPanel{display:none}#adminPanel.active{display:block}.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.admin-toolbar button{width:auto;background:#eaf2f9;color:var(--navy);padding:9px 14px;border:0;border-radius:8px;cursor:pointer}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf5fb;color:var(--navy)}td select{min-width:120px;padding:7px}footer{text-align:center;background:#052744;color:#fff;padding:24px 14px;margin-top:30px}footer a{color:#ffe09a}
+@media(max-width:520px){nav{gap:2px}nav a{font-size:14px;padding:6px}.hero{padding:48px 14px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
-<p>আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
+<h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
+<p id="tagline">আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
 </header>
-
 <nav>
-<a href="#home">হোম</a>
-<a href="#about">আমাদের সম্পর্কে</a>
-<a href="#booking">বুকিং</a>
-<a href="#contact">যোগাযোগ</a>
+<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
-
 <div class="hero" id="home">
 <h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
-<p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন</p>
+<p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
 <a class="btn" href="#booking">বুকিং করুন</a>
-<a class="btn" href="https://wa.me/8801708000018">WhatsApp</a>
+<a class="btn secondary" id="heroWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp</a>
 </div>
-
+<main>
 <section id="about">
 <h2>আমাদের সম্পর্কে</h2>
 <p>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস-এ আপনাকে স্বাগতম। আপনার ভ্রমণকে সহজ, সুন্দর ও আনন্দময় করতে আমরা পাশে আছি।</p>
-<div class="info">
-<p><b>ঠিকানা:</b> নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</p>
-<p><b>মোবাইল:</b> 01708000018</p>
+<div class="grid">
+<div class="feature"><b>নিরাপদ ভ্রমণ</b><br>পরিকল্পিত ও স্বাচ্ছন্দ্যময় ভ্রমণ সেবায় আমাদের সঙ্গে থাকুন।</div>
+<div class="feature"><b>সহজ বুকিং</b><br>ফর্ম পূরণ করে আপনার ভ্রমণের অনুরোধ পাঠান।</div>
+<div class="feature"><b>সরাসরি যোগাযোগ</b><br>ফোন বা WhatsApp-এ আমাদের সঙ্গে কথা বলুন।</div>
 </div>
+<div class="info" style="margin-top:16px"><p><b>ঠিকানা:</b> <span id="addressText">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</span></p><p><b>মোবাইল:</b> <a id="phoneLink" href="tel:01708000018">01708000018</a></p></div>
 </section>
-
 <section>
-<h2>বর্তমান সময় ও তারিখ</h2>
-<p id="clockDate"></p>
-<div id="clockTime"></div>
+<h2>বর্তমান সময় ও তারিখ</h2><p id="clockDate"></p><div id="clockTime"></div>
 </section>
-
 <section id="booking">
 <h2>অনলাইন বুকিং অনুরোধ</h2>
 <form id="bookingForm">
-<label>আপনার নাম</label>
-<input type="text" id="customerName" required placeholder="আপনার নাম লিখুন">
-
-<label>মোবাইল নম্বর</label>
-<input type="tel" id="customerPhone" required placeholder="মোবাইল নম্বর লিখুন">
-
-<label>কোথা থেকে যাবেন?</label>
-<input type="text" id="fromPlace" required placeholder="যাত্রা শুরুর স্থান">
-
-<label>কোথায় যাবেন?</label>
-<input type="text" id="toPlace" required placeholder="গন্তব্য">
-
-<label>ভ্রমণের তারিখ</label>
-<input type="date" id="travelDate" required>
-
-<label>যাত্রীর সংখ্যা</label>
-<select id="passengers">
-<option>১ জন</option>
-<option>২ জন</option>
-<option>৩ জন</option>
-<option>৪ জন</option>
-<option>৫ জন</option>
-<option>৬ জন</option>
-<option>৭ জন বা বেশি</option>
-</select>
-
-<label>অতিরিক্ত তথ্য</label>
-<textarea id="extraInfo" rows="3" placeholder="আপনার প্রয়োজন লিখুন"></textarea>
-
-<button type="submit">WhatsApp-এ বুকিং পাঠান</button>
+<label for="customerName">আপনার নাম</label><input id="customerName" required maxlength="120" placeholder="আপনার নাম লিখুন">
+<label for="customerPhone">মোবাইল নম্বর</label><input id="customerPhone" type="tel" required maxlength="30" placeholder="মোবাইল নম্বর লিখুন">
+<label for="fromPlace">কোথা থেকে যাবেন?</label><input id="fromPlace" required maxlength="120" placeholder="যাত্রা শুরুর স্থান">
+<label for="toPlace">কোথায় যাবেন?</label><input id="toPlace" required maxlength="120" placeholder="গন্তব্য">
+<label for="travelDate">ভ্রমণের তারিখ</label><input id="travelDate" type="date" required>
+<label for="passengers">যাত্রীর সংখ্যা</label><select id="passengers"><option value="1">১ জন</option><option value="2">২ জন</option><option value="3">৩ জন</option><option value="4">৪ জন</option><option value="5">৫ জন</option><option value="6">৬ জন</option><option value="7">৭ জন বা বেশি</option></select>
+<label for="extraInfo">অতিরিক্ত তথ্য</label><textarea id="extraInfo" rows="3" maxlength="1000" placeholder="আপনার প্রয়োজন লিখুন"></textarea>
+<button id="bookingSubmit" type="submit">বুকিং অনুরোধ জমা দিন</button>
+<div id="bookingNotice" class="notice" role="status" aria-live="polite"></div>
 </form>
-<p>বুকিং অনুরোধ পাঠানোর পর WhatsApp-এ মেসেজটি Send করতে হবে।</p>
+<p class="hint">আপনার অনুরোধ ওয়েবসাইটে সংরক্ষিত হবে। বুকিং নিশ্চিত করতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
 </section>
-
 <section id="contact">
 <h2>যোগাযোগ করুন</h2>
-<p><b>মোবাইল:</b> 01708000018</p>
-<p><b>WhatsApp:</b> 01708000018</p>
-<a class="btn" href="https://wa.me/8801708000018">WhatsApp-এ যোগাযোগ</a>
-<a class="btn" href="https://www.facebook.com/share/1AkRxurPgU/" target="_blank">Facebook পেজ</a>
+<p><b>মোবাইল:</b> <span id="phoneText">01708000018</span></p>
+<p><b>WhatsApp:</b> <span id="whatsappText">01708000018</span></p>
+<a class="btn" id="contactWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
+<a class="btn" id="facebookLink" href="https://www.facebook.com/share/1AkRxurPgU/" target="_blank" rel="noopener">Facebook পেজ</a>
 <h3>আমাদের ঠিকানা</h3>
-<iframe src="https://maps.google.com/maps?q=Noymail%20Shajahanpur%20Bogura%20Bangladesh&output=embed" loading="lazy"></iframe>
+<iframe id="mapFrame" src="https://maps.google.com/maps?q=Noymail%20Shajahanpur%20Bogura%20Bangladesh&output=embed" loading="lazy" title="আমাদের ঠিকানার মানচিত্র"></iframe>
 </section>
-
-<footer>
-<p>© 2026 ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</p>
-<p>ধন্যবাদ আমাদের সাথে থাকার জন্য</p>
-</footer>
-
-<script>
-function updateClock(){
-const now=new Date();
-document.getElementById("clockDate").textContent=now.toLocaleDateString("bn-BD",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-document.getElementById("clockTime").textContent=now.toLocaleTimeString("bn-BD");
+<section id="adminPanel">
+<div class="admin-toolbar"><h2 style="margin:0">অ্যাডমিন প্যানেল</h2><button id="logoutBtn" type="button" style="display:none">লগআউট</button></div>
+<div id="loginArea">
+<p>শুধুমাত্র অনুমোদিত অ্যাডমিন এখানে প্রবেশ করতে পারবেন।</p>
+<form id="loginForm">
+<label for="adminEmail">অ্যাডমিন ইমেইল</label><input id="adminEmail" type="email" value="babu9m1@gmail.com" readonly>
+<label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
+<button type="submit">লগইন করুন</button>
+</form>
+<p class="hint">প্রথমবার হলে নিচের বোতাম দিয়ে এই ইমেইলে অ্যাডমিন অ্যাকাউন্ট তৈরি করুন। ইমেইলে ভেরিফিকেশন এলে সেটি সম্পন্ন করে লগইন করুন।</p>
+<button class="btn" id="signupBtn" type="button">প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি</button>
+<div id="authNotice" class="notice" role="status" aria-live="polite"></div>
+</div>
+<div id="dashboard" style="display:none">
+<div class="info"><b>অ্যাডমিন হিসেবে প্রবেশ করেছেন।</b> এখান থেকে বুকিং দেখুন এবং ওয়েবসাইটের তথ্য পরিবর্তন করুন।</div>
+<h3>বুকিং অনুরোধ</h3><div id="bookingsMessage" class="hint">লোড হচ্ছে...</div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>গ্রাহক</th><th>যাত্রা</th><th>যাত্রী</th><th>অবস্থা</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+<h3 style="margin-top:26px">ওয়েবসাইটের তথ্য পরিবর্তন</h3>
+<form id="settingsForm">
+<label for="settingName">ব্যবসার নাম</label><input id="settingName" required maxlength="160">
+<label for="settingTagline">স্লোগান</label><input id="settingTagline" maxlength="250">
+<label for="settingPhone">মোবাইল নম্বর</label><input id="settingPhone" required maxlength="30">
+<label for="settingWhatsapp">WhatsApp নম্বর</label><input id="settingWhatsapp" required maxlength="30">
+<label for="settingAddress">ঠিকানা</label><input id="settingAddress" required maxlength="300">
+<label for="settingFacebook">Facebook লিংক</label><input id="settingFacebook" type="url">
+<button type="submit">তথ্য সংরক্ষণ করুন</button><div id="settingsNotice" class="notice" role="status" aria-live="polite"></div>
+</form>
+</div>
+</section>
+</main>
+<footer><p>© 2026 <span id="footerName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</span></p><p>ধন্যবাদ আমাদের সাথে থাকার জন্য</p><a href="#home">উপরে ফিরে যান</a></footer>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://kjrdvxnssrqvlbjmwvag.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j';
+const ADMIN_EMAIL = 'babu9m1@gmail.com';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const defaults = {business_name:'ফ্যামিলি ট্যুর এন্ড ট্রাভেলস',tagline:'আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী',phone:'01708000018',whatsapp:'01708000018',address:'নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।',facebook_url:'https://www.facebook.com/share/1AkRxurPgU/'};
+let currentSettings = {...defaults};
+function notice(id,msg,type){const el=$(id);el.textContent=msg;el.className='notice '+(type||'ok');}
+function digits(s){return String(s||'').replace(/\D/g,'');}
+function whatsappUrl(number){let n=digits(number);if(n.startsWith('0'))n='88'+n;return 'https://wa.me/'+n;}
+function applySettings(s){
+ currentSettings={...defaults,...(s||{})};
+ $('businessName').textContent=currentSettings.business_name;$('footerName').textContent=currentSettings.business_name;$('tagline').textContent=currentSettings.tagline;
+ $('addressText').textContent=currentSettings.address;$('phoneText').textContent=currentSettings.phone;$('whatsappText').textContent=currentSettings.whatsapp;
+ $('phoneLink').textContent=currentSettings.phone;$('phoneLink').href='tel:'+digits(currentSettings.phone);
+ $('heroWhatsapp').href=whatsappUrl(currentSettings.whatsapp);$('contactWhatsapp').href=whatsappUrl(currentSettings.whatsapp);
+ $('facebookLink').href=currentSettings.facebook_url||defaults.facebook_url;
+ const mapQuery=encodeURIComponent(currentSettings.address||defaults.address);
+ $('mapFrame').src='https://maps.google.com/maps?q='+mapQuery+'&output=embed';
 }
-updateClock();
-setInterval(updateClock,1000);
+async function loadSettings(){
+ const {data,error}=await supabase.from('site_settings').select('business_name,tagline,phone,whatsapp,address,facebook_url').eq('id',true).maybeSingle();
+ if(error){console.error('Settings read:',error.message);applySettings(defaults);return;}
+ applySettings(data||defaults);
+}
+function updateClock(){const now=new Date();$('clockDate').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('clockTime').textContent=now.toLocaleTimeString('bn-BD');}
+updateClock();setInterval(updateClock,1000);
+const today=new Date();$('travelDate').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+loadSettings();
 
-document.getElementById("bookingForm").addEventListener("submit",function(e){
-e.preventDefault();
-const message=
-"নতুন বুকিং অনুরোধ%0A"+
-"নাম: "+document.getElementById("customerName").value+"%0A"+
-"মোবাইল: "+document.getElementById("customerPhone").value+"%0A"+
-"যাত্রা শুরু: "+document.getElementById("fromPlace").value+"%0A"+
-"গন্তব্য: "+document.getElementById("toPlace").value+"%0A"+
-"তারিখ: "+document.getElementById("travelDate").value+"%0A"+
-"যাত্রী: "+document.getElementById("passengers").value+"%0A"+
-"অতিরিক্ত তথ্য: "+document.getElementById("extraInfo").value;
-window.open("https://wa.me/8801708000018?text="+encodeURIComponent(message),"_blank");
+$('bookingForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('bookingSubmit');button.disabled=true;button.textContent='জমা হচ্ছে...';
+ const payload={customer_name:$('customerName').value.trim(),customer_phone:$('customerPhone').value.trim(),from_place:$('fromPlace').value.trim(),to_place:$('toPlace').value.trim(),travel_date:$('travelDate').value,passengers:Number($('passengers').value),extra_info:$('extraInfo').value.trim()||null};
+ const {error}=await supabase.from('bookings').insert(payload);
+ button.disabled=false;button.textContent='বুকিং অনুরোধ জমা দিন';
+ if(error){console.error(error);notice('bookingNotice','দুঃখিত, অনুরোধ জমা হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।','err');return;}
+ notice('bookingNotice','আপনার বুকিং অনুরোধ সফলভাবে জমা হয়েছে। আমরা শিগগিরই আপনার সঙ্গে যোগাযোগ করব।','ok');
+ $('bookingForm').reset();$('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 });
-</script>
 
+function showLogin(){ $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');}
+function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');}
+async function verifyAdmin(){
+ const {data,error}=await supabase.rpc('is_site_admin');
+ if(error||data!==true){notice('authNotice','এই ইমেইলটি অ্যাডমিন হিসেবে অনুমোদিত নয়।','err');await supabase.auth.signOut();showLogin();return false;}
+ showDashboard();await loadBookings();fillSettingsForm();return true;
+}
+async function claimThenVerify(){
+ await supabase.rpc('claim_initial_admin');
+ return await verifyAdmin();
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const password=$('adminPassword').value;
+ const {error}=await supabase.auth.signInWithPassword({email:ADMIN_EMAIL,password});
+ if(error){notice('authNotice','লগইন হয়নি: '+error.message,'err');return;}
+ await claimThenVerify();
+});
+$('signupBtn').addEventListener('click',async()=>{
+ const password=$('adminPassword').value;
+ if(password.length<8){notice('authNotice','অ্যাকাউন্ট তৈরির আগে কমপক্ষে ৮ অক্ষরের একটি পাসওয়ার্ড লিখুন।','err');return;}
+ const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password});
+ if(error){notice('authNotice','অ্যাকাউন্ট তৈরি হয়নি: '+error.message,'err');return;}
+ if(data.session){await claimThenVerify();}
+ else{notice('authNotice','অ্যাকাউন্টের অনুরোধ তৈরি হয়েছে। babu9m1@gmail.com ইমেইলে Supabase-এর ভেরিফিকেশন মেইল দেখুন। ভেরিফাই করার পর এই পেজে ফিরে লগইন করুন।','ok');}
+});
+$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
+async function loadBookings(){
+ $('bookingsMessage').textContent='বুকিং লোড হচ্ছে...';
+ const {data,error}=await supabase.from('bookings').select('id,customer_name,customer_phone,from_place,to_place,travel_date,passengers,extra_info,status,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){$('bookingsMessage').textContent='বুকিং লোড করা যায়নি।';return;}
+ $('bookingsMessage').textContent=data.length?'মোট '+data.length+'টি সাম্প্রতিক বুকিং':'এখনও কোনো বুকিং আসেনি।';
+ const tbody=$('bookingRows');tbody.replaceChildren();
+ data.forEach(b=>{
+  const tr=document.createElement('tr');
+  const date=document.createElement('td');date.textContent=b.travel_date||'—';tr.append(date);
+  const customer=document.createElement('td');customer.textContent=b.customer_name+' | '+b.customer_phone+(b.extra_info?' | '+b.extra_info:'');tr.append(customer);
+  const route=document.createElement('td');route.textContent=(b.from_place||'—')+' → '+(b.to_place||'—');tr.append(route);
+  const people=document.createElement('td');people.textContent=String(b.passengers);tr.append(people);
+  const statusCell=document.createElement('td');const sel=document.createElement('select');['pending','confirmed','cancelled'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=({pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',cancelled:'বাতিল'})[v];sel.append(o);});sel.value=b.status;sel.addEventListener('change',async()=>{sel.disabled=true;const {error}=await supabase.from('bookings').update({status:sel.value}).eq('id',b.id);sel.disabled=false;if(error){alert('অবস্থা পরিবর্তন করা যায়নি।');sel.value=b.status;}else{b.status=sel.value;}});statusCell.append(sel);tr.append(statusCell);tbody.append(tr);
+ });
+}
+function fillSettingsForm(){ $('settingName').value=currentSettings.business_name;$('settingTagline').value=currentSettings.tagline;$('settingPhone').value=currentSettings.phone;$('settingWhatsapp').value=currentSettings.whatsapp;$('settingAddress').value=currentSettings.address;$('settingFacebook').value=currentSettings.facebook_url||'';}
+$('settingsForm').addEventListener('submit',async e=>{
+ e.preventDefault();const updated={business_name:$('settingName').value.trim(),tagline:$('settingTagline').value.trim(),phone:$('settingPhone').value.trim(),whatsapp:$('settingWhatsapp').value.trim(),address:$('settingAddress').value.trim(),facebook_url:$('settingFacebook').value.trim()};
+ const {error}=await supabase.from('site_settings').update(updated).eq('id',true);
+ if(error){notice('settingsNotice','তথ্য সংরক্ষণ হয়নি: '+error.message,'err');return;}
+ applySettings(updated);notice('settingsNotice','ওয়েবসাইটের তথ্য সফলভাবে সংরক্ষণ হয়েছে।','ok');
+});
+const {data:{session}}=await supabase.auth.getSession();
+if(session){await verifyAdmin();}
+</script>
 </body>
 </html>
