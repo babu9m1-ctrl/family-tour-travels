@@ -161,6 +161,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 .admin-tools{margin-top:26px;padding:18px;background:#f5f9fc;border:1px solid var(--line);border-radius:18px}.admin-tools h3{margin-top:0}.admin-tools form{max-width:100%;margin:12px 0}.admin-list{display:grid;gap:9px;margin-top:12px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:12px}.admin-row small{color:var(--muted)}.admin-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-actions button{padding:7px 11px;font-size:12px}.btn-small{padding:7px 11px!important;font-size:12px!important}
 @media(max-width:600px){.package-grid,.gallery-grid,.review-grid{grid-template-columns:1fr}.review-form{padding:14px}}
 
+
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 22px}.admin-stat{padding:17px;border-radius:15px;background:linear-gradient(145deg,#eff8f8,#f7f9fc);border:1px solid #dce9ee}.admin-stat small{display:block;color:#62788d;font-weight:700}.admin-stat strong{display:block;font-size:27px;color:#0b5264;font-variant-numeric:tabular-nums}.booking-ref{font-size:12px;font-weight:800;color:#0b7180;overflow-wrap:anywhere}.table-wrap table{min-width:950px}.gallery-lightbox{display:none;position:fixed;inset:0;z-index:100;background:#071a2bef;align-items:center;justify-content:center;padding:20px}.gallery-lightbox.open{display:flex}.gallery-lightbox img{max-width:min(94vw,1100px);max-height:85vh;object-fit:contain;border-radius:14px}.gallery-lightbox button{position:absolute;top:18px;right:18px;background:#ffffff18;color:#fff;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}.page-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.page-links a{color:#087f8c;font-weight:800;text-decoration:none}
+@media(max-width:620px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat{padding:13px}.admin-stat strong{font-size:23px}}
 </style>
 </head>
 <body>
@@ -171,12 +174,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
 </header>
 <nav>
-<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#tourPackages">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
+<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking.html">বুকিং</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
 <div class="hero" id="home">
 <p style="font-weight:800;letter-spacing:1px;color:#ffe09a;margin-bottom:10px">✦ FAMILY TOUR &amp; TRAVELS ✦</p><h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
 <p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
-<a class="btn" href="#booking">বুকিং করুন</a>
+<a class="btn" href="booking.html">বুকিং করুন</a>
 <a class="btn secondary" id="heroWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <main>
@@ -282,7 +285,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 </div>
 <div id="dashboard" style="display:none">
 <div class="info"><b>অ্যাডমিন হিসেবে প্রবেশ করেছেন।</b> এখান থেকে বুকিং দেখুন এবং ওয়েবসাইটের তথ্য পরিবর্তন করুন।</div>
-<h3>বুকিং অনুরোধ</h3><div id="bookingsMessage" class="hint">লোড হচ্ছে...</div><div class="table-wrap"><table><thead><tr><th>তারিখ</th><th>গ্রাহক</th><th>যাত্রা</th><th>যাত্রী</th><th>অবস্থা</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+<h3>বুকিং সারসংক্ষেপ</h3><div id="adminStats" class="admin-stats"><div class="admin-stat"><small>মোট বুকিং</small><strong>—</strong></div><div class="admin-stat"><small>অপেক্ষমাণ</small><strong>—</strong></div><div class="admin-stat"><small>নিশ্চিত</small><strong>—</strong></div><div class="admin-stat"><small>বাতিল</small><strong>—</strong></div></div><h3>বুকিং অনুরোধ</h3><div id="bookingsMessage" class="hint">লোড হচ্ছে...</div><div class="table-wrap"><table><thead><tr><th>রেফারেন্স</th><th>তারিখ</th><th>গ্রাহক</th><th>যাত্রা</th><th>যাত্রী</th><th>অবস্থা</th><th>যোগাযোগ</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
 <h3 style="margin-top:26px">ওয়েবসাইটের তথ্য পরিবর্তন</h3>
 <form id="settingsForm">
 <label for="settingName">ব্যবসার নাম</label><input id="settingName" required maxlength="160">
@@ -344,7 +347,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
    <a class="footer-contact-item" href="https://babu9m1-ctrl.github.io/family-tour-travels/" target="_blank" rel="noopener"><span class="footer-icon">🌐</span><span><small>আমাদের ওয়েবসাইট</small><strong>ওয়েবসাইট ভিজিট করুন</strong></span></a>
    <a class="footer-contact-item footer-address" id="footerMapLink" href="https://maps.google.com/?q=Noymail+Shajahanpur+Bogura+Bangladesh" target="_blank" rel="noopener"><span class="footer-icon">📍</span><span><small>আমাদের ঠিকানা</small><strong id="footerAddress">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</strong></span></a>
   </div>
-  <div class="footer-bottom"><span>© 2026 <span id="footerCopyrightName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</span> — সর্বস্বত্ব সংরক্ষিত</span><a href="#home">↑ উপরে ফিরে যান</a></div>
+  <div class="page-links"><a href="packages.html">সব ট্যুর প্যাকেজ</a><a href="booking.html">অনলাইন বুকিং</a><a href="booking-status.html">বুকিং ট্র্যাক</a></div><div class="footer-bottom"><span>© 2026 <span id="footerCopyrightName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</span> — সর্বস্বত্ব সংরক্ষিত</span><a href="#home">↑ উপরে ফিরে যান</a></div>
  </div>
 </footer>
 <script>
@@ -416,11 +419,16 @@ loadPublicTravelContent();
 
 $('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('bookingSubmit');button.disabled=true;button.textContent='জমা হচ্ছে...';
- const payload={customer_name:$('customerName').value.trim(),customer_phone:$('customerPhone').value.trim(),from_place:$('fromPlace').value.trim(),to_place:$('toPlace').value.trim(),travel_date:$('travelDate').value,passengers:Number($('passengers').value),extra_info:$('extraInfo').value.trim()||null};
- const {error}=await supabase.from('bookings').insert(payload);
+ const {data:trackingCode,error}=await supabase.rpc('submit_booking_request',{
+  p_customer_name:$('customerName').value.trim(),p_customer_phone:$('customerPhone').value.trim(),
+  p_from_place:$('fromPlace').value.trim(),p_to_place:$('toPlace').value.trim(),
+  p_travel_date:$('travelDate').value,p_passengers:Number($('passengers').value),
+  p_extra_info:$('extraInfo').value.trim()||null
+ });
  button.disabled=false;button.textContent='বুকিং অনুরোধ জমা দিন';
- if(error){console.error(error);notice('bookingNotice','দুঃখিত, অনুরোধ জমা হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।','err');return;}
- notice('bookingNotice','আপনার বুকিং অনুরোধ সফলভাবে জমা হয়েছে। আমরা শিগগিরই আপনার সঙ্গে যোগাযোগ করব।','ok');
+ if(error){console.error(error);notice('bookingNotice','দুঃখিত, অনুরোধ জমা হয়নি: '+error.message,'err');return;}
+ const noticeBox=$('bookingNotice');noticeBox.className='notice ok';
+ noticeBox.innerHTML='আপনার বুকিং অনুরোধ জমা হয়েছে। বুকিং রেফারেন্স: <strong>'+safeText(trackingCode)+'</strong><br>এই নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">এখানে বুকিংয়ের অবস্থা দেখুন</a>। আমরা শিগগিরই যোগাযোগ করব।';
  $('bookingForm').reset();$('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 });
 
@@ -436,7 +444,7 @@ async function loadPublicTravelContent(){
  ]);
  const pg=$('packageGrid');
  if(t.error){pg.textContent='প্যাকেজ লোড করা যায়নি।';}else if(!t.data.length){pg.textContent='শিগগিরই নতুন ট্যুর প্যাকেজ যুক্ত হবে।';}else{
-  pg.innerHTML=t.data.map(x=>{const img=validImage(x.image_url)||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80';return '<article class="package-card"><img loading="lazy" src="'+safeText(img)+'" alt="'+safeText(x.destination)+'"><div class="package-copy"><h3>'+safeText(x.title)+'</h3><div class="package-meta"><span>📍 '+safeText(x.destination)+'</span><span>🗓️ '+safeText(x.duration||'সময় জানতে যোগাযোগ করুন')+'</span></div><p>'+safeText(x.description||'বিস্তারিত জানতে যোগাযোগ করুন।')+'</p><strong>'+(x.price!==null?'৳ '+Number(x.price).toLocaleString('en-BD')+' / জন':'মূল্য জানতে যোগাযোগ করুন')+'</strong>'+(x.itinerary?'<details><summary>ভ্রমণসূচি দেখুন</summary><p>'+safeText(x.itinerary).replace(/\n/g,'<br>')+'</p></details>':'')+'<a class="btn" href="#booking">এই প্যাকেজ বুক করুন</a></div></article>';}).join('');
+  pg.innerHTML=t.data.map(x=>{const img=validImage(x.image_url)||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80';return '<article class="package-card"><img loading="lazy" src="'+safeText(img)+'" alt="'+safeText(x.destination)+'"><div class="package-copy"><h3>'+safeText(x.title)+'</h3><div class="package-meta"><span>📍 '+safeText(x.destination)+'</span><span>🗓️ '+safeText(x.duration||'সময় জানতে যোগাযোগ করুন')+'</span></div><p>'+safeText(x.description||'বিস্তারিত জানতে যোগাযোগ করুন।')+'</p><strong>'+(x.price!==null?'৳ '+Number(x.price).toLocaleString('en-BD')+' / জন':'মূল্য জানতে যোগাযোগ করুন')+'</strong>'+(x.itinerary?'<details><summary>ভ্রমণসূচি দেখুন</summary><p>'+safeText(x.itinerary).replace(/\n/g,'<br>')+'</p></details>':'')+'<a class="btn" href="booking.html?package='+encodeURIComponent(x.title)+'">এই প্যাকেজ বুক করুন</a></div></article>';}).join('');
  }
  const gg=$('galleryGrid');
  if(g.error){gg.textContent='গ্যালারি লোড করা যায়নি।';}else if(!g.data.length){gg.textContent='গ্যালারিতে শিগগিরই ছবি যোগ হবে।';}else{gg.innerHTML=g.data.map(x=>'<article class="gallery-card"><a href="'+safeText(validImage(x.image_url))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+safeText(validImage(x.image_url))+'" alt="'+safeText(x.alt_text||x.title)+'"></a><p>'+safeText(x.title)+'</p></article>').join('');}
