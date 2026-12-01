@@ -560,7 +560,7 @@ $('recoveryForm').addEventListener('submit',async e=>{
  e.preventDefault();const password=$('newAdminPassword').value;
  const {error}=await supabase.auth.updateUser({password});
  if(error){notice('authNotice','পাসওয়ার্ড পরিবর্তন হয়নি: '+error.message,'err');return;}
- $('recoveryForm').reset();$('recoveryForm').style.display='none';notice('authNotice','নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে। এখন লগইন করতে পারবেন।','ok');await supabase.auth.signOut();
+ $('recoveryForm').reset();$('recoveryForm').style.display='none';$('loginForm').style.display='block';$('forgotPasswordBtn').style.display='inline-flex';notice('authNotice','নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।','ok');await supabase.auth.signOut();
 });
 supabase.auth.onAuthStateChange((event)=>{
  if(event==='PASSWORD_RECOVERY'){$('recoveryForm').style.display='block';$('loginForm').style.display='none';$('forgotPasswordBtn').style.display='none';notice('authNotice','নতুন পাসওয়ার্ড লিখে সংরক্ষণ করুন।','ok');}
