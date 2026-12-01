@@ -712,14 +712,14 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 @keyframes ocean-card-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes ocean-plane-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(2deg)}}
 @media(max-width:700px){.hero{min-height:450px;background-position:58% center}}
 
-/* Compact location map near the top of the homepage */
-.top-map-panel{max-width:760px;margin:14px auto 20px;padding:12px 16px;border:1px solid #d7e9ed;border-radius:18px;background:linear-gradient(135deg,#fff,#eef9fa);box-shadow:0 8px 24px #0b496012}
-.top-map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#0b4960}
-.top-map-heading strong{font-size:15px}
-.top-map-heading span{font-size:12px;color:#607b8a}
-.top-map-panel #mapFrame{display:block;width:100%;height:145px;border:1px solid #dce8ee;border-radius:12px;box-shadow:none}
-#contact #mapFrame{display:none}
-@media(max-width:620px){.top-map-panel{margin:10px 12px 15px;padding:10px 11px}.top-map-heading{align-items:flex-start;flex-direction:column;gap:0}.top-map-panel #mapFrame{height:125px}}
+/* Contact section: phone, WhatsApp, Facebook and compact map together */
+.contact-details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0 22px}
+.contact-detail{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #d7e9ed;border-radius:15px;background:linear-gradient(135deg,#fff,#eef9fa);color:#0b4960;text-decoration:none;min-width:0}
+.contact-detail-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#dff4f1;font-size:21px}
+.contact-detail small,.contact-detail strong{display:block;overflow-wrap:anywhere}
+.contact-detail small{font-size:12px;color:#607b8a}.contact-detail strong{font-size:14px}
+#contact #mapFrame{display:block;width:100%;height:180px;border:1px solid #dce8ee;border-radius:13px;box-shadow:none}
+@media(max-width:620px){.contact-details-grid{grid-template-columns:1fr}#contact #mapFrame{height:145px}}
 
 </style>
 </head>
@@ -733,10 +733,6 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 <nav>
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking.html">অনলাইন বুকিং</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
-<section class="top-map-panel" aria-label="আমাদের অবস্থান">
-  <div class="top-map-heading"><strong>আমাদের অবস্থান</strong><span>নয়মাইল, শাজাহানপুর, বগুড়া</span></div>
-  <iframe id="mapFrame" src="https://maps.google.com/maps?q=Noymail%20Shajahanpur%20Bogura%20Bangladesh&output=embed" loading="lazy" title="আমাদের ঠিকানার মানচিত্র"></iframe>
-</section>
 <div class="hero" id="home">
 <p style="font-weight:800;letter-spacing:1px;color:#ffe09a;margin-bottom:10px">✦ FAMILY TOUR &amp; TRAVELS ✦</p><h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
 <p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
@@ -833,10 +829,14 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 </section>
 <section id="contact">
 <h2>যোগাযোগ করুন</h2>
-<a class="btn" id="contactWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
-<a class="btn" id="facebookLink" href="https://www.facebook.com/share/1AkRxurPgU/" target="_blank" rel="noopener">Facebook পেজ</a>
-<h3>আমাদের ঠিকানা</h3>
-<p>নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</p>
+<div class="contact-details-grid">
+<a class="contact-detail" id="contactPhoneLink" href="tel:01708000018"><span class="contact-detail-icon">☎️</span><span><small>মোবাইল নম্বর</small><strong id="contactPhone">01708000018</strong></span></a>
+<a class="contact-detail" id="contactWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener"><span class="contact-detail-icon">🟢</span><span><small>WhatsApp নম্বর</small><strong id="contactWhatsappNumber">01708000018</strong></span></a>
+<a class="contact-detail" id="facebookLink" href="https://www.facebook.com/share/1AkRxurPgU/" target="_blank" rel="noopener"><span class="contact-detail-icon">📘</span><span><small>Facebook পেজ</small><strong>আমাদের ফেসবুক পেজ</strong></span></a>
+</div>
+<h3>আমাদের ঠিকানা ও ম্যাপ</h3>
+<p id="contactAddress">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</p>
+<iframe id="mapFrame" src="https://maps.google.com/maps?q=Noymail%20Shajahanpur%20Bogura%20Bangladesh&output=embed" loading="lazy" title="আমাদের ঠিকানার মানচিত্র"></iframe>
 </section>
 <section id="adminPanel">
 <div class="admin-toolbar"><h2 style="margin:0">অ্যাডমিন প্যানেল</h2><button id="logoutBtn" type="button" style="display:none">লগআউট</button></div>
@@ -972,7 +972,7 @@ function whatsappUrl(number){let n=digits(number);if(n.startsWith('0'))n='88'+n;
 function applySettings(s){
  currentSettings={...defaults,...(s||{})};
  $('businessName').textContent=currentSettings.business_name;$('footerName').textContent=currentSettings.business_name;$('footerCopyrightName').textContent=currentSettings.business_name;$('tagline').textContent=currentSettings.tagline;
- $('footerAddress').textContent=currentSettings.address;$('footerPhone').textContent=currentSettings.phone;$('footerWhatsapp').textContent=currentSettings.whatsapp;$('footerPhoneLink').href='tel:'+digits(currentSettings.phone);$('footerWhatsappLink').href=whatsappUrl(currentSettings.whatsapp);$('footerFacebookLink').href=currentSettings.facebook_url||defaults.facebook_url;$('footerMapLink').href='https://maps.google.com/?q='+encodeURIComponent(currentSettings.address||defaults.address);
+ $('footerAddress').textContent=currentSettings.address;$('footerPhone').textContent=currentSettings.phone;$('footerWhatsapp').textContent=currentSettings.whatsapp;$('footerPhoneLink').href='tel:'+digits(currentSettings.phone);$('footerWhatsappLink').href=whatsappUrl(currentSettings.whatsapp);$('footerFacebookLink').href=currentSettings.facebook_url||defaults.facebook_url;$('footerMapLink').href='https://maps.google.com/?q='+encodeURIComponent(currentSettings.address||defaults.address);$('contactPhone').textContent=currentSettings.phone;$('contactPhoneLink').href='tel:'+digits(currentSettings.phone);$('contactWhatsappNumber').textContent=currentSettings.whatsapp;$('contactAddress').textContent=currentSettings.address;
  $('heroWhatsapp').href=whatsappUrl(currentSettings.whatsapp);$('contactWhatsapp').href=whatsappUrl(currentSettings.whatsapp);
  $('facebookLink').href=currentSettings.facebook_url||defaults.facebook_url;
  const mapQuery=encodeURIComponent(currentSettings.address||defaults.address);
