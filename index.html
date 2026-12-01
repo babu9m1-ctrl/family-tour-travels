@@ -197,12 +197,21 @@ document.querySelector('nav a[href="#adminPanel"]').addEventListener('click',e=>
 function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');}
 async function verifyAdmin(){
  const {data,error}=await supabase.rpc('is_site_admin');
- if(error||data!==true){notice('authNotice','এই ইমেইলটি অ্যাডমিন হিসেবে অনুমোদিত নয়।','err');await supabase.auth.signOut();showLogin();return false;}
+ if(error){console.error('Admin verification error:',error);notice('authNotice','অ্যাডমিন যাচাই করা যায়নি: '+error.message,'err');showLogin();return false;}
+ if(data!==true){notice('authNotice','এই অ্যাকাউন্টটি এখনো অ্যাডমিন নয়। প্রথমে ইমেইল ভেরিফাই করে আবার চেষ্টা করুন।','err');showLogin();return false;}
  showDashboard();await loadBookings();fillSettingsForm();return true;
 }
 async function claimThenVerify(){
- await supabase.rpc('claim_initial_admin');
- return await verifyAdmin();
+ const {data,error}=await supabase.rpc('claim_initial_admin');
+ if(error){console.error('Admin claim error:',error);notice('authNotice','অ্যাডমিন অনুমতি চালু করা যায়নি: '+error.message,'err');return false;}
+ const verified=await verifyAdmin();
+ if(!verified&&data===false){
+  const {data:userData}=await supabase.auth.getUser();
+  if(userData?.user&&!userData.user.email_confirmed_at){
+   notice('authNotice','আপনার ইমেইল এখনো ভেরিফাই হয়নি। babu9m1@gmail.com ইনবক্সে Supabase-এর মেইল খুলে Verify Email চাপুন, তারপর আবার লগইন করুন।','err');
+  }
+ }
+ return verified;
 }
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const password=$('adminPassword').value;
