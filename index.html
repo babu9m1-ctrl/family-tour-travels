@@ -504,6 +504,118 @@ form button{background:linear-gradient(110deg,#087bd0,#064b9b);border-radius:999
  .hero:after{right:4%;top:10%;font-size:72px;opacity:.85}
 }
 
+
+/* THEME 02 — Airy Sky Blue & White Premium */
+:root{
+ --ink:#193653;--muted:#6b8299;--navy:#164d78;--teal:#4c9fc8;
+ --gold:#e9c96e;--paper:#f5faff;--line:#e1edf5;--white:#fff;
+}
+body{
+ color:#193653;
+ background:linear-gradient(180deg,#f3faff 0%,#fff 48%,#f0f8fd 100%);
+ animation:none!important;
+}
+header{
+ min-height:145px;
+ background:linear-gradient(112deg,#e8f5fc 0%,#cfeafa 54%,#a9d9f0 100%);
+ box-shadow:0 8px 28px #477fa31a;
+ color:#16466c;
+ animation:none!important;
+}
+header:before{
+ border-color:#ffffffa8;
+ box-shadow:0 0 0 38px #ffffff55,0 0 0 78px #ffffff2e;
+}
+header:after{background:#fff8d966}
+header h1{color:#16466c;text-shadow:0 2px 12px #ffffffa8;animation:none!important}
+header p{color:#3f6988}
+header .top-clock{background:#ffffffa8;border-color:#ffffff;color:#16466c;box-shadow:0 5px 18px #397ca01a}
+header .top-clock-label{color:#8a6a1b}
+header #clockTime{color:#164d78}
+header #clockDate{color:#52758f}
+nav{
+ justify-content:center;background:#ffffffed;border-bottom:1px solid #dcebf5;
+ box-shadow:0 6px 22px #285a7d0c;
+}
+nav a{color:#315b7c}
+nav a:hover,nav a:focus{background:#e8f5fc;color:#176b9e}
+.hero{
+ min-height:520px;
+ background:
+  linear-gradient(90deg,#eaf6fce8 0%,#eaf6fcbf 48%,#eaf6fc45 100%),
+  url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;
+ border-bottom:4px solid #d8edf8;
+ animation:none!important;
+}
+.hero:before{
+ background:radial-gradient(ellipse at 82% 18%,#fff9d977,transparent 25%),linear-gradient(0deg,#d8eff533,transparent 65%);
+ animation:none!important;
+}
+.hero:after{
+ content:"✈";right:8%;top:13%;width:auto;height:auto;background:none;
+ color:#ffffffb8;font-size:clamp(90px,14vw,160px);
+ text-shadow:0 8px 22px #4b7d9b30;animation:none!important;
+}
+.hero h2{color:#16466c;text-shadow:0 2px 16px #ffffffb0;font-weight:900}
+.hero>p:first-child{color:#527b96!important;background:#ffffffb8;border:1px solid #fff;border-radius:30px;padding:8px 15px}
+.hero p{color:#365d79;text-shadow:0 1px 8px #ffffffa8}
+.btn{
+ color:#16466c;background:linear-gradient(110deg,#fff0bd,#e9d18a);
+ border:1px solid #f2e2b6;border-radius:999px;box-shadow:0 7px 18px #315f7d1a;
+}
+.btn.secondary{color:#164d78;background:#ffffffbd;border:1px solid #ffffff}
+main{max-width:1180px}
+section{
+ border:1px solid #e1edf5;border-radius:22px;
+ background:linear-gradient(145deg,#fff,#f8fcff);
+ box-shadow:0 10px 32px #315f7d0b;
+}
+section>h2{color:#164d78}
+section>h2:before{background:linear-gradient(#76b9dc,#e9cf82)}
+.feature,.team-card,.package-card,.gallery-card,.review-card{
+ border-color:#e1edf5;background:linear-gradient(145deg,#fff,#f5faff);
+ box-shadow:0 7px 22px #315f7d0b;
+}
+.feature b,.destination strong,.team-card h3{color:#28658d}
+.destination{border-color:#e0edf5;background:#fff;box-shadow:0 8px 22px #315f7d10}
+.destination .destination-copy{background:linear-gradient(180deg,#fff,#f7fbfe)}
+.info{border-color:#deebf3;background:linear-gradient(110deg,#f0f9fd,#fffdf5)}
+input,select,textarea{border-color:#d6e5ef;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:#83bddb;box-shadow:0 0 0 3px #83bddb25}
+form button{background:linear-gradient(110deg,#6eafd0,#397da7);border-radius:999px}
+.ticket-banner{box-shadow:0 8px 22px #315f7d18}
+.bus-banner{background:linear-gradient(125deg,#5b9fc2,#80c3dc)}
+.air-banner{background:linear-gradient(125deg,#5789b8,#9dc8e4)}
+.train-banner{background:linear-gradient(125deg,#5a9d9a,#91c9c0)}
+.site-footer,footer{background:linear-gradient(120deg,#244f70,#39799c 62%,#78b8d4)}
+.site-footer h3{color:#f5dfa1}
+.footer-contact-item{border-color:#ffffff42;background:#ffffff12}
+#clockTime{color:#397da7;text-shadow:none;animation:none!important}
+
+/* Restrained motion: gentle transitions and slow travel vehicles */
+@media(prefers-reduced-motion:no-preference){
+ .feature,.destination,.team-card,.package-card,.gallery-card,.review-card{
+  animation:soft-card-drift 10s ease-in-out infinite;
+ }
+ .feature:nth-child(even),.destination:nth-child(even),.team-card:nth-child(even),
+ .package-card:nth-child(even),.gallery-card:nth-child(even),.review-card:nth-child(even){
+  animation-delay:-5s;
+ }
+ .destination img,.package-card img,.gallery-card img{animation:none!important}
+ .btn,form button,.footer-contact-item{transition:transform .25s ease,box-shadow .25s ease}
+ .btn:after,form button:after,.footer-contact-item:after{animation:none!important}
+ .scene-plane{animation-duration:13s!important}
+ .car-one{animation-duration:18s!important}
+ .car-two{animation-duration:20s!important}
+ .scene-train{animation-duration:22s!important}
+}
+@keyframes soft-card-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(max-width:700px){
+ header{min-height:0;background:linear-gradient(135deg,#e8f5fc,#b9e0f3)}
+ .hero{min-height:455px;background-position:58% center}
+ .hero:after{right:4%;top:8%;font-size:78px}
+}
+
 </style>
 </head>
 <body>
