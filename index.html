@@ -278,6 +278,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
 <button type="submit">লগইন করুন</button>
 </form>
+<button class="btn" id="forgotPasswordBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+<form id="recoveryForm" style="display:none"><h3>নতুন পাসওয়ার্ড সেট করুন</h3><label for="newAdminPassword">নতুন পাসওয়ার্ড</label><input id="newAdminPassword" type="password" minlength="8" autocomplete="new-password" required><button type="submit">নতুন পাসওয়ার্ড সংরক্ষণ</button></form>
 <p class="hint">প্রথমবার হলে নিচের বোতাম দিয়ে এই ইমেইলে অ্যাডমিন অ্যাকাউন্ট তৈরি করুন। ইমেইলে ভেরিফিকেশন এলে সেটি সম্পন্ন করে লগইন করুন।</p>
 <button class="btn" id="signupBtn" type="button">প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি</button>
 <button class="btn" id="resendVerifyBtn" type="button">ভেরিফিকেশন ইমেইল আবার পাঠান</button>
@@ -335,6 +337,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 </div>
 </section>
 </main>
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="বড় ছবি"><button type="button" id="closeGalleryLightbox" aria-label="বন্ধ করুন">×</button><img id="lightboxImage" alt=""><p id="lightboxCaption"></p></div>
 <footer class="site-footer">
  <div class="footer-inner">
   <h2 id="footerName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h2>
@@ -453,6 +456,14 @@ async function loadPublicTravelContent(){
  const fq=$('faqList');
  if(f.error){fq.textContent='প্রশ্নোত্তর লোড করা যায়নি।';}else if(!f.data.length){fq.textContent='প্রশ্নোত্তর শিগগিরই যোগ হবে।';}else{fq.innerHTML=f.data.map(x=>'<details><summary>'+safeText(x.question)+'</summary><p>'+safeText(x.answer)+'</p></details>').join('');}
 }
+$('galleryGrid').addEventListener('click',e=>{
+ const link=e.target.closest('a');if(!link)return;
+ e.preventDefault();const img=link.querySelector('img');$('lightboxImage').src=link.href;$('lightboxImage').alt=img?.alt||'';$('lightboxCaption').textContent=img?.alt||'';$('galleryLightbox').classList.add('open');
+});
+$('closeGalleryLightbox').addEventListener('click',()=>$('galleryLightbox').classList.remove('open'));
+$('galleryLightbox').addEventListener('click',e=>{if(e.target===$('galleryLightbox'))$('galleryLightbox').classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('galleryLightbox').classList.remove('open');});
+
 $('reviewForm').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('reviewSubmit');b.disabled=true;b.textContent='জমা হচ্ছে...';
  const {error}=await supabase.from('customer_reviews').insert({customer_name:$('reviewName').value.trim(),rating:Number($('reviewRating').value),review_text:$('reviewText').value.trim(),approved:false});
@@ -535,6 +546,24 @@ $('loginForm').addEventListener('submit',async e=>{
  const {error}=await supabase.auth.signInWithPassword({email:ADMIN_EMAIL,password});
  if(error){notice('authNotice','লগইন হয়নি: '+error.message,'err');return;}
  await claimThenVerify();
+});
+$('forgotPasswordBtn').addEventListener('click',async()=>{
+ const button=$('forgotPasswordBtn');button.disabled=true;button.textContent='ইমেইল পাঠানো হচ্ছে...';
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:window.location.origin+window.location.pathname+'#adminPanel'});
+  if(error)notice('authNotice','রিসেট ইমেইল পাঠানো যায়নি: '+error.message,'err');
+  else notice('authNotice','পাসওয়ার্ড রিসেটের লিংক আপনার অ্যাডমিন ইমেইলে পাঠানোর অনুরোধ হয়েছে। Inbox ও Spam দেখুন।','ok');
+ }catch(err){notice('authNotice','ইমেইল পাঠাতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।','err');}
+ finally{button.disabled=false;button.textContent='পাসওয়ার্ড ভুলে গেছেন?';}
+});
+$('recoveryForm').addEventListener('submit',async e=>{
+ e.preventDefault();const password=$('newAdminPassword').value;
+ const {error}=await supabase.auth.updateUser({password});
+ if(error){notice('authNotice','পাসওয়ার্ড পরিবর্তন হয়নি: '+error.message,'err');return;}
+ $('recoveryForm').reset();$('recoveryForm').style.display='none';notice('authNotice','নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে। এখন লগইন করতে পারবেন।','ok');await supabase.auth.signOut();
+});
+supabase.auth.onAuthStateChange((event)=>{
+ if(event==='PASSWORD_RECOVERY'){$('recoveryForm').style.display='block';$('loginForm').style.display='none';$('forgotPasswordBtn').style.display='none';notice('authNotice','নতুন পাসওয়ার্ড লিখে সংরক্ষণ করুন।','ok');}
 });
 $('signupBtn').addEventListener('click',async()=>{
  const button=$('signupBtn');
