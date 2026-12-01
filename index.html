@@ -227,7 +227,7 @@ $('signupBtn').addEventListener('click',async()=>{
  button.disabled=true;button.textContent='অ্যাকাউন্ট তৈরি হচ্ছে...';
  notice('authNotice','Supabase-এর সঙ্গে সংযোগ করা হচ্ছে...','ok');
  try{
-  const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password});
+  const {data,error}=await supabase.auth.signUp({email:ADMIN_EMAIL,password,options:{emailRedirectTo:'https://babu9m1-ctrl.github.io/family-tour-travels/#adminPanel'}});
   if(error){notice('authNotice','অ্যাকাউন্ট তৈরি হয়নি: '+error.message,'err');return;}
   if(data.session){await claimThenVerify();}
   else{notice('authNotice','অ্যাকাউন্ট তৈরির অনুরোধ হয়েছে। babu9m1@gmail.com ইমেইলে ভেরিফিকেশন মেইল দেখুন। ভেরিফাই করার পর এই পেজে ফিরে লগইন করুন।','ok');}
