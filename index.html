@@ -6,15 +6,16 @@
 <meta name="description" content="ফ্যামিলি ট্যুর এন্ড ট্রাভেলস — আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী।">
 <title>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</title>
 <style>
-:root{--navy:#082f55;--blue:#0879c9;--gold:#f5b82e;--ink:#172b3c;--muted:#617386;--paper:#f3f7fb;--line:#dce6ef;--green:#137b52}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;line-height:1.65}
-header{background:linear-gradient(120deg,#062747,#0b5791);color:#fff;text-align:center;padding:30px 16px}header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:5px 0;color:#e6f2ff}
-nav{position:sticky;top:0;z-index:5;background:#052744;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:11px}nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 10px;border-radius:7px}nav a:hover{background:#ffffff20}
-.hero{padding:64px 16px;text-align:center;color:white;background:linear-gradient(120deg,#0879c9,#06345f)}.hero h2{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.hero p{margin:0 auto 18px;max-width:650px;color:#e8f5ff}
-.btn{display:inline-block;text-decoration:none;border:0;border-radius:9px;padding:11px 18px;font-weight:800;background:var(--gold);color:#182535;margin:5px;cursor:pointer}.btn.secondary{background:#fff;color:var(--navy)}main{max-width:1040px;margin:24px auto;padding:0 14px}section{background:#fff;margin:18px 0;padding:clamp(18px,4vw,28px);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 22px #173d5b0b}h2{color:var(--navy);margin:0 0 12px}.info{background:#edf6ff;border-radius:10px;padding:12px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.feature{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.feature b{color:var(--navy)}
-label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #c7d4e0;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #8cc8f5;border-color:var(--blue)}button{font:inherit}form button{width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:9px;padding:13px;font-weight:800;cursor:pointer}form button:hover{background:var(--navy)}.hint{font-size:14px;color:var(--muted)}.notice{padding:12px;border-radius:9px;margin-top:12px;display:none}.notice.ok{display:block;background:#e8f7ef;color:#145b3e}.notice.err{display:block;background:#fff0ef;color:#9a2d27}#clockTime{font-size:30px;font-weight:800;color:var(--blue)}iframe{width:100%;height:280px;border:0;border-radius:10px}
-#adminPanel{display:none}#adminPanel.active{display:block}.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.admin-toolbar button{width:auto;background:#eaf2f9;color:var(--navy);padding:9px 14px;border:0;border-radius:8px;cursor:pointer}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf5fb;color:var(--navy)}td select{min-width:120px;padding:7px}footer{text-align:center;background:#052744;color:#fff;padding:24px 14px;margin-top:30px}footer a{color:#ffe09a}
-@media(max-width:520px){nav{gap:2px}nav a{font-size:14px;padding:6px}.hero{padding:48px 14px}}
+:root{--navy:#102b46;--blue:#087f8c;--sky:#eaf7f8;--gold:#f4b942;--ink:#203447;--muted:#65798b;--paper:#f5f8fa;--line:#dce7eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;line-height:1.7}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#0b263e,#0d5967 58%,#148b91);color:#fff;text-align:center;padding:32px 16px 27px}header:before,header:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:260px;height:260px;pointer-events:none}header:before{left:-110px;top:-180px}header:after{right:-120px;bottom:-210px}header h1{position:relative;margin:0;font-size:clamp(25px,5vw,40px)}header p{position:relative;margin:5px 0;color:#d9f3f1}
+nav{position:sticky;top:0;z-index:5;background:#09263c;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 12px;box-shadow:0 5px 18px #102b4620}nav a{color:#eaf7f8;text-decoration:none;font-weight:750;padding:7px 13px;border-radius:30px;transition:.2s}nav a:hover,nav a:focus{background:#ffffff20;color:#fff}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(60px,9vw,105px) 16px;text-align:center;color:white;background:linear-gradient(125deg,#087f8c,#07506d 55%,#102b46)}.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 15% 90%,#8be0d52b,transparent 36%),radial-gradient(ellipse at 88% 10%,#f4b94235,transparent 30%)}.hero h2{font-size:clamp(30px,6vw,49px);line-height:1.25;margin:0 auto 14px;max-width:850px}.hero p{margin:0 auto 22px;max-width:680px;color:#e4f5f5;font-size:17px}.btn{display:inline-block;text-decoration:none;border:0;border-radius:30px;padding:12px 23px;font-weight:800;background:var(--gold);color:#243347;margin:5px;cursor:pointer;box-shadow:0 7px 18px #061d3026;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:#fff;color:var(--navy)}
+main{max-width:1100px;margin:30px auto;padding:0 16px}section{background:#fff;margin:22px 0;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #173d5b0a}h2{color:var(--navy);margin:0 0 14px;font-size:clamp(23px,4vw,30px)}h3{color:var(--navy)}.info{background:linear-gradient(120deg,#edf8f8,#f4f8fc);border:1px solid #dceeed;border-radius:13px;padding:14px 17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.feature{padding:19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#fff,#f5fafb);box-shadow:0 5px 16px #173d5b08}.feature b{color:#08717c;font-size:17px}
+.destination-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.destination{min-height:125px;padding:20px;border-radius:16px;background:linear-gradient(145deg,#e9f7f5,#f4f8fc);border:1px solid #dceeed}.destination strong{display:block;color:#0b5966;font-size:18px}.destination span{font-size:14px;color:var(--muted)}
+label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd9df;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #a9dfe0;border-color:var(--blue)}button{font:inherit}form button{width:100%;margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:30px;padding:13px;font-weight:800;cursor:pointer}form button:hover{background:var(--navy)}form button:disabled{opacity:.6;cursor:wait}.hint{font-size:14px;color:var(--muted)}.notice{padding:12px 14px;border-radius:10px;margin-top:12px;display:none}.notice.ok{display:block;background:#e8f7ef;color:#145b3e}.notice.err{display:block;background:#fff0ef;color:#9a2d27}#clockTime{font-size:clamp(28px,5vw,38px);font-weight:850;color:var(--blue);font-variant-numeric:tabular-nums}iframe{width:100%;height:290px;border:0;border-radius:14px}
+#adminPanel{display:none}#adminPanel.active{display:block}.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.admin-toolbar button{width:auto;background:#eaf2f9;color:var(--navy);padding:9px 14px;border:0;border-radius:20px;cursor:pointer}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf6f7;color:var(--navy)}td select{min-width:120px;padding:7px}footer{text-align:center;background:#09263c;color:#eaf7f8;padding:28px 14px;margin-top:38px}footer a{color:#ffda8a}
+@media(max-width:520px){nav{gap:2px;padding:8px 4px}nav a{font-size:13px;padding:6px 9px}.hero{padding:55px 16px}main{padding:0 11px}section{border-radius:15px;margin:15px 0}}
 </style>
 </head>
 <body>
@@ -24,10 +25,10 @@ label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{widt
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
 </header>
 <nav>
-<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
+<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
 <div class="hero" id="home">
-<h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
+<p style="font-weight:800;letter-spacing:1px;color:#ffe09a;margin-bottom:10px">✦ FAMILY TOUR &amp; TRAVELS ✦</p><h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
 <p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
 <a class="btn" href="#booking">বুকিং করুন</a>
 <a class="btn secondary" id="heroWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp</a>
@@ -43,6 +44,19 @@ label{display:block;font-weight:700;margin:10px 0 4px}input,select,textarea{widt
 </div>
 <div class="info" style="margin-top:16px"><p><b>ঠিকানা:</b> <span id="addressText">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</span></p><p><b>মোবাইল:</b> <a id="phoneLink" href="tel:01708000018">01708000018</a></p></div>
 </section>
+<section id="destinations">
+<h2>বাংলাদেশের সুন্দর ভ্রমণ গন্তব্য</h2>
+<p class="hint">প্রকৃতি, পাহাড়, নদী আর সবুজের মাঝে আপনার পরবর্তী ভ্রমণের পরিকল্পনা করুন।</p>
+<div class="destination-grid">
+<div class="destination"><strong>🏞️ সিলেট ও জাফলং</strong><span>পাহাড়, নদী ও সাদা পাথরের অপূর্ব দৃশ্য</span></div>
+<div class="destination"><strong>🌿 রাতারগুল</strong><span>সবুজ জলাবন ও নৌভ্রমণের অভিজ্ঞতা</span></div>
+<div class="destination"><strong>⛰️ সাজেক ভ্যালি</strong><span>মেঘ-পাহাড়ের মনোমুগ্ধকর সৌন্দর্য</span></div>
+<div class="destination"><strong>🌊 কক্সবাজার</strong><span>সমুদ্র সৈকতে পরিবার নিয়ে আনন্দময় সময়</span></div>
+<div class="destination"><strong>🍃 বান্দরবান</strong><span>পাহাড়ি পথ, ঝরনা ও প্রকৃতির টান</span></div>
+<div class="destination"><strong>🌳 সুন্দরবন</strong><span>বন, নদী ও বন্যপ্রাণীর অনন্য জগৎ</span></div>
+</div>
+</section>
+
 <section>
 <h2>বর্তমান সময় ও তারিখ</h2><p id="clockDate"></p><div id="clockTime"></div>
 </section>
