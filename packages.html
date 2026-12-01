@@ -42,4 +42,16 @@ function render(){const q=$('search').value.trim().toLocaleLowerCase();const lis
 $('search').addEventListener('input',render);
 const {data,error}=await supabase.from('tour_packages').select('id,title,destination,duration,price,description,itinerary,image_url').eq('active',true).order('sort_order');
 if(error){$('message').textContent='প্যাকেজ লোড করা যায়নি। পরে আবার চেষ্টা করুন।';}else{items=data||[];render();}
-</script></body></html>
+</script><script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+try{
+ const client=createClient('https://kjrdvxnssrqvlbjmwvag.supabase.co','sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j');
+ const key='family-tour-visitor-session-v1';
+ let sessionId;
+ try{sessionId=localStorage.getItem(key);if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(key,sessionId);}}
+ catch(_){sessionId=crypto.randomUUID();}
+ let referrer='';try{referrer=document.referrer?new URL(document.referrer).hostname:'';}catch(_){}
+ await client.rpc('track_site_visit',{p_session_id:sessionId,p_page_path:location.pathname+(location.hash||''),p_referrer_host:referrer});
+}catch(error){console.warn('Visitor tracking unavailable:',error?.message||error);}
+</script>
+</body></html>
