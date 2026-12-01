@@ -616,6 +616,67 @@ form button{background:linear-gradient(110deg,#6eafd0,#397da7);border-radius:999
  .hero:after{right:4%;top:8%;font-size:78px}
 }
 
+
+
+/* THEME 02 — layout polish: keep the same airy sky-blue palette */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{line-height:1.7;letter-spacing:.05px}
+header{padding:28px 18px 18px;gap:8px;position:relative;overflow:hidden}
+header h1{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.2;margin:0 0 7px}
+header>p{margin:3px 0}
+.top-clock{margin:12px auto 10px;max-width:330px}
+.header-travel-scene{max-width:900px;width:min(94%,900px);margin:14px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #326b8c18}
+nav{position:sticky;top:0;z-index:50;display:flex;flex-wrap:nowrap;gap:6px;padding:10px max(12px,calc((100vw - 1180px)/2));overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+nav a{flex:0 0 auto;padding:9px 13px;border-radius:999px;font-size:.92rem;font-weight:700;white-space:nowrap}
+.hero{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(34px,7vw,82px) clamp(20px,7vw,90px);gap:10px}
+.hero h2{max-width:760px;font-size:clamp(2rem,5vw,3.7rem);line-height:1.16;margin:8px 0}
+.hero p{max-width:650px;font-size:clamp(1rem,1.8vw,1.15rem)}
+.hero .btn{margin:8px 8px 0 0}
+main{width:min(1180px,calc(100% - 32px));margin:34px auto 54px}
+section{padding:clamp(22px,4vw,42px);margin:0 0 26px;scroll-margin-top:92px}
+section>h2{font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.3;margin:0 0 14px}
+section>p{max-width:850px}
+.grid,.destination-grid,.team-grid,.gallery-grid,.review-grid,.ticket-banner-grid{gap:18px}
+.feature,.destination,.team-card,.package-card,.gallery-card,.review-card{border-radius:18px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.feature:hover,.destination:hover,.team-card:hover,.package-card:hover,.gallery-card:hover,.review-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #315f7d18;border-color:#b9d9eb}
+.destination img,.package-card img,.gallery-card img{display:block;width:100%;object-fit:cover}
+.destination-copy{padding:16px 18px}
+.destination-copy strong{display:block;font-size:1.05rem;margin-bottom:5px}
+.destination-copy span{color:#6b8299}
+.ticket-banner{border-radius:20px;padding:20px;min-height:116px;transition:transform .22s ease,box-shadow .22s ease}
+.ticket-banner:hover{transform:translateY(-3px);box-shadow:0 14px 28px #315f7d25}
+input,select,textarea{border-radius:12px;padding:12px 14px;min-height:46px}
+form button,.btn{min-height:44px;padding:11px 20px;font-weight:800}
+iframe{width:100%;min-height:300px;border:0;border-radius:18px;box-shadow:0 8px 24px #315f7d12}
+.site-footer,footer{padding:42px 18px 24px}
+.footer-inner{width:min(1100px,100%);margin:auto}
+.footer-contact-grid{gap:12px}
+.footer-contact-item{border-radius:16px;padding:14px;transition:transform .2s ease,background .2s ease}
+.footer-contact-item:hover{transform:translateY(-3px);background:#ffffff20}
+@media(prefers-reduced-motion:no-preference){
+ .feature,.destination,.team-card,.package-card,.gallery-card,.review-card{will-change:transform}
+}
+@media(max-width:700px){
+ header{padding:22px 12px 14px}
+ header h1{font-size:1.75rem}
+ .top-clock{width:min(94%,330px)}
+ .header-travel-scene{width:100%;margin-top:10px}
+ nav{padding:8px 10px;gap:5px}
+ nav a{font-size:.84rem;padding:8px 11px}
+ .hero{min-height:430px;padding:32px 20px;align-items:flex-start}
+ .hero h2{font-size:2rem}
+ main{width:calc(100% - 20px);margin:18px auto 34px}
+ section{padding:22px 16px;margin-bottom:16px;border-radius:18px}
+ .grid,.destination-grid,.team-grid,.gallery-grid,.review-grid,.ticket-banner-grid{gap:12px}
+ .ticket-banner{min-height:104px;padding:16px}
+ iframe{min-height:250px}
+ .footer-contact-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .feature,.destination,.team-card,.package-card,.gallery-card,.review-card,.ticket-banner,.footer-contact-item{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
