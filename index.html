@@ -677,6 +677,40 @@ iframe{width:100%;min-height:300px;border:0;border-radius:18px;box-shadow:0 8px 
  .feature,.destination,.team-card,.package-card,.gallery-card,.review-card,.ticket-banner,.footer-contact-item{animation:none!important;transition:none!important}
 }
 
+/* THEME 09 — Ocean Blue: consistent across all pages */
+:root{--ocean:#006d9c;--aqua:#39bfc5;--sea-deep:#064b70;--sea-pale:#effbff;--sea-line:#d5edf4;--sea-ink:#173c52;--sea-gold:#f1d58b}
+html{scroll-behavior:smooth}body{color:var(--sea-ink);background:linear-gradient(180deg,#effbff 0%,#fff 48%,#f2fbfd 100%)}
+header{background:linear-gradient(120deg,#d9f5fb,#91d8e6 55%,#55b9ce);color:var(--sea-deep);box-shadow:0 10px 30px #006d9c18}
+header h1{color:#064b70;text-shadow:0 2px 14px #ffffffa8}
+nav{background:#ffffffed;border-bottom:1px solid var(--sea-line);box-shadow:0 5px 20px #006d9c12}
+nav a{color:#145875;border-radius:999px}nav a:hover,nav a:focus{background:#e0f7fb;color:#006d9c}
+main{max-width:1180px}section,.panel,.booking-card,.package-card,.status-card{background:linear-gradient(145deg,#fff,#f5fcff);border:1px solid var(--sea-line);border-radius:22px;box-shadow:0 10px 30px #075c8010}
+section>h2,h1,h2{color:#075b7d}
+.btn,button,input[type=submit]{background:linear-gradient(115deg,#087da8,#39bfc5);color:#fff;border:0;border-radius:999px;box-shadow:0 7px 18px #007ca329;font-weight:800}
+.btn:hover,button:hover,input[type=submit]:hover{filter:brightness(1.05);transform:translateY(-2px)}
+input,select,textarea{border:1px solid #cde6ee;border-radius:12px;background:#fff;color:#173c52}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#39bfc5;box-shadow:0 0 0 3px #39bfc52b}
+a{transition:color .2s ease,background .2s ease,transform .25s ease}
+footer,.site-footer{background:linear-gradient(120deg,#064b70,#087da8 58%,#39aebd);color:#fff}
+footer h2,footer h3,.site-footer h2,.site-footer h3{color:#fff1c8}
+@media(prefers-reduced-motion:no-preference){.btn,button,input[type=submit]{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}.card,.package-card,.feature,.destination,.booking-card{transition:transform .3s ease,box-shadow .3s ease}.card:hover,.package-card:hover,.feature:hover,.destination:hover,.booking-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #006d9c20}}
+@media(max-width:700px){section,.panel,.booking-card,.package-card,.status-card{border-radius:17px}nav{overflow-x:auto;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}/* Ocean Blue homepage visual identity */
+header{position:relative;overflow:hidden}header:after{background:radial-gradient(circle,#ffffff80,transparent 65%)}
+header .top-clock{background:#ffffffc9;border:1px solid #fff;border-radius:18px;color:#075b7d;box-shadow:0 8px 25px #006d9c18}header #clockTime{color:#006d9c}
+.header-travel-scene{border-radius:18px;box-shadow:0 10px 26px #005c7d20}
+.hero{background:linear-gradient(90deg,#e7faffeb 0%,#e7faffb8 45%,#e7faff30 100%),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;min-height:540px;border-bottom:4px solid #bceaf0}
+.hero:before{background:radial-gradient(ellipse at 80% 16%,#fff7c977,transparent 24%),linear-gradient(0deg,#39bfc522,transparent 70%)}
+.hero:after{color:#ffffffd0;text-shadow:0 8px 22px #075b7d40}.hero h2{color:#064b70;text-shadow:0 2px 14px #fff;font-size:clamp(2.1rem,5vw,3.8rem)}.hero p{color:#174e68}
+.hero .btn{background:linear-gradient(115deg,#087da8,#39bfc5);color:#fff}
+section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{background:linear-gradient(#39bfc5,#f1d58b)}
+.feature,.destination,.team-card,.package-card,.gallery-card,.review-card{border:1px solid #d8edf2;background:linear-gradient(145deg,#fff,#f2fbfd);border-radius:20px;box-shadow:0 8px 24px #075c8012}
+.destination-copy{background:linear-gradient(180deg,#fff,#f2fbfd)}.ticket-banner{border-radius:20px;box-shadow:0 9px 24px #075c8020}
+.bus-banner{background:linear-gradient(125deg,#087da8,#39bfc5)}.air-banner{background:linear-gradient(125deg,#167eae,#80cfe0)}.train-banner{background:linear-gradient(125deg,#087b82,#52c5b6)}
+.footer-contact-item{border:1px solid #ffffff40;background:#ffffff15;border-radius:16px}
+@media(prefers-reduced-motion:no-preference){.hero:after{animation:ocean-plane-float 7s ease-in-out infinite}.feature,.destination,.team-card,.package-card,.gallery-card,.review-card{animation:ocean-card-wave 8s ease-in-out infinite}.feature:nth-child(even),.destination:nth-child(even),.team-card:nth-child(even),.package-card:nth-child(even),.gallery-card:nth-child(even),.review-card:nth-child(even){animation-delay:-4s}.scene-plane{animation-duration:10s!important}.car-one{animation-duration:14s!important}.car-two{animation-duration:17s!important}.scene-train{animation-duration:19s!important}}
+@keyframes ocean-card-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes ocean-plane-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@media(max-width:700px){.hero{min-height:450px;background-position:58% center}}
 </style>
 </head>
 <body>
