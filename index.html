@@ -215,6 +215,105 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
 }
 
+
+/* Always-on Family Tour & Travels signature motion theme */
+:root { --travel-glow:#4fd1c5; --travel-sun:#ffd477; }
+html { scroll-behavior:smooth; }
+body {
+  background:linear-gradient(-45deg,#eef6fb,#f2fbf8,#f8f5ed,#edf5ff);
+  background-size:400% 400%;
+  animation:ft-page-breathe 24s ease-in-out infinite;
+}
+header {
+  background-size:cover, 115% auto;
+  animation:ft-header-pan 34s ease-in-out infinite alternate;
+}
+header h1 { animation:ft-title-glow 5s ease-in-out infinite; }
+nav { position:sticky; }
+nav:after {
+  content:""; position:absolute; left:-35%; bottom:0; width:30%; height:2px;
+  background:linear-gradient(90deg,transparent,var(--travel-glow),var(--travel-sun),transparent);
+  animation:ft-nav-light 9s linear infinite; pointer-events:none;
+}
+.hero {
+  background-size:cover, 115% auto;
+  animation:ft-hero-pan 32s ease-in-out infinite alternate;
+}
+.hero:before {
+  background:
+    radial-gradient(circle at 18% 78%,#42d6c52a,transparent 26%),
+    radial-gradient(circle at 82% 22%,#ffd47742,transparent 25%),
+    linear-gradient(120deg,#061b2b22,transparent 55%);
+  animation:ft-hero-aura 10s ease-in-out infinite alternate;
+}
+.hero:after { animation:ft-travel-star 18s ease-in-out infinite alternate; }
+section {
+  isolation:isolate;
+  background:linear-gradient(135deg,#ffffff 0%,#f8fcff 48%,#f1faf8 100%);
+  background-size:220% 220%;
+  animation:ft-section-surface 18s ease-in-out infinite;
+}
+section:before {
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  width:190px; height:190px; right:-100px; top:-110px; border-radius:50%;
+  background:radial-gradient(circle,#67d5c52c 0%,#67d5c500 70%);
+  animation:ft-section-orb 13s ease-in-out infinite alternate;
+}
+section > * { position:relative; z-index:1; }
+section > h2:before { animation:ft-heading-pulse 4s ease-in-out infinite; }
+.feature,.destination,.team-card,.package-card,.gallery-card,.review-card,
+.ticket-banner,.ticket-card,.info,.review-form,.faq-list details {
+  animation:ft-card-float 7s ease-in-out infinite;
+}
+.feature:nth-child(2n),.destination:nth-child(2n),.team-card:nth-child(2n),
+.package-card:nth-child(2n),.gallery-card:nth-child(2n),.review-card:nth-child(2n) {
+  animation-delay:-3.5s;
+}
+.feature:focus-within,.destination:focus-within,.team-card:focus-within,
+.package-card:focus-within,.gallery-card:focus-within { animation-play-state:paused; }
+.destination,.package-card,.gallery-card { overflow:hidden; }
+.destination img,.package-card img,.gallery-card img {
+  animation:ft-image-breathe 16s ease-in-out infinite alternate;
+}
+.btn,form button,.footer-contact-item {
+  position:relative; overflow:hidden;
+}
+.btn:after,form button:after,.footer-contact-item:after {
+  content:""; position:absolute; top:-60%; bottom:-60%; left:-80%; width:38%;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  animation:ft-button-shimmer 8s ease-in-out infinite;
+  pointer-events:none;
+}
+#clockTime { text-shadow:0 0 18px #4fd1c555; animation:ft-clock-glow 4s ease-in-out infinite; }
+.site-footer {
+  background-size:220% 220%;
+  animation:ft-footer-wave 18s ease-in-out infinite;
+}
+.site-footer:before { animation:ft-footer-line 5s ease-in-out infinite; }
+@keyframes ft-page-breathe {
+  0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}
+}
+@keyframes ft-header-pan { from{background-position:center,48% 48%} to{background-position:center,55% 55%} }
+@keyframes ft-hero-pan { from{background-position:center,48% 50%} to{background-position:center,55% 53%} }
+@keyframes ft-title-glow { 0%,100%{text-shadow:0 2px 14px #061a2a55} 50%{text-shadow:0 2px 24px #4fd1c577} }
+@keyframes ft-nav-light { from{left:-35%} to{left:110%} }
+@keyframes ft-hero-aura { from{opacity:.55;transform:scale(1)} to{opacity:1;transform:scale(1.07)} }
+@keyframes ft-travel-star { from{transform:translate3d(0,0,0) rotate(-12deg)} to{transform:translate3d(-22px,15px,0) rotate(-3deg)} }
+@keyframes ft-section-surface { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes ft-section-orb { from{transform:translate3d(0,0,0) scale(.8)} to{transform:translate3d(-35px,28px,0) scale(1.25)} }
+@keyframes ft-heading-pulse { 0%,100%{filter:brightness(1);box-shadow:0 0 0 #4fd1c500} 50%{filter:brightness(1.22);box-shadow:0 0 15px #4fd1c544} }
+@keyframes ft-card-float { 0%,100%{translate:0 0} 50%{translate:0 -3px} }
+@keyframes ft-image-breathe { from{filter:saturate(1);transform:scale(1)} to{filter:saturate(1.12);transform:scale(1.025)} }
+@keyframes ft-button-shimmer { 0%,72%{left:-80%} 100%{left:140%} }
+@keyframes ft-clock-glow { 0%,100%{text-shadow:0 0 10px #4fd1c533} 50%{text-shadow:0 0 22px #4fd1c588} }
+@keyframes ft-footer-wave { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes ft-footer-line { 0%,100%{opacity:.65;transform:scaleX(.8)} 50%{opacity:1;transform:scaleX(1.15)} }
+@media(max-width:620px) {
+  section:before { width:130px;height:130px;right:-75px;top:-75px; }
+  .feature,.destination,.team-card,.package-card,.gallery-card,.review-card { animation-duration:9s; }
+}
+
 </style>
 </head>
 <body>
