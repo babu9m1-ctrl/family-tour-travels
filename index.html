@@ -206,7 +206,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <div class="feature"><b>সহজ বুকিং</b><br>ফর্ম পূরণ করে আপনার ভ্রমণের অনুরোধ পাঠান।</div>
 <div class="feature"><b>সরাসরি যোগাযোগ</b><br>ফোন বা WhatsApp-এ আমাদের সঙ্গে কথা বলুন।</div>
 </div>
-<div class="info" style="margin-top:16px"><p><b>ঠিকানা:</b> <span id="addressText">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</span></p><p><b>মোবাইল:</b> <a id="phoneLink" href="tel:01708000018">01708000018</a></p></div>
+
 </section>
 
 <section id="ticket-services" class="feature-section">
@@ -287,8 +287,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 </section>
 <section id="contact">
 <h2>যোগাযোগ করুন</h2>
-<p><b>মোবাইল:</b> <span id="phoneText">01708000018</span></p>
-<p><b>WhatsApp:</b> <span id="whatsappText">01708000018</span></p>
 <a class="btn" id="contactWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a>
 <a class="btn" id="facebookLink" href="https://www.facebook.com/share/1AkRxurPgU/" target="_blank" rel="noopener">Facebook পেজ</a>
 <h3>আমাদের ঠিকানা</h3>
@@ -428,8 +426,7 @@ function whatsappUrl(number){let n=digits(number);if(n.startsWith('0'))n='88'+n;
 function applySettings(s){
  currentSettings={...defaults,...(s||{})};
  $('businessName').textContent=currentSettings.business_name;$('footerName').textContent=currentSettings.business_name;$('footerCopyrightName').textContent=currentSettings.business_name;$('tagline').textContent=currentSettings.tagline;
- $('addressText').textContent=currentSettings.address;$('phoneText').textContent=currentSettings.phone;$('whatsappText').textContent=currentSettings.whatsapp;$('footerAddress').textContent=currentSettings.address;$('footerPhone').textContent=currentSettings.phone;$('footerWhatsapp').textContent=currentSettings.whatsapp;$('footerPhoneLink').href='tel:'+digits(currentSettings.phone);$('footerWhatsappLink').href=whatsappUrl(currentSettings.whatsapp);$('footerFacebookLink').href=currentSettings.facebook_url||defaults.facebook_url;$('footerMapLink').href='https://maps.google.com/?q='+encodeURIComponent(currentSettings.address||defaults.address);
- $('phoneLink').textContent=currentSettings.phone;$('phoneLink').href='tel:'+digits(currentSettings.phone);
+ $('footerAddress').textContent=currentSettings.address;$('footerPhone').textContent=currentSettings.phone;$('footerWhatsapp').textContent=currentSettings.whatsapp;$('footerPhoneLink').href='tel:'+digits(currentSettings.phone);$('footerWhatsappLink').href=whatsappUrl(currentSettings.whatsapp);$('footerFacebookLink').href=currentSettings.facebook_url||defaults.facebook_url;$('footerMapLink').href='https://maps.google.com/?q='+encodeURIComponent(currentSettings.address||defaults.address);
  $('heroWhatsapp').href=whatsappUrl(currentSettings.whatsapp);$('contactWhatsapp').href=whatsappUrl(currentSettings.whatsapp);
  $('facebookLink').href=currentSettings.facebook_url||defaults.facebook_url;
  const mapQuery=encodeURIComponent(currentSettings.address||defaults.address);
