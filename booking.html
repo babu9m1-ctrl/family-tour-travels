@@ -46,4 +46,16 @@ footer h2,footer h3,.site-footer h2,.site-footer h3{color:#fff1c8}
 const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);$('package').value=params.get('package')||'';
 const today=new Date();$('date').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 $('form').addEventListener('submit',async e=>{e.preventDefault();const b=$('submit');b.disabled=true;b.textContent='জমা হচ্ছে...';const extra=[$('package').value.trim()?'নির্বাচিত প্যাকেজ: '+$('package').value.trim():'',$('extra').value.trim()].filter(Boolean).join('\n');const {data,error}=await supabase.rpc('submit_booking_request',{p_customer_name:$('name').value.trim(),p_customer_phone:$('phone').value.trim(),p_from_place:$('from').value.trim(),p_to_place:$('to').value.trim(),p_travel_date:$('date').value,p_passengers:Number($('pax').value),p_extra_info:extra||null});b.disabled=false;b.textContent='বুকিং অনুরোধ জমা দিন';const n=$('notice');if(error){n.className='notice err';n.textContent='বুকিং জমা হয়নি: '+error.message;return;}n.className='notice ok';n.innerHTML='বুকিং অনুরোধ জমা হয়েছে। আপনার রেফারেন্স নম্বর: <strong>'+String(data).replace(/[&<>"']/g,'')+'</strong><br>নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">বুকিংয়ের অবস্থা দেখুন</a>।';$('form').reset();});
-</script></body></html>
+</script><script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+try{
+ const client=createClient('https://kjrdvxnssrqvlbjmwvag.supabase.co','sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j');
+ const key='family-tour-visitor-session-v1';
+ let sessionId;
+ try{sessionId=localStorage.getItem(key);if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(key,sessionId);}}
+ catch(_){sessionId=crypto.randomUUID();}
+ let referrer='';try{referrer=document.referrer?new URL(document.referrer).hostname:'';}catch(_){}
+ await client.rpc('track_site_visit',{p_session_id:sessionId,p_page_path:location.pathname+(location.hash||''),p_referrer_host:referrer});
+}catch(error){console.warn('Visitor tracking unavailable:',error?.message||error);}
+</script>
+</body></html>
