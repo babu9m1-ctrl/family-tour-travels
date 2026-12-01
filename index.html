@@ -445,7 +445,7 @@ nav a:hover,nav a:focus{background:#fff3b8;color:#064b9b}
  animation:sky-cloud-glow 9s ease-in-out infinite alternate;
 }
 .hero:after{
- content:"✈️";right:7%;top:16%;width:auto;height:auto;
+ content:"✦";right:7%;top:16%;width:auto;height:auto;
  background:none;font-size:clamp(68px,10vw,126px);
  filter:drop-shadow(0 12px 12px #062d5b55);
  animation:sky-plane-loop 13s ease-in-out infinite;
@@ -747,12 +747,12 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 </section>
 
 <section id="ticket-services" class="feature-section">
-<h2>বাস, বিমান ও ট্রেন টিকিট বুকিং</h2>
+<h2>ভ্রমণ সেবা</h2>
 <p class="hint">যে টিকিট প্রয়োজন, নিচের আলাদা ব্যানারে চাপ দিয়ে সরাসরি আমাদের কল করুন। আমরা যোগাযোগের মাধ্যমে আপনার টিকিট বুকিংয়ে সহায়তা করব।</p>
 <div class="ticket-banner-grid">
 <a class="ticket-banner bus-banner" href="tel:01708000018" aria-label="বাস টিকিটের জন্য কল করুন"><span class="ticket-emoji">🚌</span><span class="ticket-banner-copy"><strong>বাস টিকিট</strong><small>বাসের টিকিট বুকিং করতে কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
-<a class="ticket-banner air-banner" href="tel:01708000018" aria-label="বিমান টিকিটের জন্য কল করুন"><span class="ticket-emoji">✈️</span><span class="ticket-banner-copy"><strong>বিমান টিকিট</strong><small>দেশি-বিদেশি ফ্লাইটের টিকিটের জন্য কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
-<a class="ticket-banner train-banner" href="tel:01708000018" aria-label="ট্রেন টিকিটের জন্য কল করুন"><span class="ticket-emoji">🚆</span><span class="ticket-banner-copy"><strong>ট্রেন টিকিট</strong><small>ট্রেনের টিকিট বুকিং করতে কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
+
+
 </div>
 </section>
 <section id="destinations">
@@ -1255,4 +1255,10 @@ header:before{animation:header-ocean-glow 12s ease-in-out infinite alternate}
 header:after{animation:header-ocean-glow 9s ease-in-out infinite alternate-reverse}
 @keyframes header-ocean-glow{from{transform:translate3d(0,0,0) scale(1);opacity:.55}to{transform:translate3d(-22px,12px,0) scale(1.12);opacity:1}}
 @media(prefers-reduced-motion:reduce){header:before,header:after{animation:none!important}}
+</style>
+
+<style>
+/* Ocean theme: no car, airplane or train visuals anywhere on the homepage. */
+.header-travel-scene,.air-banner,.train-banner{display:none!important}
+.hero:after{content:"✦"!important}
 </style>
