@@ -566,17 +566,28 @@ $('resendVerifyBtn').addEventListener('click',async()=>{
  $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
 async function loadBookings(){
  $('bookingsMessage').textContent='বুকিং লোড হচ্ছে...';
- const {data,error}=await supabase.from('bookings').select('id,customer_name,customer_phone,from_place,to_place,travel_date,passengers,extra_info,status,created_at').order('created_at',{ascending:false}).limit(100);
- if(error){$('bookingsMessage').textContent='বুকিং লোড করা যায়নি।';return;}
- $('bookingsMessage').textContent=data.length?'মোট '+data.length+'টি সাম্প্রতিক বুকিং':'এখনও কোনো বুকিং আসেনি।';
+ const [rows,total,pending,confirmed,cancelled]=await Promise.all([
+  supabase.from('bookings').select('id,tracking_code,customer_name,customer_phone,from_place,to_place,travel_date,passengers,extra_info,status,created_at').order('created_at',{ascending:false}).limit(100),
+  supabase.from('bookings').select('id',{count:'exact',head:true}),
+  supabase.from('bookings').select('id',{count:'exact',head:true}).eq('status','pending'),
+  supabase.from('bookings').select('id',{count:'exact',head:true}).eq('status','confirmed'),
+  supabase.from('bookings').select('id',{count:'exact',head:true}).eq('status','cancelled')
+ ]);
+ if(rows.error){$('bookingsMessage').textContent='বুকিং লোড করা যায়নি।';return;}
+ $('adminStats').innerHTML=[['মোট বুকিং',total.count],['অপেক্ষমাণ',pending.count],['নিশ্চিত',confirmed.count],['বাতিল',cancelled.count]].map(x=>'<div class="admin-stat"><small>'+x[0]+'</small><strong>'+Number(x[1]||0).toLocaleString('bn-BD')+'</strong></div>').join('');
+ const data=rows.data||[];
+ $('bookingsMessage').textContent=data.length?'সাম্প্রতিক '+data.length+'টি বুকিং দেখানো হচ্ছে':'এখনও কোনো বুকিং আসেনি।';
  const tbody=$('bookingRows');tbody.replaceChildren();
  data.forEach(b=>{
   const tr=document.createElement('tr');
+  const ref=document.createElement('td');ref.className='booking-ref';ref.textContent=b.tracking_code||'—';tr.append(ref);
   const date=document.createElement('td');date.textContent=b.travel_date||'—';tr.append(date);
   const customer=document.createElement('td');customer.textContent=b.customer_name+' | '+b.customer_phone+(b.extra_info?' | '+b.extra_info:'');tr.append(customer);
   const route=document.createElement('td');route.textContent=(b.from_place||'—')+' → '+(b.to_place||'—');tr.append(route);
   const people=document.createElement('td');people.textContent=String(b.passengers);tr.append(people);
-  const statusCell=document.createElement('td');const sel=document.createElement('select');['pending','confirmed','cancelled'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=({pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',cancelled:'বাতিল'})[v];sel.append(o);});sel.value=b.status;sel.addEventListener('change',async()=>{sel.disabled=true;const {error}=await supabase.from('bookings').update({status:sel.value}).eq('id',b.id);sel.disabled=false;if(error){alert('অবস্থা পরিবর্তন করা যায়নি।');sel.value=b.status;}else{b.status=sel.value;}});statusCell.append(sel);tr.append(statusCell);tbody.append(tr);
+  const statusCell=document.createElement('td');const sel=document.createElement('select');['pending','confirmed','cancelled'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=({pending:'অপেক্ষমাণ',confirmed:'নিশ্চিত',cancelled:'বাতিল'})[v];sel.append(o);});sel.value=b.status;sel.addEventListener('change',async()=>{const previous=b.status;sel.disabled=true;const {error}=await supabase.from('bookings').update({status:sel.value}).eq('id',b.id);sel.disabled=false;if(error){alert('অবস্থা পরিবর্তন করা যায়নি।');sel.value=previous;}else{b.status=sel.value;await loadBookings();}});statusCell.append(sel);tr.append(statusCell);
+  const contact=document.createElement('td');const wa=document.createElement('a');wa.href='https://wa.me/'+String(b.customer_phone||'').replace(/\\D/g,'').replace(/^0/,'88')+'?text='+encodeURIComponent('আপনার বুকিং '+(b.tracking_code||'')+' সম্পর্কে যোগাযোগ করছি।');wa.target='_blank';wa.rel='noopener';wa.textContent='WhatsApp';contact.append(wa);tr.append(contact);
+  tbody.append(tr);
  });
 }
 function fillSettingsForm(){ $('settingName').value=currentSettings.business_name;$('settingTagline').value=currentSettings.tagline;$('settingPhone').value=currentSettings.phone;$('settingWhatsapp').value=currentSettings.whatsapp;$('settingAddress').value=currentSettings.address;$('settingFacebook').value=currentSettings.facebook_url||'';}
