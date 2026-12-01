@@ -364,6 +364,44 @@ form button{background:linear-gradient(110deg,#087f8c,#0b4565);border-radius:999
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Header travel scene: runway, two-car road and railway */
+.header-travel-scene{position:absolute;z-index:2;right:2.2%;top:50%;transform:translateY(-50%);width:min(43%,490px);height:132px;display:grid;grid-template-rows:repeat(3,1fr);gap:7px;pointer-events:none}
+.scene-runway,.scene-road,.scene-rail{position:relative;overflow:hidden;height:36px;border-radius:9px}
+.scene-runway{background:linear-gradient(90deg,#34485b,#526273 50%,#34485b);border:1px solid #9baab7;box-shadow:inset 0 2px 5px #07182788}
+.runway-label{position:absolute;left:9px;top:1px;color:#ffffff9c;font:700 8px/1.2 Arial,sans-serif;letter-spacing:2px}
+.runway-dashes{position:absolute;left:8%;right:8%;top:22px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 30px);opacity:.8}
+.scene-plane{position:absolute;left:2%;top:0px;font-size:25px;filter:drop-shadow(0 3px 3px #07182788);animation:plane-takeoff 8s ease-in-out infinite}
+.scene-road{background:#26313d;border:1px solid #82909c;box-shadow:inset 0 2px 5px #0008}
+.road-center{position:absolute;left:0;right:0;top:17px;height:2px;background:repeating-linear-gradient(90deg,#f6d56f 0 16px,transparent 16px 28px);opacity:.9}
+.scene-car{position:absolute;top:1px;font-size:24px;line-height:1;filter:drop-shadow(0 3px 2px #0008)}
+.car-one{left:-12%;animation:car-forward 9s linear infinite}
+.car-two{right:-12%;animation:car-back 11s linear infinite}
+.scene-rail{background:linear-gradient(180deg,#d8e3e8 0 30%,#526273 31% 68%,#d8e3e8 69%);border:1px solid #a9bac4}
+.rail-line{position:absolute;left:0;right:0;top:9px;height:3px;background:#394b5c;box-shadow:0 1px 2px #fff8}
+.rail-line-two{top:23px}
+.scene-rail:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 13px,#34485b 13px 16px,transparent 16px 27px);opacity:.9}
+.scene-train{position:absolute;left:-25%;top:-2px;font-size:29px;line-height:1;filter:drop-shadow(0 3px 2px #0008);animation:train-pass 12s linear infinite}
+@keyframes plane-takeoff{0%{transform:translate(0,14px) rotate(0deg)}45%{transform:translate(145px,7px) rotate(-3deg)}70%{transform:translate(235px,-13px) rotate(-12deg)}100%{transform:translate(390px,-42px) rotate(-17deg)}}
+@keyframes car-forward{from{transform:translateX(0)}to{transform:translateX(570px)}}
+@keyframes car-back{from{transform:translateX(0)}to{transform:translateX(-570px)}}
+@keyframes train-pass{from{transform:translateX(0)}to{transform:translateX(650px)}}
+@media(max-width:700px){
+ .header-travel-scene{right:2%;top:auto;bottom:12px;transform:none;width:46%;height:104px;gap:5px}
+ .scene-runway,.scene-road,.scene-rail{height:30px}
+ .runway-dashes{top:19px}
+ .scene-car{font-size:20px}
+ .scene-plane{font-size:22px}
+ .scene-train{font-size:25px}
+ header{padding-bottom:126px}
+ header h1,header p,header .top-clock{max-width:100%}
+ @keyframes plane-takeoff{0%{transform:translate(0,12px)}45%{transform:translate(65px,5px) rotate(-3deg)}70%{transform:translate(105px,-9px) rotate(-12deg)}100%{transform:translate(180px,-25px) rotate(-17deg)}}
+ @keyframes car-forward{from{transform:translateX(0)}to{transform:translateX(230px)}}
+ @keyframes car-back{from{transform:translateX(0)}to{transform:translateX(-230px)}}
+ @keyframes train-pass{from{transform:translateX(0)}to{transform:translateX(270px)}}
+}
+@media(prefers-reduced-motion:reduce){.scene-plane,.scene-car,.scene-train{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -372,7 +410,11 @@ form button{background:linear-gradient(110deg,#087f8c,#0b4565);border-radius:999
 <p id="tagline">আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
 <div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
-<div class="travel-motion" aria-hidden="true"><span class="motion-lane plane-lane">✈️</span><span class="motion-lane bus-lane">🚌</span><span class="motion-lane train-lane">🚆</span></div>
+<div class="header-travel-scene" aria-hidden="true">
+ <div class="scene-runway"><span class="runway-label">RUNWAY</span><span class="runway-dashes"></span><span class="scene-plane">✈️</span></div>
+ <div class="scene-road"><span class="road-center"></span><span class="scene-car car-one">🚙</span><span class="scene-car car-two">🚗</span></div>
+ <div class="scene-rail"><span class="rail-line"></span><span class="rail-line rail-line-two"></span><span class="scene-train">🚆</span></div>
+</div>
 </header>
 <nav>
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking.html">অনলাইন বুকিং</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
