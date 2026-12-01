@@ -144,7 +144,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 
 .top-clock{position:relative;z-index:1;margin:14px 0 0;padding:10px 16px;text-align:left;display:inline-block;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;box-shadow:0 8px 24px #061c2a25}.top-clock-label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#ffe09a;margin-bottom:3px}header #clockTime{font-size:clamp(25px,4vw,34px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}header #clockDate{color:#d8f1ef;font-size:13px;font-weight:650;margin:4px 0 0}.visit-counter{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff30;color:#e7f5f3;font-size:13px}.visit-counter strong{color:#ffe09a;font-size:17px;font-variant-numeric:tabular-nums}@media(max-width:600px){.top-clock{margin-top:11px;padding:9px 13px}}
 
-.news-btn{background:linear-gradient(135deg,#f6c85f,#e8a72e)!important;color:#152b3b!important}.news-section{margin-top:26px}.news-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}.news-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#c18a26}.news-heading h2{margin:5px 0 7px}.news-heading .hint{margin:0}.news-open{white-space:nowrap;background:#153b55}.news-frame-wrap{height:720px;max-height:78vh;min-height:420px;overflow:hidden;border:1px solid #dce8e8;border-radius:20px;background:#fff;box-shadow:0 12px 32px #173b4b14}.news-frame-wrap iframe{width:100%;height:100%;border:0;background:#fff}.news-source{font-size:12px;color:#687b86;margin:10px 3px 0}@media(max-width:650px){.news-heading{align-items:flex-start;flex-direction:column}.news-open{align-self:flex-start}.news-frame-wrap{height:650px;max-height:75vh;min-height:400px;border-radius:14px}}
 </style>
 </head>
 <body>
@@ -155,17 +154,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
 </header>
 <nav>
-<a href="#home">হোম</a><a href="#news">নিউজ</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#team">আমাদের টিম</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
+<a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#team">আমাদের টিম</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
 </nav>
 <div class="hero" id="home">
 <p style="font-weight:800;letter-spacing:1px;color:#ffe09a;margin-bottom:10px">✦ FAMILY TOUR &amp; TRAVELS ✦</p><h2>আপনার ভ্রমণ হোক আনন্দময়</h2>
 <p>পরিবার ও বন্ধুদের নিয়ে নিরাপদে ভ্রমণ করুন। আপনার ভ্রমণ পরিকল্পনা জানিয়ে অনলাইন বুকিং অনুরোধ পাঠান।</p>
 <a class="btn" href="#booking">বুকিং করুন</a>
 <a class="btn secondary" id="heroWhatsapp" href="https://wa.me/8801708000018" target="_blank" rel="noopener">WhatsApp</a>
-<a class="btn news-btn" href="#news">📰 সর্বশেষ সংবাদ</a>
 </div>
 <main>
-<section id="news" class="news-section"><div class="news-heading"><div><span class="news-kicker">NEWS UPDATE</span><h2>📰 সর্বশেষ সংবাদ</h2><p class="hint">বাংলাদেশ ও বিশ্বের সাম্প্রতিক খবর এক জায়গায় দেখুন। খবরের বিস্তারিত পড়তে শিরোনামে ক্লিক করুন।</p></div><a class="btn news-open" href="https://bartaboard.com/" target="_blank" rel="noopener">সব খবর দেখুন ↗</a></div><div class="news-frame-wrap"><iframe id="liveNewsFrame" src="https://bartaboard.com/" title="বাংলাদেশের সর্বশেষ সংবাদ" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div><p class="news-source">খবরের উৎস: বিভিন্ন সংবাদমাধ্যমের শিরোনাম সংগ্রহকারী Bartaboard। তাদের সাইটে প্রকাশিত মূল সংবাদ পড়ুন।</p></section>
 <section id="about">
 <h2>আমাদের সম্পর্কে</h2>
 <p>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস-এ আপনাকে স্বাগতম। আপনার ভ্রমণকে সহজ, সুন্দর ও আনন্দময় করতে আমরা পাশে আছি।</p>
