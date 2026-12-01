@@ -108,7 +108,8 @@ footer{margin-top:45px;padding:34px 16px;text-align:center;background:linear-gra
 </form>
 <p class="hint">প্রথমবার হলে নিচের বোতাম দিয়ে এই ইমেইলে অ্যাডমিন অ্যাকাউন্ট তৈরি করুন। ইমেইলে ভেরিফিকেশন এলে সেটি সম্পন্ন করে লগইন করুন।</p>
 <button class="btn" id="signupBtn" type="button">প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি</button>
-<div id="authNotice" class="notice" role="status" aria-live="polite"></div>
+<button class="btn" id="resendVerifyBtn" type="button">ভেরিফিকেশন ইমেইল আবার পাঠান</button>
+ <div id="authNotice" class="notice" role="status" aria-live="polite"></div>
 </div>
 <div id="dashboard" style="display:none">
 <div class="info"><b>অ্যাডমিন হিসেবে প্রবেশ করেছেন।</b> এখান থেকে বুকিং দেখুন এবং ওয়েবসাইটের তথ্য পরিবর্তন করুন।</div>
@@ -237,7 +238,16 @@ $('signupBtn').addEventListener('click',async()=>{
   button.disabled=false;button.textContent='প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি';
  }
 });
-$('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
+$('resendVerifyBtn').addEventListener('click',async()=>{
+  const button=$('resendVerifyBtn');button.disabled=true;button.textContent='ইমেইল পাঠানো হচ্ছে...';
+  try{
+   const {error}=await supabase.auth.resend({type:'signup',email:ADMIN_EMAIL,options:{emailRedirectTo:window.location.origin+window.location.pathname+'#adminPanel'}});
+   if(error)notice('authNotice','ইমেইল আবার পাঠানো যায়নি: '+error.message,'err');
+   else notice('authNotice','ভেরিফিকেশন ইমেইল পাঠানোর অনুরোধ সফল হয়েছে। babu9m1@gmail.com-এর Inbox ও Spam ফোল্ডার দেখুন।','ok');
+  }catch(err){notice('authNotice','ইমেইল পাঠাতে সমস্যা হয়েছে: '+(err?.message||'আবার চেষ্টা করুন।'),'err');}
+  finally{button.disabled=false;button.textContent='ভেরিফিকেশন ইমেইল আবার পাঠান';}
+ });
+ $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
 async function loadBookings(){
  $('bookingsMessage').textContent='বুকিং লোড হচ্ছে...';
  const {data,error}=await supabase.from('bookings').select('id,customer_name,customer_phone,from_place,to_place,travel_date,passengers,extra_info,status,created_at').order('created_at',{ascending:false}).limit(100);
