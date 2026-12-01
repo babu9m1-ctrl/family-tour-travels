@@ -142,7 +142,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 }
 
 
-.top-clock{position:relative;z-index:1;margin:14px 0 0;padding:10px 16px;text-align:left;display:inline-block;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;box-shadow:0 8px 24px #061c2a25}.top-clock-label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#ffe09a;margin-bottom:3px}header #clockTime{font-size:clamp(25px,4vw,34px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}header #clockDate{color:#d8f1ef;font-size:13px;font-weight:650;margin:4px 0 0}@media(max-width:600px){.top-clock{margin-top:11px;padding:9px 13px}}
+.top-clock{position:relative;z-index:1;margin:14px 0 0;padding:10px 16px;text-align:left;display:inline-block;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;box-shadow:0 8px 24px #061c2a25}.top-clock-label{font-size:12px;font-weight:800;letter-spacing:.5px;color:#ffe09a;margin-bottom:3px}header #clockTime{font-size:clamp(25px,4vw,34px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;line-height:1.2}header #clockDate{color:#d8f1ef;font-size:13px;font-weight:650;margin:4px 0 0}.visit-counter{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff30;color:#e7f5f3;font-size:13px}.visit-counter strong{color:#ffe09a;font-size:17px;font-variant-numeric:tabular-nums}@media(max-width:600px){.top-clock{margin-top:11px;padding:9px 13px}}
 </style>
 </head>
 <body>
@@ -150,7 +150,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
 <p id="tagline">আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
-<div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p></div>
+<div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
 </header>
 <nav>
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="#team">আমাদের টিম</a><a href="#booking">বুকিং</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
@@ -302,6 +302,18 @@ async function loadSettings(){
 }
 function updateClock(){const now=new Date();$('clockDate').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('clockTime').textContent=now.toLocaleTimeString('bn-BD');}
 updateClock();setInterval(updateClock,1000);
+async function loadVisitCount(){
+ const el=$('visitCount');
+ try{
+  const {data,error}=await supabase.rpc('record_site_visit');
+  if(error) throw error;
+  el.textContent=Number(data).toLocaleString('bn-BD');
+ }catch(error){
+  console.error('Visit counter:',error.message);
+  el.textContent='এখন পাওয়া যাচ্ছে না';
+ }
+}
+loadVisitCount();
 const today=new Date();$('travelDate').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 loadSettings();
 
