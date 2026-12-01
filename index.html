@@ -332,6 +332,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <h3>কাস্টমার রিভিউ যাচাই</h3>
 <p class="hint">গ্রাহকের মতামত অনুমোদন করলে সেটি সবার ওয়েবসাইটে দেখা যাবে।</p>
 <div id="reviewAdminList" class="admin-list"></div>
+<div class="admin-tools" id="teamManagement">
+<h3>টিম মেম্বার যোগ ও পরিচালনা</h3>
+<p class="hint">সদস্যের ইমেইল লিখে আমন্ত্রণ পাঠান। সদস্য ইমেইলের আমন্ত্রণ লিংক থেকে নিজের পাসওয়ার্ড তৈরি করে লগইন করবেন।</p>
+<form id="teamInviteForm">
+<label for="teamMemberEmail">নতুন সদস্যের ইমেইল</label>
+<input id="teamMemberEmail" type="email" required maxlength="254" placeholder="member@example.com">
+<button id="teamInviteButton" type="submit">সদস্যকে আমন্ত্রণ পাঠান</button>
+<div id="teamInviteNotice" class="notice" role="status" aria-live="polite"></div>
+</form>
+<h3>বর্তমান সদস্য তালিকা</h3>
+<div id="teamMemberList" class="admin-list">সদস্য তালিকা লোড হচ্ছে...</div>
+<p class="hint">সদস্য সরালে তাঁর অ্যাডমিন অনুমতি বন্ধ হবে; তাঁর ইমেইল অ্যাকাউন্ট মুছে যাবে না।</p>
+</div>
 </div>
 
 </div>
@@ -536,7 +549,7 @@ async function verifyAdmin(){
  const {data,error}=await supabase.rpc('is_site_admin');
  if(error){console.error('Admin verification error:',error);notice('authNotice','অ্যাডমিন যাচাই করা যায়নি: '+error.message,'err');showLogin();return false;}
  if(data!==true){notice('authNotice','এই অ্যাকাউন্টটি এখনো অ্যাডমিন নয়। প্রথমে ইমেইল ভেরিফাই করে আবার চেষ্টা করুন।','err');showLogin();return false;}
- showDashboard();await loadBookings();fillSettingsForm();await loadAdminTravelContent();return true;
+ showDashboard();await loadBookings();fillSettingsForm();await loadAdminTravelContent();await loadTeamMembers();return true;
 }
 async function claimThenVerify(){
  const {data,error}=await supabase.rpc('claim_initial_admin');
@@ -602,6 +615,41 @@ $('resendVerifyBtn').addEventListener('click',async()=>{
   finally{button.disabled=false;button.textContent='ভেরিফিকেশন ইমেইল আবার পাঠান';}
  });
  $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin();notice('authNotice','লগআউট হয়েছে।','ok');});
+
+async function teamRequest(payload){
+ const {data,error}=await supabase.functions.invoke('manage-team-members',{body:payload});
+ if(error){
+  let message=error.message||'অনুরোধ সম্পন্ন হয়নি।';
+  try{const detail=await error.context?.json();if(detail?.error)message=detail.error;}catch{}
+  throw new Error(message);
+ }
+ if(data?.error)throw new Error(data.error);
+ return data;
+}
+async function loadTeamMembers(){
+ const box=$('teamMemberList');box.textContent='সদস্য তালিকা লোড হচ্ছে...';
+ try{
+  const data=await teamRequest({action:'list'});
+  const members=data.members||[];
+  if(!members.length){box.textContent='কোনো সদস্য পাওয়া যায়নি।';return;}
+  box.innerHTML=members.map(m=>adminRow(m.email,m.is_owner?'প্রধান অ্যাডমিন':'টিম সদস্য • যোগ: '+new Date(m.created_at).toLocaleDateString('bn-BD'),m.is_owner?'':'<button type="button" class="btn-small" data-remove-member="'+safeText(m.user_id)+'">অনুমতি বাতিল</button>')).join('');
+ }catch(err){box.textContent='সদস্য তালিকা লোড হয়নি: '+err.message;}
+}
+$('teamInviteForm').addEventListener('submit',async e=>{
+ e.preventDefault();const button=$('teamInviteButton');button.disabled=true;button.textContent='আমন্ত্রণ পাঠানো হচ্ছে...';
+ try{
+  const result=await teamRequest({action:'invite',email:$('teamMemberEmail').value.trim()});
+  $('teamInviteForm').reset();notice('teamInviteNotice',result.message||'আমন্ত্রণ পাঠানো হয়েছে।','ok');await loadTeamMembers();
+ }catch(err){notice('teamInviteNotice','আমন্ত্রণ পাঠানো যায়নি: '+err.message,'err');}
+ finally{button.disabled=false;button.textContent='সদস্যকে আমন্ত্রণ পাঠান';}
+});
+$('teamMemberList').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-remove-member]');if(!button)return;
+ if(!confirm('এই সদস্যের অ্যাডমিন অনুমতি বাতিল করবেন?'))return;
+ button.disabled=true;
+ try{const result=await teamRequest({action:'remove',user_id:button.dataset.removeMember});notice('teamInviteNotice',result.message||'অনুমতি বাতিল হয়েছে।','ok');await loadTeamMembers();}
+ catch(err){notice('teamInviteNotice','অনুমতি বাতিল হয়নি: '+err.message,'err');button.disabled=false;}
+});
 async function loadBookings(){
  $('bookingsMessage').textContent='বুকিং লোড হচ্ছে...';
  const [rows,total,pending,confirmed,cancelled]=await Promise.all([
