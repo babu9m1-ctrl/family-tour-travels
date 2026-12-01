@@ -165,6 +165,8 @@ $('bookingForm').addEventListener('submit',async e=>{
 });
 
 function showLogin(){ $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');}
+// Make the hidden admin area open when the visitor taps the Admin navigation link.
+document.querySelector('nav a[href="#adminPanel"]').addEventListener('click',e=>{e.preventDefault();showLogin();$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});});
 function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');}
 async function verifyAdmin(){
  const {data,error}=await supabase.rpc('is_site_admin');
