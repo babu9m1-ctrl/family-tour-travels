@@ -1247,3 +1247,12 @@ if(session){await verifyAdmin();}
 </script>
 </body>
 </html>
+
+<style>
+/* Remove the vehicle animation scene: no cars, aircraft or trains in the header. */
+.header-travel-scene{display:none!important}
+header:before{animation:header-ocean-glow 12s ease-in-out infinite alternate}
+header:after{animation:header-ocean-glow 9s ease-in-out infinite alternate-reverse}
+@keyframes header-ocean-glow{from{transform:translate3d(0,0,0) scale(1);opacity:.55}to{transform:translate3d(-22px,12px,0) scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){header:before,header:after{animation:none!important}}
+</style>
