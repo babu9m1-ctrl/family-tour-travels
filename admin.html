@@ -3,20 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./index.html#adminPanel">
+<meta name="theme-color" content="#102b46">
 <title>অ্যাডমিন লগইন | ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f7fb;color:#102b46;font-family:system-ui,"Noto Sans Bengali",sans-serif}
-main{width:min(92%,440px);padding:30px;border:1px solid #dce7ef;border-radius:20px;background:white;box-shadow:0 16px 40px #102b4615;text-align:center}
-a{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:30px;background:#087f8c;color:white;text-decoration:none;font-weight:700}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#eaf4f8,#f8fbff 55%,#fff4df);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#102b46}.card{width:min(100%,420px);background:#fff;padding:30px;border-radius:24px;box-shadow:0 18px 55px #102b4620;border:1px solid #e4edf3}.logo{width:62px;height:62px;border-radius:18px;background:#e7f5f4;display:grid;place-items:center;font-size:30px;margin:0 auto 16px}h1{text-align:center;font-size:25px;margin:0 0 6px}.sub{text-align:center;color:#64748b;margin:0 0 25px;font-size:14px}label{display:block;font-weight:700;margin:14px 0 7px;font-size:14px}input{width:100%;padding:14px;border:1px solid #d8e2eb;border-radius:12px;font:inherit;outline:none}input:focus{border-color:#07858c;box-shadow:0 0 0 3px #07858c18}button{width:100%;border:0;border-radius:12px;padding:14px;background:#087f8c;color:white;font:700 16px inherit;cursor:pointer;margin-top:18px}button:disabled{opacity:.65;cursor:wait}.link{display:block;text-align:center;color:#087f8c;text-decoration:none;font-weight:650;margin-top:17px;font-size:14px}.msg{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#fff4e5;color:#8a4b08;font-size:13px;line-height:1.5}.foot{text-align:center;color:#8291a2;font-size:12px;margin-top:22px}
 </style>
 </head>
 <body>
-<main>
+<main class="card">
+<div class="logo">✈️</div>
 <h1>অ্যাডমিন লগইন</h1>
-<p>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস-এর নিরাপদ অ্যাডমিন প্যানেলে নেওয়া হচ্ছে…</p>
-<a href="./index.html#adminPanel">এখানে চাপ দিন</a>
+<p class="sub">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</p>
+<form id="loginForm">
+<label for="email">অ্যাডমিন ইমেইল</label>
+<input id="email" type="email" value="babu9m1@gmail.com" readonly>
+<label for="password">পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="আপনার পাসওয়ার্ড লিখুন" autocomplete="current-password" required>
+<button id="loginBtn" type="submit">লগইন করুন</button>
+</form>
+<a class="link" href="#" id="forgot">পাসওয়ার্ড ভুলে গেছেন?</a>
+<div class="msg" id="msg" role="status"></div>
+<div class="foot">নিরাপদ অ্যাডমিন প্রবেশ</div>
 </main>
-<script>location.replace("./index.html#adminPanel");</script>
-</body>
-</html>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://kjrdvxnssrqvlbjmwvag.supabase.co','sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j');
+const email='babu9m1@gmail.com', msg=document.getElementById('msg'), btn=document.getElementById('loginBtn');
+function say(t){msg.textContent=t;msg.style.display='block'}
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();btn.disabled=true;btn.textContent='যাচাই হচ্ছে…';msg.style.display='none';
+ try{
+  const {error}=await supabase.auth.signInWithPassword({email,password:document.getElementById('password').value});
+  if(error)throw error;
+  const claim=await supabase.rpc('claim_initial_admin');
+  if(claim.error)throw claim.error;
+  const check=await supabase.rpc('is_site_admin');
+  if(check.error)throw check.error;
+  if(check.data!==true)throw new Error('এই ইমেইলে অ্যাডমিন অনুমতি পাওয়া যায়নি।');
+  location.href='./index.html#adminPanel';
+ }catch(err){say('লগইন হয়নি: '+(err.message||'আবার চেষ্টা করুন।'));btn.disabled=false;btn.textContent='লগইন করুন'}
+});
+document.getElementById('forgot').addEventListener('click',async e=>{
+ e.preventDefault();try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace('admin.html','index.html')+'#adminPanel'});if(error)throw error;say('পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স ও Spam ফোল্ডার দেখুন।')}catch(err){say('রিসেট লিংক পাঠানো যায়নি: '+err.message)}
+});
+</script>
+</body></html>
