@@ -164,6 +164,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 
 .admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 22px}.admin-stat{padding:17px;border-radius:15px;background:linear-gradient(145deg,#eff8f8,#f7f9fc);border:1px solid #dce9ee}.admin-stat small{display:block;color:#62788d;font-weight:700}.admin-stat strong{display:block;font-size:27px;color:#0b5264;font-variant-numeric:tabular-nums}.booking-ref{font-size:12px;font-weight:800;color:#0b7180;overflow-wrap:anywhere}.table-wrap table{min-width:950px}.gallery-lightbox{display:none;position:fixed;inset:0;z-index:100;background:#071a2bef;align-items:center;justify-content:center;padding:20px}.gallery-lightbox.open{display:flex}.gallery-lightbox img{max-width:min(94vw,1100px);max-height:85vh;object-fit:contain;border-radius:14px}.gallery-lightbox button{position:absolute;top:18px;right:18px;background:#ffffff18;color:#fff;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}.page-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.page-links a{color:#087f8c;font-weight:800;text-decoration:none}
 @media(max-width:620px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat{padding:13px}.admin-stat strong{font-size:23px}}
+
+/* Separate tap-to-call ticket service banners */
+.ticket-banner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.ticket-banner{display:flex;align-items:center;gap:16px;min-height:150px;padding:22px 18px;border-radius:20px;color:#fff;text-decoration:none;box-shadow:0 12px 28px #102b4620;transition:transform .2s,box-shadow .2s}
+.ticket-banner:hover{transform:translateY(-4px);box-shadow:0 17px 34px #102b4630}
+.bus-banner{background:linear-gradient(125deg,#0b3854,#087f8c)}
+.air-banner{background:linear-gradient(125deg,#173c75,#327fc0)}
+.train-banner{background:linear-gradient(125deg,#17543f,#26936c)}
+.ticket-emoji{flex:0 0 62px;width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:#ffffff20;font-size:35px}
+.ticket-banner-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ticket-banner-copy strong{font-size:21px;color:#fff}
+.ticket-banner-copy small{font-size:13px;line-height:1.5;color:#e6f4f5}
+.ticket-banner-copy b{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:30px;background:#fff;color:#15364c;font-size:13px}
+@media(max-width:760px){.ticket-banner-grid{grid-template-columns:1fr}.ticket-banner{min-height:118px;padding:17px}.ticket-banner-copy strong{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -192,6 +207,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #f2bd59;outline-offset:3p
 <div class="feature"><b>সরাসরি যোগাযোগ</b><br>ফোন বা WhatsApp-এ আমাদের সঙ্গে কথা বলুন।</div>
 </div>
 <div class="info" style="margin-top:16px"><p><b>ঠিকানা:</b> <span id="addressText">নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।</span></p><p><b>মোবাইল:</b> <a id="phoneLink" href="tel:01708000018">01708000018</a></p></div>
+</section>
+
+<section id="ticket-services" class="feature-section">
+<h2>বাস, বিমান ও ট্রেন টিকিট বুকিং</h2>
+<p class="hint">যে টিকিট প্রয়োজন, নিচের আলাদা ব্যানারে চাপ দিয়ে সরাসরি আমাদের কল করুন। আমরা যোগাযোগের মাধ্যমে আপনার টিকিট বুকিংয়ে সহায়তা করব।</p>
+<div class="ticket-banner-grid">
+<a class="ticket-banner bus-banner" href="tel:01708000018" aria-label="বাস টিকিটের জন্য কল করুন"><span class="ticket-emoji">🚌</span><span class="ticket-banner-copy"><strong>বাস টিকিট</strong><small>বাসের টিকিট বুকিং করতে কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
+<a class="ticket-banner air-banner" href="tel:01708000018" aria-label="বিমান টিকিটের জন্য কল করুন"><span class="ticket-emoji">✈️</span><span class="ticket-banner-copy"><strong>বিমান টিকিট</strong><small>দেশি-বিদেশি ফ্লাইটের টিকিটের জন্য কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
+<a class="ticket-banner train-banner" href="tel:01708000018" aria-label="ট্রেন টিকিটের জন্য কল করুন"><span class="ticket-emoji">🚆</span><span class="ticket-banner-copy"><strong>ট্রেন টিকিট</strong><small>ট্রেনের টিকিট বুকিং করতে কল করুন</small><b>📞 এখনই কল করুন</b></span></a>
+</div>
 </section>
 <section id="destinations">
 <h2>বাংলাদেশের সুন্দর ভ্রমণ গন্তব্য</h2>
