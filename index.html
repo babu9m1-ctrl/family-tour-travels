@@ -314,6 +314,56 @@ section > h2:before { animation:ft-heading-pulse 4s ease-in-out infinite; }
   .feature,.destination,.team-card,.package-card,.gallery-card,.review-card { animation-duration:9s; }
 }
 
+
+/* NEW SIGNATURE THEME — Family Tour & Travels */
+:root{--ink:#172a42;--muted:#647991;--navy:#09243f;--teal:#078b91;--gold:#f4bd58;--paper:#f4f7fb;--line:#e1e9f0;--white:#fff}
+body{background:radial-gradient(ellipse at 12% 0%,#e3f5f3 0,transparent 32%),linear-gradient(180deg,#f7f9fc,#edf3f8);color:var(--ink)}
+header{position:relative;isolation:isolate;min-height:142px;padding:24px max(20px,calc((100% - 1160px)/2));background:linear-gradient(115deg,#061a32 0%,#0a4058 58%,#087f83 100%);box-shadow:0 12px 35px #061a3230}
+header:before{z-index:-1;right:12%;top:-275px;border-color:#ffffff20;box-shadow:0 0 0 42px #ffffff08,0 0 0 88px #ffffff05}
+header:after{z-index:-1}
+header h1,header p,header .top-clock{z-index:3}
+header h1{font-weight:900;letter-spacing:-.8px;text-shadow:0 3px 18px #00162966}
+header p{max-width:570px}
+.travel-motion{position:absolute;z-index:2;right:2.5%;top:12px;width:43%;height:118px;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.motion-lane{position:absolute;left:0;display:block;white-space:nowrap;font-size:clamp(23px,3vw,34px);filter:drop-shadow(0 5px 6px #00162966);will-change:transform}
+.plane-lane{top:2px;animation:plane-cross 11s linear infinite}
+.bus-lane{top:42px;animation:bus-cross 14s linear infinite}
+.train-lane{top:80px;animation:train-cross 17s linear infinite}
+@keyframes plane-cross{from{transform:translateX(-15%)}to{transform:translateX(245%)}}
+@keyframes bus-cross{from{transform:translateX(245%)}to{transform:translateX(-20%)}}
+@keyframes train-cross{from{transform:translateX(-20%)}to{transform:translateX(245%)}}
+nav{background:#fffffff0;border-bottom:1px solid #dce7ef;box-shadow:0 8px 28px #102b4612}
+nav a{border-radius:999px;transition:background .25s,color .25s,transform .25s}
+nav a:hover,nav a:focus{background:#e1f4ef;color:#087f83;transform:translateY(-2px)}
+.hero{min-height:520px;background-image:linear-gradient(90deg,#061b32ed 0%,#0b3b52c9 53%,#0b354b25 100%),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90");background-position:center;background-size:cover;border-bottom:5px solid #eeb84f}
+.hero:before{background:radial-gradient(ellipse at 80% 18%,#ffd47735,transparent 25%),radial-gradient(ellipse at 70% 100%,#53c7b52a,transparent 38%)}
+.hero h2{font-weight:950;text-shadow:0 4px 24px #00182b88}
+.btn{border-radius:999px;background:linear-gradient(110deg,#ffe09a,#efb84c);box-shadow:0 10px 26px #061a3240}
+.btn:hover{transform:translateY(-4px) scale(1.02)}
+section{border-radius:24px;border:1px solid #e3eaf1;background:linear-gradient(145deg,#fff,#fbfdff);box-shadow:0 16px 42px #102b460d;transition:transform .3s,box-shadow .3s}
+section>h2:before{background:linear-gradient(#078b91,#f4bd58)}
+.feature,.team-card,.package-card,.gallery-card,.review-card{border-radius:20px;border-color:#e0e9ef;box-shadow:0 10px 28px #102b460d;transition:transform .35s,box-shadow .35s}
+.feature:hover,.team-card:hover,.package-card:hover,.gallery-card:hover,.review-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #102b4619}
+.destination{border-radius:22px;box-shadow:0 12px 30px #102b4618}
+.destination img,.package-card img,.gallery-card img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.destination:hover img,.package-card:hover img,.gallery-card:hover img{transform:scale(1.06)}
+input,select,textarea{border-radius:13px;border-color:#d5e1e9}
+input:focus,select:focus,textarea:focus{border-color:#078b91;box-shadow:0 0 0 4px #078b9118}
+form button{background:linear-gradient(110deg,#087f8c,#0b4565);border-radius:999px}
+.site-footer,footer{background:linear-gradient(120deg,#061a32,#0b4059 62%,#087f83)}
+@media(max-width:620px){
+ header{min-height:150px;padding:18px 16px}
+ .travel-motion{right:0;top:8px;width:48%;height:112px;opacity:.68}
+ .motion-lane{font-size:23px}
+ header h1,header p{max-width:65%;position:relative}
+ header .top-clock{position:relative;max-width:65%}
+ .hero{min-height:450px;background-position:58% center}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-lane{animation:none!important}
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -322,6 +372,7 @@ section > h2:before { animation:ft-heading-pulse 4s ease-in-out infinite; }
 <p id="tagline">আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী</p>
 <p>বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
 <div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
+<div class="travel-motion" aria-hidden="true"><span class="motion-lane plane-lane">✈️</span><span class="motion-lane bus-lane">🚌</span><span class="motion-lane train-lane">🚆</span></div>
 </header>
 <nav>
 <a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking.html">অনলাইন বুকিং</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a><a href="#adminPanel">অ্যাডমিন</a>
