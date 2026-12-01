@@ -722,6 +722,14 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 @media(max-width:620px){.contact-details-grid{grid-template-columns:1fr}#contact #mapFrame{height:145px}}
 
 </style>
+<style>
+.visitor-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.visitor-toolbar>div{display:flex;gap:8px;flex-wrap:wrap}
+.visitor-toolbar button{width:auto;padding:9px 14px;border:0;border-radius:10px;background:#e2f7fa;color:#075b7d;font-weight:800;cursor:pointer}
+#visitorStats{margin:12px 0 18px}
+#visitorRows td{font-size:13px}
+@media(max-width:620px){.visitor-toolbar{align-items:flex-start}.visitor-toolbar>div{width:100%}.visitor-toolbar button{flex:1}}
+</style>
 </head>
 <body>
 <header>
@@ -857,6 +865,19 @@ section{border-color:#d8edf2;box-shadow:0 12px 34px #075c8010}section>h2:before{
 <div id="dashboard" style="display:none">
 <div class="info"><b>অ্যাডমিন হিসেবে প্রবেশ করেছেন।</b> এখান থেকে বুকিং দেখুন এবং ওয়েবসাইটের তথ্য পরিবর্তন করুন।</div>
 <h3>বুকিং সারসংক্ষেপ</h3><div id="adminStats" class="admin-stats"><div class="admin-stat"><small>মোট বুকিং</small><strong>—</strong></div><div class="admin-stat"><small>অপেক্ষমাণ</small><strong>—</strong></div><div class="admin-stat"><small>নিশ্চিত</small><strong>—</strong></div><div class="admin-stat"><small>বাতিল</small><strong>—</strong></div></div><h3>বুকিং অনুরোধ</h3><div id="bookingsMessage" class="hint">লোড হচ্ছে...</div><div class="table-wrap"><table><thead><tr><th>রেফারেন্স</th><th>তারিখ</th><th>গ্রাহক</th><th>যাত্রা</th><th>যাত্রী</th><th>অবস্থা</th><th>যোগাযোগ</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+<h3 style="margin-top:28px">ওয়েবসাইট ভিজিটর ও নোটিফিকেশন</h3>
+<div class="admin-stats" id="visitorStats">
+ <div class="admin-stat"><small>মোট ভিউ</small><strong id="adminTotalViews">—</strong></div>
+ <div class="admin-stat"><small>আজকের ভিজিটর</small><strong id="adminVisitorsToday">—</strong></div>
+ <div class="admin-stat"><small>মোট ভিজিটর-দিন</small><strong id="adminVisitorDays">—</strong></div>
+</div>
+<div class="visitor-toolbar">
+ <p class="hint" id="visitorNotice" role="status">নতুন ভিজিটর এলে এখানে দেখা যাবে।</p>
+ <div><button type="button" id="enableVisitorNotifications">ব্রাউজার নোটিফিকেশন চালু</button>
+ <button type="button" id="refreshVisitorAnalytics">রিফ্রেশ</button></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>প্রথম দেখা</th><th>সর্বশেষ দেখা</th><th>পেজ</th><th>রেফারার</th></tr></thead><tbody id="visitorRows"><tr><td colspan="4">ভিজিটর তথ্য লোড হচ্ছে...</td></tr></tbody></table></div>
+<p class="hint">গোপনীয়তা: ওয়েবসাইট IP ঠিকানা বা সুনির্দিষ্ট অবস্থান সংরক্ষণ করে না। ভিজিটর শনাক্ত করতে শুধু ব্রাউজারে তৈরি অস্থায়ী আইডি ব্যবহার হয়।</p>
 <h3 style="margin-top:26px">ওয়েবসাইটের তথ্য পরিবর্তন</h3>
 <form id="settingsForm">
 <label for="settingName">ব্যবসার নাম</label><input id="settingName" required maxlength="160">
@@ -985,10 +1006,25 @@ async function loadSettings(){
 }
 function updateClock(){const now=new Date();$('clockDate').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('clockTime').textContent=now.toLocaleTimeString('bn-BD');}
 updateClock();setInterval(updateClock,1000);
+let lastVisitorSeenAt=null;
+let visitorPollHandle=null;
+function getVisitorSessionId(){
+ const key='family-tour-visitor-session-v1';
+ try{
+  let id=localStorage.getItem(key);
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));localStorage.setItem(key,id);}
+  return id;
+ }catch(_){return crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});}
+}
 async function loadVisitCount(){
  const el=$('visitCount');
  try{
-  const {data,error}=await supabase.rpc('record_site_visit');
+  const referrer=(()=>{try{return document.referrer?new URL(document.referrer).hostname:'';}catch(_){return '';}})();
+  const {data,error}=await supabase.rpc('track_site_visit',{
+   p_session_id:getVisitorSessionId(),
+   p_page_path:location.pathname+(location.hash||''),
+   p_referrer_host:referrer
+  });
   if(error) throw error;
   el.textContent=Number(data).toLocaleString('bn-BD');
  }catch(error){
@@ -997,6 +1033,38 @@ async function loadVisitCount(){
  }
 }
 loadVisitCount();
+async function loadSiteAnalytics(){
+ const body=$('visitorRows');
+ const {data,error}=await supabase.rpc('get_site_analytics');
+ if(error){body.innerHTML='<tr><td colspan="4">ভিজিটর তথ্য পাওয়া যায়নি। অ্যাডমিন অনুমতি যাচাই করুন।</td></tr>';console.error('Visitor analytics:',error);return;}
+ $('adminTotalViews').textContent=Number(data.total_views||0).toLocaleString('bn-BD');
+ $('adminVisitorsToday').textContent=Number(data.visitors_today||0).toLocaleString('bn-BD');
+ $('adminVisitorDays').textContent=Number(data.visitor_days||0).toLocaleString('bn-BD');
+ const recent=Array.isArray(data.recent)?data.recent:[];
+ if(!recent.length){body.innerHTML='<tr><td colspan="4">এখনো কোনো ভিজিটর রেকর্ড নেই।</td></tr>';return;}
+ const newest=recent[0]?.last_seen;
+ if(lastVisitorSeenAt&&newest&&new Date(newest)>new Date(lastVisitorSeenAt)){
+  const msg='আপনার ওয়েবসাইটে নতুন ভিজিটর এসেছে।';
+  $('visitorNotice').textContent=msg;
+  if('Notification' in window && Notification.permission==='granted'){
+   try{new Notification('Family Tour & Travels',{body:msg+' অ্যাডমিন প্যানেলে বিস্তারিত দেখুন।'});}catch(_){}
+  }
+ }
+ if(newest)lastVisitorSeenAt=newest;
+ body.innerHTML=recent.map(v=>'<tr><td>'+safeText(new Date(v.first_seen).toLocaleString('bn-BD'))+'</td><td>'+safeText(new Date(v.last_seen).toLocaleString('bn-BD'))+'</td><td>'+safeText(v.page_path||'/')+'</td><td>'+safeText(v.referrer_host||'সরাসরি')+'</td></tr>').join('');
+}
+function startVisitorMonitoring(){
+ if(visitorPollHandle)clearInterval(visitorPollHandle);
+ loadSiteAnalytics();
+ visitorPollHandle=setInterval(loadSiteAnalytics,30000);
+}
+$('refreshVisitorAnalytics').addEventListener('click',loadSiteAnalytics);
+$('enableVisitorNotifications').addEventListener('click',async()=>{
+ if(!('Notification' in window)){notice('visitorNotice','এই ব্রাউজারে নোটিফিকেশন সুবিধা নেই।','err');return;}
+ const permission=await Notification.requestPermission();
+ if(permission==='granted')notice('visitorNotice','নতুন ভিজিটরের ব্রাউজার নোটিফিকেশন চালু হয়েছে। অ্যাডমিন প্যানেল খোলা থাকলে নোটিফিকেশন পাবেন।','ok');
+ else notice('visitorNotice','নোটিফিকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Site settings থেকে অনুমতি দিন।','err');
+});
 const today=new Date();$('travelDate').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 loadSettings();
 loadPublicTravelContent();
@@ -1112,7 +1180,7 @@ document.querySelector('nav a[href="#adminPanel"]').addEventListener('click',e=>
  }
  window.addEventListener('hashchange',openAdminFromHash);
  openAdminFromHash();
-function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');}
+function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');startVisitorMonitoring();}
 async function verifyAdmin(){
  const {data,error}=await supabase.rpc('is_site_admin');
  if(error){console.error('Admin verification error:',error);notice('authNotice','অ্যাডমিন যাচাই করা যায়নি: '+error.message,'err');showLogin();return false;}
