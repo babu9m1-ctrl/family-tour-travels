@@ -977,6 +977,28 @@ header.site-brand-header .top-clock{display:none!important}
 }
 </style>
 
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "name": "ফ্যামিলি ট্যুর এন্ড ট্রাভেলস",
+  "alternateName": "Family Tour and Travels",
+  "url": "https://babu9m1-ctrl.github.io/family-tour-travels/",
+  "logo": "https://babu9m1-ctrl.github.io/family-tour-travels/assets/family-tour-logo.svg",
+  "image": "https://babu9m1-ctrl.github.io/family-tour-travels/assets/share-preview.svg",
+  "telephone": "+8801708000018",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "নয়মাইল, শাজাহানপুর",
+    "addressLocality": "বগুড়া",
+    "addressCountry": "BD"
+  },
+  "sameAs": [
+    "https://www.facebook.com/share/1AkRxurPgU/"
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-brand-header">
@@ -1690,6 +1712,67 @@ header:after{animation:header-ocean-glow 9s ease-in-out infinite alternate-rever
 @keyframes logo-sky-orbit{from{transform:translate3d(0,0,0) rotate(-7deg)}to{transform:translate3d(24px,15px,0) rotate(8deg)}}
 @media(max-width:620px){.site-brand-header:before{left:-210px!important;top:-280px!important}.site-brand-header:after{right:-85px!important}}
 @media(prefers-reduced-motion:reduce){.site-brand-header:before{animation:none!important}}
+</style>
+
+
+<style id="final-header-usability-fix">
+/* Keep the real brand logo visible and the header steady on every screen. */
+header.site-brand-header{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:24px 16px 20px!important;margin:0!important;overflow:hidden!important;
+  background:
+    radial-gradient(circle at 84% 18%,rgba(255,220,128,.48),transparent 22%),
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.95),transparent 32%),
+    linear-gradient(130deg,#f3fbff 0%,#d9f1ff 48%,#b9e4f8 100%)!important;
+  opacity:1!important;visibility:visible!important;animation:none!important;transition:none!important;
+}
+header.site-brand-header:before{
+  display:block!important;content:""!important;position:absolute!important;z-index:0!important;
+  width:300px!important;height:300px!important;left:-150px!important;top:-220px!important;
+  border:2px solid #5caed322!important;border-radius:50%!important;
+  box-shadow:0 0 0 30px #ffffff38,0 0 0 65px #5caed315!important;
+  background:transparent!important;opacity:1!important;animation:none!important;
+}
+header.site-brand-header:after{
+  display:block!important;content:""!important;position:absolute!important;z-index:0!important;
+  width:180px!important;height:180px!important;right:4%!important;bottom:-135px!important;
+  border-radius:50%!important;background:#ffd47735!important;opacity:1!important;animation:none!important;
+}
+header.site-brand-header .brand-lockup{
+  display:flex!important;position:relative!important;z-index:2!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:min(100%,460px)!important;margin:0 auto!important;gap:8px!important;text-align:center!important;
+}
+header.site-brand-header .brand-logo-image{
+  display:block!important;width:min(100%,430px)!important;height:auto!important;max-height:125px!important;
+  object-fit:contain!important;padding:7px 10px!important;border:1px solid #fff!important;
+  border-radius:17px!important;background:#ffffff!important;
+  box-shadow:0 10px 26px #23658a1c!important;filter:none!important;
+}
+header.site-brand-header .brand-copy{display:none!important}
+header.site-brand-header .top-clock{
+  display:block!important;position:relative!important;z-index:2!important;
+  width:max-content!important;max-width:100%!important;margin:10px auto 0!important;
+  padding:8px 15px!important;text-align:center!important;border:1px solid #ffffff!important;
+  border-radius:15px!important;background:#ffffffc9!important;color:#16466c!important;
+  box-shadow:0 7px 20px #28658a15!important;backdrop-filter:blur(8px)!important;
+}
+header.site-brand-header .top-clock-label{color:#8a6a1b!important}
+header.site-brand-header #clockTime{color:#176b98!important;font-size:clamp(23px,4vw,30px)!important}
+header.site-brand-header #clockDate,header.site-brand-header .visit-counter{color:#426b87!important}
+header.site-brand-header .visit-counter{border-top-color:#c9e5f2!important}
+header.site-brand-header .visit-counter strong{color:#126b9d!important}
+.header-travel-scene{display:none!important}
+.ticket-emoji,.ticket-contact-btn>span:first-child{display:none!important}
+@media(max-width:620px){
+ header.site-brand-header{padding:20px 12px 16px!important}
+ header.site-brand-header .brand-logo-image{width:min(100%,330px)!important;max-height:100px!important}
+ header.site-brand-header .top-clock{margin-top:8px!important;padding:7px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ header.site-brand-header,header.site-brand-header:before,header.site-brand-header:after{animation:none!important;transition:none!important}
+}
 </style>
 
 </body>
