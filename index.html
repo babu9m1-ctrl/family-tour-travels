@@ -912,6 +912,16 @@ input,select,textarea{border-radius:14px!important}
  .site-brand-header .brand-logo-image{width:100%!important;max-height:none!important}
 }
 </style>
+<style id="ticket-contact-buttons">
+.ticket-contact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px auto;max-width:1000px}
+.ticket-contact-btn{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid #c6e8fa;border-radius:16px;background:linear-gradient(135deg,#f2fbff,#dff3ff);color:#12466a;text-decoration:none;box-shadow:0 8px 24px rgba(22,110,160,.09);transition:transform .25s,box-shadow .25s}
+.ticket-contact-btn:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(22,110,160,.16)}
+.ticket-contact-btn>span:first-child{font-size:30px}
+.ticket-contact-btn strong,.ticket-contact-btn small{display:block}
+.ticket-contact-btn strong{font-size:16px}
+.ticket-contact-btn small{margin-top:5px;color:#52758b}
+@media(max-width:600px){.ticket-contact-actions{grid-template-columns:1fr;gap:10px}.ticket-contact-btn{padding:15px}}
+</style>
 </head>
 <body>
 <header class="site-brand-header">
@@ -1027,6 +1037,10 @@ input,select,textarea{border-radius:14px!important}
 </form>
 <p class="hint">আপনার অনুরোধ ওয়েবসাইটে সংরক্ষিত হবে। বুকিং নিশ্চিত করতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
 </section>
+<div class="ticket-contact-actions" aria-label="টিকিটের জন্য যোগাযোগ">
+<a class="ticket-contact-btn train-ticket" href="https://wa.me/8801708000018?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A8%20%E0%A6%9F%E0%A6%BF%E0%A6%95%E0%A6%BF%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><span>🚆</span><span><strong>ট্রেন টিকিটের জন্য যোগাযোগ করুন</strong><small>WhatsApp-এ মেসেজ পাঠান</small></span></a>
+<a class="ticket-contact-btn air-ticket" href="https://wa.me/8801708000018?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%9F%E0%A6%BF%E0%A6%95%E0%A6%BF%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><span>✈️</span><span><strong>বিমান টিকিটের জন্য যোগাযোগ করুন</strong><small>WhatsApp-এ মেসেজ পাঠান</small></span></a>
+</div>
 <section id="contact">
 <h2>যোগাযোগ করুন</h2>
 <div class="contact-details-grid">
