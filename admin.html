@@ -50,7 +50,7 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
  }catch(err){say('লগইন হয়নি: '+(err.message||'আবার চেষ্টা করুন।'));btn.disabled=false;btn.textContent='লগইন করুন'}
 });
 document.getElementById('forgot').addEventListener('click',async e=>{
- e.preventDefault();try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace('admin.html','index.html')+'#adminPanel'});if(error)throw error;say('পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স ও Spam ফোল্ডার দেখুন।')}catch(err){say('রিসেট লিংক পাঠানো যায়নি: '+err.message)}
+ e.preventDefault();try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace('admin.html','index.html')});if(error)throw error;say('পাসওয়ার্ড রিসেটের লিংক আপনার ইমেইলে পাঠানো হয়েছে। ইনবক্স ও Spam ফোল্ডার দেখুন।')}catch(err){say('রিসেট লিংক পাঠানো যায়নি: '+err.message)}
 });
 </script>
 </body></html>
