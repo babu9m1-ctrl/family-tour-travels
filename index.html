@@ -1777,7 +1777,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 }
 
 /* Compact Bangladesh news ticker below the main navigation */
-.bd-news-ticker{display:flex;align-items:center;gap:0;width:100%;min-height:43px;overflow:hidden;background:#073f70;color:#fff;border-bottom:3px solid #19a6b7;box-shadow:0 4px 12px #073f7020}
+.bd-news-ticker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:20;align-items:center;gap:0;width:100%;min-height:46px;overflow:hidden;background:#073f70!important;color:#fff!important;border-bottom:3px solid #19a6b7;box-shadow:0 4px 12px #073f7020;margin:0!important}.bd-news-ticker *{visibility:visible}.bd-news-window{display:block!important;flex:1 1 auto;min-width:0;height:46px;overflow:hidden!important}.bd-news-track{display:flex!important;align-items:center;width:max-content!important;min-width:max-content!important;flex:0 0 auto!important;height:46px;will-change:transform;animation:bdNewsScroll 55s linear infinite!important}.bd-news-item{display:inline-flex!important;align-items:center;flex:0 0 auto;color:#fff!important;white-space:nowrap!important;line-height:46px}
 .bd-news-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:43px;background:#e33b36;color:#fff;font-size:13px;font-weight:900;white-space:nowrap}
 .bd-news-live-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30;animation:bdNewsPulse 1.5s infinite}
 .bd-news-window{flex:1;min-width:0;overflow:hidden}
@@ -1801,6 +1801,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
   var track=document.getElementById('bdNewsTrack');
   if(!track)return;
   var feeds=[
+    {name:'বাংলাদেশের সব খবর',url:'https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn'},
     {name:'প্রথম আলো',url:'https://www.prothomalo.com/stories.rss'},
     {name:'যুগান্তর',url:'https://www.jugantor.com/feed/rss.xml'},
     {name:'কালের কণ্ঠ',url:'https://www.kalerkantho.com/rss.xml'},
