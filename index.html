@@ -1502,7 +1502,7 @@ $('loginForm').addEventListener('submit',async e=>{
 $('forgotPasswordBtn').addEventListener('click',async()=>{
  const button=$('forgotPasswordBtn');button.disabled=true;button.textContent='ইমেইল পাঠানো হচ্ছে...';
  try{
-  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:window.location.origin+window.location.pathname+'#adminPanel'});
+  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:window.location.origin+window.location.pathname});
   if(error)notice('authNotice','রিসেট ইমেইল পাঠানো যায়নি: '+error.message,'err');
   else notice('authNotice','পাসওয়ার্ড রিসেটের লিংক আপনার অ্যাডমিন ইমেইলে পাঠানোর অনুরোধ হয়েছে। Inbox ও Spam দেখুন।','ok');
  }catch(err){notice('authNotice','ইমেইল পাঠাতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।','err');}
@@ -1515,7 +1515,16 @@ $('recoveryForm').addEventListener('submit',async e=>{
  $('recoveryForm').reset();$('recoveryForm').style.display='none';$('loginForm').style.display='block';$('forgotPasswordBtn').style.display='inline-flex';notice('authNotice','নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।','ok');await supabase.auth.signOut();
 });
 supabase.auth.onAuthStateChange((event)=>{
- if(event==='PASSWORD_RECOVERY'){$('recoveryForm').style.display='block';$('loginForm').style.display='none';$('forgotPasswordBtn').style.display='none';notice('authNotice','নতুন পাসওয়ার্ড লিখে সংরক্ষণ করুন।','ok');}
+ if(event==='PASSWORD_RECOVERY'){
+  showLogin();
+  $('recoveryForm').style.display='block';
+  $('loginForm').style.display='none';
+  $('forgotPasswordBtn').style.display='none';
+  $('signupBtn').style.display='none';
+  $('resendVerifyBtn').style.display='none';
+  notice('authNotice','নতুন পাসওয়ার্ড লিখে সংরক্ষণ করুন।','ok');
+  requestAnimationFrame(()=> $('adminPanel').scrollIntoView({behavior:'smooth',block:'start'}));
+ }
 });
 $('signupBtn').addEventListener('click',async()=>{
  const button=$('signupBtn');
