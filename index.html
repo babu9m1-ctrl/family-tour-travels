@@ -1802,38 +1802,73 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
   if(!track)return;
   const feeds=[
     {name:'প্রথম আলো',url:'https://www.prothomalo.com/stories.rss'},
-    {name:'যুগান্তর',url:'https://www.jugantor.com/feed/rss.xml'}
+    {name:'যুগান্তর',url:'https://www.jugantor.com/feed/rss.xml'},
+    {name:'কালের কণ্ঠ',url:'https://www.kalerkantho.com/rss.xml'},
+    {name:'বাংলানিউজ২৪',url:'https://www.banglanews24.com/rss/rss.xml'}
   ];
-  const proxy='https://api.rss2json.com/v1/api.json?rss_url=';
   const fallback=[
     {title:'বাংলাদেশের সর্বশেষ খবর পড়ুন — প্রথম আলো',link:'https://www.prothomalo.com/',source:'প্রথম আলো'},
-    {title:'দেশের সর্বশেষ সংবাদ ও আপডেট — যুগান্তর',link:'https://www.jugantor.com/',source:'যুগান্তর'}
+    {title:'দেশের সর্বশেষ সংবাদ পড়ুন — যুগান্তর',link:'https://www.jugantor.com/',source:'যুগান্তর'},
+    {title:'সর্বশেষ খবর ও আপডেট — কালের কণ্ঠ',link:'https://www.kalerkantho.com/',source:'কালের কণ্ঠ'}
   ];
-  function cleanTitle(v){return String(v||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();}
-  async function loadFeed(feed){
-    const response=await fetch(proxy+encodeURIComponent(feed.url),{cache:'no-store'});
-    if(!response.ok)throw new Error('Feed request failed');
-    const data=await response.json();
-    if(data.status!=='ok'||!Array.isArray(data.items))throw new Error('Feed unavailable');
-    return data.items.slice(0,12).map(x=>({title:cleanTitle(x.title),link:x.link,source:feed.name})).filter(x=>x.title&&x.link);
+  const clean=v=>String(v||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+  async function timedFetch(url){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    try{return await fetch(url,{cache:'no-store',signal:controller.signal});}
+    finally{clearTimeout(timer);}
   }
-  function render(items){
+  async function loadFeed(feed){
+    const rss2json='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
+    try{
+      const res=await timedFetch(rss2json);
+      if(!res.ok)throw new Error('rss2json HTTP '+res.status);
+      const data=await res.json();
+      if(data.status==='ok'&&Array.isArray(data.items)&&data.items.length){
+        return data.items.slice(0,10).map(x=>({title:clean(x.title),link:x.link,source:feed.name})).filter(x=>x.title&&/^https?:\/\//i.test(x.link||''));
+      }
+    }catch(e){/* Try the independent XML proxy below. */}
+    const proxied='https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url);
+    const res=await timedFetch(proxied);
+    if(!res.ok)throw new Error('RSS proxy HTTP '+res.status);
+    const xml=await res.text();
+    const doc=new DOMParser().parseFromString(xml,'text/xml');
+    if(doc.querySelector('parsererror'))throw new Error('Invalid RSS XML');
+    return Array.from(doc.querySelectorAll('item')).slice(0,10).map(item=>{
+      const title=clean(item.querySelector('title')?.textContent);
+      const link=clean(item.querySelector('link')?.textContent||item.querySelector('guid')?.textContent);
+      return {title,link,source:feed.name};
+    }).filter(x=>x.title&&/^https?:\/\//i.test(x.link||''));
+  }
+  function render(items,isLive){
     const chosen=items.length?items:fallback;
-    const make=chosen.map(x=>'<a class="bd-news-item" href="'+x.link.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+x.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' <small>— '+x.source+'</small></a>').join('');
+    const safe=(s)=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const make=chosen.map(x=>'<a class="bd-news-item" href="'+safe(x.link)+'" target="_blank" rel="noopener">'+safe(x.title)+' <small>— '+safe(x.source)+'</small></a>').join('');
     track.innerHTML=make+make;
     track.style.animation='none';
     void track.offsetWidth;
     track.style.animation='bdNewsScroll 65s linear infinite';
+    const label=document.querySelector('.bd-news-label');
+    if(label)label.setAttribute('aria-label',isLive?'লাইভ নিউজ আপডেট':'নিউজ লিংক');
   }
+  let refreshing=false;
   async function refresh(){
-    const results=await Promise.allSettled(feeds.map(loadFeed));
-    const merged=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
-    const unique=Array.from(new Map(merged.map(x=>[x.link,x])).values()).slice(0,18);
-    render(unique);
+    if(refreshing)return;
+    refreshing=true;
+    try{
+      const results=await Promise.allSettled(feeds.map(loadFeed));
+      const merged=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+      const unique=Array.from(new Map(merged.map(x=>[x.link,x])).values()).slice(0,24);
+      if(unique.length)render(unique,true);
+      else if(!track.querySelector('.bd-news-item'))render(fallback,false);
+    }catch(e){
+      if(!track.querySelector('.bd-news-item'))render(fallback,false);
+    }finally{refreshing=false;}
   }
-  render(fallback);
+  render(fallback,false);
   refresh();
-  window.setInterval(refresh,10*60*1000);
+  window.setInterval(refresh,5*60*1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
 </script>
 
