@@ -948,6 +948,29 @@ input,select,textarea{border-radius:14px!important}
 @media(max-width:600px){.support-team-card .support-actions{flex-direction:column}.support-team-card .support-actions a{width:100%;box-sizing:border-box}}
 </style>
 
+
+<style id="full-brand-banner-header">
+/* Full-width branded banner in the site header */
+.site-brand-header{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-height:clamp(250px,42vw,390px)!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#eaf7ff url("assets/share-preview.svg") center center/100% 100% no-repeat!important;
+  border-radius:0!important;
+  box-shadow:0 8px 26px rgba(7,75,112,.14)!important;
+}
+.site-brand-header .brand-lockup,
+.site-brand-header .top-clock{display:none!important}
+.site-brand-header:before,.site-brand-header:after{display:none!important}
+@media(max-width:620px){
+ .site-brand-header{min-height:230px!important;background-size:100% 100%!important}
+}
+</style>
+
 </head>
 <body>
 <header class="site-brand-header">
