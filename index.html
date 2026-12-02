@@ -1358,3 +1358,78 @@ header:after{animation:header-ocean-glow 9s ease-in-out infinite alternate-rever
 .header-travel-scene,.air-banner,.train-banner{display:none!important}
 .hero:after{content:"✦"!important}
 </style>
+
+
+<style>
+/* Full-width scenic cover header with the business logo */
+.site-brand-header{
+  min-height:390px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:18px!important;
+  padding:42px 20px 28px!important;
+  text-align:center!important;
+  background:
+    linear-gradient(115deg,rgba(5,24,43,.78),rgba(5,67,78,.52)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90") center 48%/cover no-repeat!important;
+}
+.site-brand-header:before,.site-brand-header:after{pointer-events:none}
+.site-brand-header .brand-lockup{
+  width:min(100%,1050px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  text-align:center!important;
+}
+.site-brand-header .brand-logo-image{
+  width:min(100%,370px)!important;
+  max-height:150px!important;
+  height:auto!important;
+  object-fit:contain!important;
+  padding:10px 16px!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.24)!important;
+}
+.site-brand-header .brand-copy{text-align:center!important}
+.site-brand-header .brand-copy h1{
+  color:#fff!important;
+  font-size:clamp(26px,4.5vw,43px)!important;
+  text-shadow:0 3px 18px rgba(0,0,0,.45)!important;
+}
+.site-brand-header .brand-copy p{
+  color:#fff!important;
+  text-shadow:0 2px 10px rgba(0,0,0,.5)!important;
+}
+.site-brand-header .brand-copy .brand-subline{font-size:14px!important}
+.site-brand-header .top-clock{
+  margin:0!important;
+  text-align:center!important;
+  background:rgba(4,27,43,.48)!important;
+  backdrop-filter:blur(10px)!important;
+  border-color:rgba(255,255,255,.4)!important;
+}
+@media(max-width:600px){
+  .site-brand-header{
+    min-height:340px!important;
+    padding:30px 15px 22px!important;
+    background-position:56% center!important;
+  }
+  .site-brand-header .brand-lockup{gap:10px!important}
+  .site-brand-header .brand-logo-image{
+    width:min(100%,310px)!important;
+    max-height:125px!important;
+    padding:8px 12px!important;
+  }
+  .site-brand-header .brand-copy h1{font-size:clamp(22px,6.5vw,30px)!important}
+  .site-brand-header .brand-copy .brand-subline{font-size:12px!important}
+  .site-brand-header .top-clock{padding:8px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-brand-header:before,.site-brand-header:after{animation:none!important}
+}
+</style>
