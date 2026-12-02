@@ -1001,17 +1001,11 @@ header.site-brand-header .top-clock{display:none!important}
 </script>
 </head>
 <body>
-<header class="site-brand-header">
-<div class="brand-lockup">
-  <img class="brand-logo-image" src="assets/family-tour-logo.svg" alt="ফ্যামিলি ট্যুর এন্ড ট্রাভেলস লোগো">
-  <div class="brand-copy">
-    <h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
-    <p id="tagline">আপনার ভ্রমণ হোক আনন্দময়</p>
-    <p class="brand-subline">বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
-  </div>
+<!-- Brand and tagline are retained for admin settings; the large top banner/clock strip is intentionally removed. -->
+<div hidden aria-hidden="true">
+  <span id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</span>
+  <span id="tagline">আপনার ভ্রমণ হোক আনন্দময়</span>
 </div>
-<div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
-</header>
 <nav>
 <a href="booking.html">অনলাইন বুকিং অনুরোধ</a><a href="#home">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a>
 </nav>
@@ -1300,8 +1294,8 @@ async function loadSettings(){
  if(error){console.error('Settings read:',error.message);applySettings(defaults);return;}
  applySettings(data||defaults);
 }
-function updateClock(){const now=new Date();$('clockDate').textContent=now.toLocaleDateString('bn-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('clockTime').textContent=now.toLocaleTimeString('bn-BD');}
-updateClock();setInterval(updateClock,1000);
+function updateClock(){/* Clock display removed from the public header. */}
+
 let lastVisitorSeenAt=null;
 let visitorPollHandle=null;
 function getVisitorSessionId(){
@@ -1328,7 +1322,7 @@ async function loadVisitCount(){
   el.textContent='এখন পাওয়া যাচ্ছে না';
  }
 }
-loadVisitCount();
+/* Public visit counter display removed with the top header strip. */
 async function loadSiteAnalytics(){
  const body=$('visitorRows');
  const {data,error}=await supabase.rpc('get_site_analytics');
@@ -1779,6 +1773,13 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 }
 </style>
 
+
+<style id="remove-top-brand-clock-strip">
+/* User requested: remove the entire upper logo/clock/date/visitor strip.
+   Keep the navigation menu and the main travel hero banner directly below it. */
+header.site-brand-header{display:none!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important}
+body>nav{margin-top:0!important}
+</style>
 </body>
 
 
