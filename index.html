@@ -1151,9 +1151,9 @@ header.site-brand-header .top-clock{display:none!important}
 <label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড">
 <button type="submit">লগইন করুন</button>
 </form>
-<button class="btn" id="forgotPasswordBtn" type="button">পাসওয়ার্ড ভুলে গেছেন?</button>
+<button class="btn" id="forgotPasswordBtn" type="button">ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠান</button>
 <form id="recoveryForm" style="display:none"><h3>নতুন পাসওয়ার্ড সেট করুন</h3><label for="newAdminPassword">নতুন পাসওয়ার্ড</label><input id="newAdminPassword" type="password" minlength="8" autocomplete="new-password" required><button type="submit">নতুন পাসওয়ার্ড সংরক্ষণ</button></form>
-<p class="hint">প্রথমবার হলে নিচের বোতাম দিয়ে এই ইমেইলে অ্যাডমিন অ্যাকাউন্ট তৈরি করুন। ইমেইলে ভেরিফিকেশন এলে সেটি সম্পন্ন করে লগইন করুন।</p>
+<p class="hint">প্রধান অ্যাডমিন অ্যাকাউন্ট আগে থেকেই তৈরি আছে। পাসওয়ার্ড মনে না থাকলে নিচের পাসওয়ার্ড রিসেট বাটনে চাপ দিন। আপনার ইমেইলে রিসেট লিংক পাঠানো হবে।</p>
 <button class="btn" id="signupBtn" type="button">প্রথম অ্যাডমিন অ্যাকাউন্ট তৈরি</button>
 <button class="btn" id="resendVerifyBtn" type="button">ভেরিফিকেশন ইমেইল আবার পাঠান</button>
  <div id="authNotice" class="notice" role="status" aria-live="polite"></div>
@@ -1715,6 +1715,10 @@ header:after{animation:header-ocean-glow 9s ease-in-out infinite alternate-rever
 </style>
 
 
+<style id="hide-unused-first-admin-setup">
+/* The owner account is already provisioned and verified; use password recovery instead of duplicate signup. */
+#signupBtn,#resendVerifyBtn{display:none!important}
+</style>
 <style id="final-header-usability-fix">
 /* Keep the real brand logo visible and the header steady on every screen. */
 header.site-brand-header{
