@@ -886,6 +886,32 @@ input,select,textarea{border-radius:14px!important}
 @media(prefers-reduced-motion:reduce){.hero-content{animation:none!important}}
 </style>
 
+<style id="full-width-logo-cover">
+/* Show the complete original brand logo as the main cover banner */
+.site-brand-header{
+ min-height:0!important;
+ padding:22px clamp(12px,3vw,34px)!important;
+ gap:14px!important;
+ background:linear-gradient(135deg,#e9f7ff,#ccecff 52%,#f8fcff)!important;
+}
+.site-brand-header .brand-lockup{
+ width:100%!important;max-width:1200px!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:0!important;
+}
+.site-brand-header .brand-logo-image{
+ display:block!important;width:100%!important;max-width:1100px!important;
+ height:auto!important;max-height:none!important;object-fit:contain!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+.site-brand-header .brand-copy{display:none!important}
+.site-brand-header .top-clock{margin-top:6px!important}
+@media(max-width:620px){
+ .site-brand-header{padding:12px 8px!important}
+ .site-brand-header .brand-logo-image{width:100%!important;max-height:none!important}
+}
+</style>
 </head>
 <body>
 <header class="site-brand-header">
@@ -1558,32 +1584,7 @@ form button{background:linear-gradient(110deg,#168fc2,#17618c)!important}
 
 </body>
 
-<style id="full-width-logo-cover">
-/* Show the complete original brand logo as the main cover banner */
-.site-brand-header{
- min-height:0!important;
- padding:22px clamp(12px,3vw,34px)!important;
- gap:14px!important;
- background:linear-gradient(135deg,#e9f7ff,#ccecff 52%,#f8fcff)!important;
-}
-.site-brand-header .brand-lockup{
- width:100%!important;max-width:1200px!important;
- display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;gap:0!important;
-}
-.site-brand-header .brand-logo-image{
- display:block!important;width:100%!important;max-width:1100px!important;
- height:auto!important;max-height:none!important;object-fit:contain!important;
- padding:0!important;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;
-}
-.site-brand-header .brand-copy{display:none!important}
-.site-brand-header .top-clock{margin-top:6px!important}
-@media(max-width:620px){
- .site-brand-header{padding:12px 8px!important}
- .site-brand-header .brand-logo-image{width:100%!important;max-height:none!important}
-}
-</style>
+
 
 </html>
 
