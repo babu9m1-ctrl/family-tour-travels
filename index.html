@@ -1777,11 +1777,11 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 }
 
 /* Compact Bangladesh news ticker below the main navigation */
-.bd-news-ticker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:20;align-items:center;gap:0;width:100%;min-height:46px;overflow:hidden;background:#073f70!important;color:#fff!important;border-bottom:3px solid #19a6b7;box-shadow:0 4px 12px #073f7020;margin:0!important}.bd-news-ticker *{visibility:visible}.bd-news-window{display:block!important;flex:1 1 auto;min-width:0;height:46px;overflow:hidden!important}.bd-news-track{display:flex!important;align-items:center;width:max-content!important;min-width:max-content!important;flex:0 0 auto!important;height:46px;will-change:transform;animation:bdNewsScroll 55s linear infinite!important}.bd-news-item{display:inline-flex!important;align-items:center;flex:0 0 auto;color:#fff!important;white-space:nowrap!important;line-height:46px}
+.bd-news-ticker{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:20;align-items:center;gap:0;width:100%;min-height:46px;overflow:hidden;background:#073f70!important;color:#fff!important;border-bottom:3px solid #19a6b7;box-shadow:0 4px 12px #073f7020;margin:0!important}.bd-news-ticker *{visibility:visible}.bd-news-window{display:block!important;flex:1 1 auto;min-width:0;height:46px;overflow:hidden!important}.bd-news-track{display:flex!important;align-items:center;width:max-content!important;min-width:max-content!important;flex:0 0 auto!important;height:46px;will-change:transform;animation:bdNewsScroll 120s linear infinite!important}.bd-news-item{display:inline-flex!important;align-items:center;flex:0 0 auto;color:#fff!important;white-space:nowrap!important;line-height:46px}
 .bd-news-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:43px;background:#e33b36;color:#fff;font-size:13px;font-weight:900;white-space:nowrap}
 .bd-news-live-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30;animation:bdNewsPulse 1.5s infinite}
 .bd-news-window{flex:1;min-width:0;overflow:hidden}
-.bd-news-track{display:flex;align-items:center;width:max-content;min-width:100%;will-change:transform;animation:bdNewsScroll 55s linear infinite}
+.bd-news-track{display:flex;align-items:center;width:max-content;min-width:100%;will-change:transform;animation:bdNewsScroll 120s linear infinite}
 .bd-news-track:hover{animation-play-state:paused}
 .bd-news-item{display:inline-flex;align-items:center;gap:9px;padding:0 25px;color:#fff;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
 .bd-news-item:before{content:"◆";color:#ffd45c;font-size:10px}
@@ -1791,7 +1791,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 @keyframes bdNewsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes bdNewsPulse{50%{opacity:.45;transform:scale(.8)}}
 @media(max-width:600px){.bd-news-ticker{min-height:39px}.bd-news-label{min-height:39px;padding:0 9px;font-size:11px}.bd-news-item{padding:0 16px;font-size:12px}.bd-news-all{padding:0 8px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.bd-news-live-dot{animation:none}.bd-news-track{animation:bdNewsScroll 65s linear infinite!important;overflow:visible!important}}
+@media(prefers-reduced-motion:reduce){.bd-news-live-dot{animation:none}.bd-news-track{animation:bdNewsScroll 120s linear infinite!important;overflow:visible!important}}
 
 </style>
 
@@ -1817,7 +1817,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
     track.innerHTML=html+html;
     track.style.animation='none';
     track.offsetHeight;
-    track.style.animation='bdNewsScroll 55s linear infinite';
+    track.style.animation='bdNewsScroll 120s linear infinite';
   }
   function render(items){
     if(!items.length)return;
