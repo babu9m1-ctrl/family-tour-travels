@@ -1176,7 +1176,7 @@ $('dashboard').addEventListener('click',async e=>{
 
 function showLogin(){ $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');}
 // Make the hidden admin area open when the visitor taps the Admin navigation link.
-document.querySelector('nav a[href="#adminPanel"]').addEventListener('click',e=>{e.preventDefault();showLogin();$('adminPanel').scrollIntoView({behavior:'smooth',block:'start'});});
+// Admin panel is no longer linked from the public navigation.
  // Open the admin login panel when the page is loaded directly with #adminPanel.
  function openAdminFromHash(){
   if(window.location.hash==='#adminPanel'){
