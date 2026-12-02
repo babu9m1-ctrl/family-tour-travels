@@ -1017,9 +1017,9 @@ header.site-brand-header .top-clock{display:none!important}
 <a href="booking.html">অনলাইন বুকিং অনুরোধ</a><a href="#about">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a>
 </nav>
 <section class="bd-news-ticker" id="bdNewsTicker" aria-label="বাংলাদেশের সর্বশেষ খবর">
-  <div class="bd-news-label"><span class="bd-news-live-dot"></span> সর্বশেষ খবর</div>
-  <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><a class="bd-news-item" href="https://www.prothomalo.com/" target="_blank" rel="noopener">বাংলাদেশের সর্বশেষ খবর পড়ুন — প্রথম আলো</a><a class="bd-news-item" href="https://www.jugantor.com/" target="_blank" rel="noopener">সর্বশেষ জাতীয় ও আন্তর্জাতিক সংবাদ — যুগান্তর</a><a class="bd-news-item" href="https://www.kalerkantho.com/" target="_blank" rel="noopener">দেশের সর্বশেষ খবর — কালের কণ্ঠ</a></div></div>
-  <a class="bd-news-all" href="https://www.prothomalo.com/" target="_blank" rel="noopener">সব খবর ↗</a>
+  <div class="bd-news-label"><span class="bd-news-live-dot"></span> ব্রেকিং নিউজ</div>
+  <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><span class="bd-news-item bd-news-loading">বাংলাদেশের সর্বশেষ খবর সংগ্রহ করা হচ্ছে...</span></div></div>
+  <div class="bd-news-all" aria-label="স্বয়ংক্রিয় সংবাদ আপডেট">লাইভ আপডেট</div>
 </section>
 <!-- Main promotional hero banner removed at the user's request. -->
 <main>
@@ -1823,7 +1823,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
     if(!items.length)return;
     var html='';
     for(var i=0;i<items.length;i++){
-      html+='<a class="bd-news-item" href="'+esc(items[i].link)+'" target="_blank" rel="noopener">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></a>';
+      html+='<span class="bd-news-item">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></span>';
     }
     track.innerHTML=html;
     animate();
