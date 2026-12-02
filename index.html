@@ -1016,6 +1016,11 @@ header.site-brand-header .top-clock{display:none!important}
 <nav>
 <a href="booking.html">অনলাইন বুকিং অনুরোধ</a><a href="#about">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a>
 </nav>
+<section class="bd-news-ticker" id="bdNewsTicker" aria-label="বাংলাদেশের সর্বশেষ খবর">
+  <div class="bd-news-label"><span class="bd-news-live-dot"></span> সর্বশেষ খবর</div>
+  <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><span class="bd-news-loading">বাংলাদেশের সর্বশেষ খবর লোড হচ্ছে...</span></div></div>
+  <a class="bd-news-all" href="https://www.prothomalo.com/" target="_blank" rel="noopener">সব খবর ↗</a>
+</section>
 <!-- Main promotional hero banner removed at the user's request. -->
 <main>
 <section id="about">
@@ -1770,7 +1775,61 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 @media(prefers-reduced-motion:reduce){
  header.site-brand-header,header.site-brand-header:before,header.site-brand-header:after{animation:none!important;transition:none!important}
 }
+
+/* Compact Bangladesh news ticker below the main navigation */
+.bd-news-ticker{display:flex;align-items:center;gap:0;width:100%;min-height:43px;overflow:hidden;background:#073f70;color:#fff;border-bottom:3px solid #19a6b7;box-shadow:0 4px 12px #073f7020}
+.bd-news-label{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:43px;background:#e33b36;color:#fff;font-size:13px;font-weight:900;white-space:nowrap}
+.bd-news-live-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30;animation:bdNewsPulse 1.5s infinite}
+.bd-news-window{flex:1;min-width:0;overflow:hidden}
+.bd-news-track{display:flex;align-items:center;width:max-content;min-width:100%;animation:bdNewsScroll 65s linear infinite}
+.bd-news-track:hover{animation-play-state:paused}
+.bd-news-item{display:inline-flex;align-items:center;gap:9px;padding:0 25px;color:#fff;text-decoration:none;font-size:13px;font-weight:650;white-space:nowrap}
+.bd-news-item:before{content:"◆";color:#ffd45c;font-size:10px}
+.bd-news-item:hover{color:#ffe08a;text-decoration:underline}
+.bd-news-loading{padding:0 18px;color:#eaf7ff;font-size:13px;white-space:nowrap}
+.bd-news-all{flex:0 0 auto;align-self:stretch;display:flex;align-items:center;padding:0 13px;background:#0b6689;color:#fff;text-decoration:none;font-size:12px;font-weight:850;white-space:nowrap}
+@keyframes bdNewsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes bdNewsPulse{50%{opacity:.45;transform:scale(.8)}}
+@media(max-width:600px){.bd-news-ticker{min-height:39px}.bd-news-label{min-height:39px;padding:0 9px;font-size:11px}.bd-news-item{padding:0 16px;font-size:12px}.bd-news-all{padding:0 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.bd-news-live-dot{animation:none}.bd-news-track{animation:none;overflow-x:auto}}
+
 </style>
+
+
+<script id="bdNewsTickerScript">
+(function(){
+  const track=document.getElementById('bdNewsTrack');
+  if(!track)return;
+  const feeds=[
+    {name:'প্রথম আলো',url:'https://www.prothomalo.com/stories.rss'},
+    {name:'যুগান্তর',url:'https://www.jugantor.com/feed/rss.xml'}
+  ];
+  const proxy='https://api.rss2json.com/v1/api.json?rss_url=';
+  function cleanTitle(value){return String(value||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();}
+  async function loadFeed(feed){
+    const response=await fetch(proxy+encodeURIComponent(feed.url),{cache:'no-store'});
+    if(!response.ok)throw new Error('Feed request failed');
+    const data=await response.json();
+    if(data.status!=='ok'||!Array.isArray(data.items))throw new Error('Feed unavailable');
+    return data.items.slice(0,12).map(item=>({title:cleanTitle(item.title),link:item.link,source:feed.name})).filter(item=>item.title&&item.link);
+  }
+  function render(items){
+    if(!items.length){track.innerHTML='<span class="bd-news-loading">এই মুহূর্তে খবর লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</span>';return;}
+    const make=items.map(item=>'<a class="bd-news-item" href="'+item.link.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+item.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' <small>— '+item.source+'</small></a>').join('');
+    track.innerHTML=make+make;
+  }
+  async function refresh(){
+    try{
+      const results=await Promise.allSettled(feeds.map(loadFeed));
+      const merged=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
+      const unique=Array.from(new Map(merged.map(item=>[item.link,item])).values()).slice(0,18);
+      render(unique);
+    }catch(error){track.innerHTML='<span class="bd-news-loading">এই মুহূর্তে খবর লোড করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</span>';}
+  }
+  refresh();
+  window.setInterval(refresh,10*60*1000);
+})();
+</script>
 
 </body>
 
