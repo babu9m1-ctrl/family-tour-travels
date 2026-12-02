@@ -949,25 +949,31 @@ input,select,textarea{border-radius:14px!important}
 </style>
 
 
-<style id="full-brand-banner-header">
-/* Full-width branded banner in the site header */
-.site-brand-header{
-  position:relative!important;
-  display:block!important;
-  width:100%!important;
-  min-height:clamp(250px,42vw,390px)!important;
-  padding:0!important;
-  margin:0!important;
-  overflow:hidden!important;
+
+
+
+<style id="stable-full-width-header-banner">
+/* Keep the header banner visible continuously; disable decorative fade/orbit effects. */
+header.site-brand-header{
+  position:relative!important;isolation:isolate!important;display:block!important;
+  width:100%!important;min-height:clamp(220px,38vw,360px)!important;
+  height:clamp(220px,38vw,360px)!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
   background:#eaf7ff url("assets/share-preview.svg") center center/100% 100% no-repeat!important;
-  border-radius:0!important;
-  box-shadow:0 8px 26px rgba(7,75,112,.14)!important;
+  opacity:1!important;visibility:visible!important;
+  animation:none!important;transition:none!important;
 }
-.site-brand-header .brand-lockup,
-.site-brand-header .top-clock{display:none!important}
-.site-brand-header:before,.site-brand-header:after{display:none!important}
+header.site-brand-header:before,header.site-brand-header:after{
+  animation:none!important;transition:none!important;opacity:0!important;
+  display:none!important;content:none!important;
+}
+header.site-brand-header .brand-lockup,
+header.site-brand-header .top-clock{display:none!important}
 @media(max-width:620px){
- .site-brand-header{min-height:230px!important;background-size:100% 100%!important}
+  header.site-brand-header{height:210px!important;min-height:210px!important;background-size:100% 100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  header.site-brand-header,header.site-brand-header:before,header.site-brand-header:after{animation:none!important;transition:none!important}
 }
 </style>
 
