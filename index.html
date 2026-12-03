@@ -1412,8 +1412,16 @@ $('bookingForm').addEventListener('submit',async e=>{
    p_extra_info:$('extraInfo').value.trim()||null
   });
   if(error)throw error;
+  let emailNotice='';
+  try{
+   const {error:emailError}=await supabase.functions.invoke('send-booking-email',{body:{tracking_code:trackingCode}});
+   if(emailError){console.warn('Booking email notification failed:',emailError);emailNotice='<br><small>আপনার বুকিং সংরক্ষিত হয়েছে। ইমেইল নোটিফিকেশন পাঠানো নিশ্চিত করা যায়নি; প্রয়োজনে ফোনে যোগাযোগ করুন।</small>';}
+  }catch(emailError){
+   console.warn('Booking email notification failed:',emailError);
+   emailNotice='<br><small>আপনার বুকিং সংরক্ষিত হয়েছে। ইমেইল নোটিফিকেশন পাঠানো নিশ্চিত করা যায়নি; প্রয়োজনে ফোনে যোগাযোগ করুন।</small>';
+  }
   const noticeBox=$('bookingNotice');noticeBox.className='notice ok';
-  noticeBox.innerHTML='আপনার বুকিং অনুরোধ জমা হয়েছে। বুকিং রেফারেন্স: <strong>'+safeText(trackingCode)+'</strong><br>এই নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">এখানে বুকিংয়ের অবস্থা দেখুন</a>। আমরা শিগগিরই যোগাযোগ করব।';
+  noticeBox.innerHTML='আপনার বুকিং অনুরোধ জমা হয়েছে। বুকিং রেফারেন্স: <strong>'+safeText(trackingCode)+'</strong><br>এই নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">এখানে বুকিংয়ের অবস্থা দেখুন</a>। আমরা শিগগিরই যোগাযোগ করব।'+emailNotice;
   $('bookingForm').reset();$('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
  }catch(error){
   console.error('Booking request failed:',error);
