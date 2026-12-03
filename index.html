@@ -1365,17 +1365,23 @@ loadPublicTravelContent();
 
 $('bookingForm').addEventListener('submit',async e=>{
  e.preventDefault();const button=$('bookingSubmit');button.disabled=true;button.textContent='জমা হচ্ছে...';
- const {data:trackingCode,error}=await supabase.rpc('submit_booking_request',{
-  p_customer_name:$('customerName').value.trim(),p_customer_phone:$('customerPhone').value.trim(),
-  p_from_place:$('fromPlace').value.trim(),p_to_place:$('toPlace').value.trim(),
-  p_travel_date:$('travelDate').value,p_passengers:Number($('passengers').value),
-  p_extra_info:$('extraInfo').value.trim()||null
- });
- button.disabled=false;button.textContent='বুকিং অনুরোধ জমা দিন';
- if(error){console.error(error);notice('bookingNotice','দুঃখিত, অনুরোধ জমা হয়নি: '+error.message,'err');return;}
- const noticeBox=$('bookingNotice');noticeBox.className='notice ok';
- noticeBox.innerHTML='আপনার বুকিং অনুরোধ জমা হয়েছে। বুকিং রেফারেন্স: <strong>'+safeText(trackingCode)+'</strong><br>এই নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">এখানে বুকিংয়ের অবস্থা দেখুন</a>। আমরা শিগগিরই যোগাযোগ করব।';
- $('bookingForm').reset();$('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ try{
+  const {data:trackingCode,error}=await supabase.rpc('submit_booking_request',{
+   p_customer_name:$('customerName').value.trim(),p_customer_phone:$('customerPhone').value.trim(),
+   p_from_place:$('fromPlace').value.trim(),p_to_place:$('toPlace').value.trim(),
+   p_travel_date:$('travelDate').value,p_passengers:Number($('passengers').value),
+   p_extra_info:$('extraInfo').value.trim()||null
+  });
+  if(error)throw error;
+  const noticeBox=$('bookingNotice');noticeBox.className='notice ok';
+  noticeBox.innerHTML='আপনার বুকিং অনুরোধ জমা হয়েছে। বুকিং রেফারেন্স: <strong>'+safeText(trackingCode)+'</strong><br>এই নম্বরটি সংরক্ষণ করুন। <a href="booking-status.html">এখানে বুকিংয়ের অবস্থা দেখুন</a>। আমরা শিগগিরই যোগাযোগ করব।';
+  $('bookingForm').reset();$('travelDate').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ }catch(error){
+  console.error('Booking request failed:',error);
+  notice('bookingNotice','দুঃখিত, অনুরোধ জমা হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।','err');
+ }finally{
+  button.disabled=false;button.textContent='বুকিং অনুরোধ জমা দিন';
+ }
 });
 
 
@@ -1409,10 +1415,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('galleryLightbox')
 
 $('reviewForm').addEventListener('submit',async e=>{
  e.preventDefault();const b=$('reviewSubmit');b.disabled=true;b.textContent='জমা হচ্ছে...';
- const {error}=await supabase.from('customer_reviews').insert({customer_name:$('reviewName').value.trim(),rating:Number($('reviewRating').value),review_text:$('reviewText').value.trim(),approved:false});
- b.disabled=false;b.textContent='মতামত জমা দিন';
- if(error){notice('reviewNotice','মতামত জমা হয়নি। পরে আবার চেষ্টা করুন।','err');console.error(error);return;}
- $('reviewForm').reset();notice('reviewNotice','ধন্যবাদ! আপনার মতামত যাচাইয়ের পর প্রকাশ করা হবে।','ok');
+ try{
+  const {error}=await supabase.from('customer_reviews').insert({customer_name:$('reviewName').value.trim(),rating:Number($('reviewRating').value),review_text:$('reviewText').value.trim(),approved:false});
+  if(error)throw error;
+  $('reviewForm').reset();notice('reviewNotice','ধন্যবাদ! আপনার মতামত যাচাইয়ের পর প্রকাশ করা হবে।','ok');
+ }catch(error){
+  console.error('Review submission failed:',error);
+  notice('reviewNotice','মতামত জমা হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।','err');
+ }finally{
+  b.disabled=false;b.textContent='মতামত জমা দিন';
+ }
 });
 function adminRow(title,sub,buttons){return '<div class="admin-row"><div><strong>'+safeText(title)+'</strong><br><small>'+safeText(sub||'')+'</small></div><div class="admin-actions">'+buttons+'</div></div>';}
 async function loadAdminTravelContent(){
@@ -1832,7 +1844,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
     if(!items.length)return;
     var html='';
     for(var i=0;i<items.length;i++){
-      html+='<span class="bd-news-item">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></span>';
+      html+='<a class="bd-news-item" href="'+esc(items[i].link)+'" target="_blank" rel="noopener noreferrer">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></a>';
     }
     track.innerHTML=html;
     animate();
@@ -1868,7 +1880,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
         var item=groups[i][j];
         if(!seen[item.link]){seen[item.link]=true;all.push(item);}
       }
-      if(all.length)render(all.slice(0,25));
+      if(all.length){render(all.slice(0,25));}else{track.innerHTML='<span class="bd-news-item bd-news-loading">এই মুহূর্তে খবর পাওয়া যাচ্ছে না। আবার চেষ্টা করা হচ্ছে...</span>';animate();}
     }).catch(function(){});
   }
   animate();
