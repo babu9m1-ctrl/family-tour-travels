@@ -1482,7 +1482,8 @@ $('dashboard').addEventListener('click',async e=>{
 
 function showLogin(){
  if(bookingPollHandle)clearInterval(bookingPollHandle);
- bookingPollHandle=null;lastBookingIds=null;
+ if(visitorPollHandle)clearInterval(visitorPollHandle);
+ bookingPollHandle=null;visitorPollHandle=null;lastBookingIds=null;
  $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');
 }
 // Make the hidden admin area open when the visitor taps the Admin navigation link.
