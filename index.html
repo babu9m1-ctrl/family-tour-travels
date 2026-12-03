@@ -1502,7 +1502,7 @@ $('loginForm').addEventListener('submit',async e=>{
 $('forgotPasswordBtn').addEventListener('click',async()=>{
  const button=$('forgotPasswordBtn');button.disabled=true;button.textContent='ইমেইল পাঠানো হচ্ছে...';
  try{
-  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:window.location.origin+window.location.pathname.replace(/index\.html$/,'')});
+  const {error}=await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL,{redirectTo:'https://babu9m1-ctrl.github.io/family-tour-travels/'});
   if(error)notice('authNotice','রিসেট ইমেইল পাঠানো যায়নি: '+error.message,'err');
   else notice('authNotice','পাসওয়ার্ড রিসেটের লিংক আপনার অ্যাডমিন ইমেইলে পাঠানোর অনুরোধ হয়েছে। Inbox ও Spam দেখুন।','ok');
  }catch(err){notice('authNotice','ইমেইল পাঠাতে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।','err');}
