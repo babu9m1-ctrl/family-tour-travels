@@ -1302,6 +1302,8 @@ function updateClock(){const now=new Date();$('clockDate').textContent=now.toLoc
 updateClock();setInterval(updateClock,1000);
 let lastVisitorSeenAt=null;
 let visitorPollHandle=null;
+let bookingPollHandle=null;
+let lastBookingIds=null;
 function getVisitorSessionId(){
  const key='family-tour-visitor-session-v1';
  try{
@@ -1352,11 +1354,15 @@ function startVisitorMonitoring(){
  loadSiteAnalytics();
  visitorPollHandle=setInterval(loadSiteAnalytics,30000);
 }
+function startBookingMonitoring(){
+ if(bookingPollHandle)clearInterval(bookingPollHandle);
+ bookingPollHandle=setInterval(loadBookings,30000);
+}
 $('refreshVisitorAnalytics').addEventListener('click',loadSiteAnalytics);
 $('enableVisitorNotifications').addEventListener('click',async()=>{
  if(!('Notification' in window)){notice('visitorNotice','এই ব্রাউজারে নোটিফিকেশন সুবিধা নেই।','err');return;}
  const permission=await Notification.requestPermission();
- if(permission==='granted')notice('visitorNotice','নতুন ভিজিটরের ব্রাউজার নোটিফিকেশন চালু হয়েছে। অ্যাডমিন প্যানেল খোলা থাকলে নোটিফিকেশন পাবেন।','ok');
+ if(permission==='granted')notice('visitorNotice','নতুন ভিজিটর এবং নতুন বুকিংয়ের ব্রাউজার নোটিফিকেশন চালু হয়েছে। অ্যাডমিন প্যানেল খোলা থাকলে নোটিফিকেশন পাবেন।','ok');
  else notice('visitorNotice','নোটিফিকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Site settings থেকে অনুমতি দিন।','err');
 });
 const today=new Date();$('travelDate').min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -1474,7 +1480,11 @@ $('dashboard').addEventListener('click',async e=>{
  if(id.reviewDel)await deleteAdminRow('customer_reviews',id.reviewDel);
 });
 
-function showLogin(){ $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');}
+function showLogin(){
+ if(bookingPollHandle)clearInterval(bookingPollHandle);
+ bookingPollHandle=null;lastBookingIds=null;
+ $('loginArea').style.display='block';$('dashboard').style.display='none';$('logoutBtn').style.display='none';$('adminPanel').classList.add('active');
+}
 // Make the hidden admin area open when the visitor taps the Admin navigation link.
 // Admin panel is no longer linked from the public navigation.
  // Open the admin login panel when the page is loaded directly with #adminPanel.
@@ -1486,7 +1496,10 @@ function showLogin(){ $('loginArea').style.display='block';$('dashboard').style.
  }
  window.addEventListener('hashchange',openAdminFromHash);
  openAdminFromHash();
-function showDashboard(){ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');startVisitorMonitoring();}
+function showDashboard(){
+ $('loginArea').style.display='none';$('dashboard').style.display='block';$('logoutBtn').style.display='inline-block';$('adminPanel').classList.add('active');
+ startVisitorMonitoring();startBookingMonitoring();
+}
 async function verifyAdmin(){
  const {data,error}=await supabase.rpc('is_site_admin');
  if(error){console.error('Admin verification error:',error);notice('authNotice','অ্যাডমিন যাচাই করা যায়নি: '+error.message,'err');showLogin();return false;}
@@ -1613,6 +1626,15 @@ async function loadBookings(){
  if(rows.error){$('bookingsMessage').textContent='বুকিং লোড করা যায়নি।';return;}
  $('adminStats').innerHTML=[['মোট বুকিং',total.count],['অপেক্ষমাণ',pending.count],['নিশ্চিত',confirmed.count],['বাতিল',cancelled.count]].map(x=>'<div class="admin-stat"><small>'+x[0]+'</small><strong>'+Number(x[1]||0).toLocaleString('bn-BD')+'</strong></div>').join('');
  const data=rows.data||[];
+ const currentIds=new Set(data.map(b=>b.id));
+ if(lastBookingIds!==null){
+  const newlyArrived=data.filter(b=>!lastBookingIds.has(b.id));
+  if(newlyArrived.length&&'Notification' in window&&Notification.permission==='granted'){
+   const first=newlyArrived[0];
+   try{new Notification('নতুন বুকিং এসেছে',{body:first.customer_name+' • '+(first.from_place||'—')+' → '+(first.to_place||'—')+(newlyArrived.length>1?' (আরও '+(newlyArrived.length-1)+'টি)':'')});}catch(_){}
+  }
+ }
+ lastBookingIds=currentIds;
  $('bookingsMessage').textContent=data.length?'সাম্প্রতিক '+data.length+'টি বুকিং দেখানো হচ্ছে':'এখনও কোনো বুকিং আসেনি।';
  const tbody=$('bookingRows');tbody.replaceChildren();
  data.forEach(b=>{
