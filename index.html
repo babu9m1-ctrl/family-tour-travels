@@ -1312,6 +1312,7 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j
 const ADMIN_EMAIL = 'babu9m1@gmail.com';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 window.__familyAppReady = true;
+window.supabaseClientForNews = supabase;
 const $ = id => document.getElementById(id);
 const defaults = {business_name:'ফ্যামিলি ট্যুর এন্ড ট্রাভেলস',tagline:'আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী',phone:'01708000018',whatsapp:'01708000018',address:'নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।',facebook_url:'https://www.facebook.com/share/1AkRxurPgU/'};
 let currentSettings = {...defaults};
@@ -1906,70 +1907,42 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 <script id="bdNewsTickerScript">
 (function(){
   var track=document.getElementById('bdNewsTrack');
-  if(!track)return;
-  var feeds=[
-    {name:'বাংলাদেশের সব খবর',url:'https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn'},
-    {name:'প্রথম আলো',url:'https://www.prothomalo.com/stories.rss'},
-    {name:'যুগান্তর',url:'https://www.jugantor.com/feed/rss.xml'},
-    {name:'কালের কণ্ঠ',url:'https://www.kalerkantho.com/rss.xml'},
-    {name:'বাংলানিউজ২৪',url:'https://www.banglanews24.com/rss/rss.xml'},
-    {name:'দ্য ডেইলি স্টার',url:'https://www.thedailystar.net/frontpage/rss.xml'}
-  ];
-  function clean(v){return String(v||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&#x27;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();}
-  function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  if(!track||!window.supabaseClientForNews)return;
+  var client=window.supabaseClientForNews;
+  var lastItems=[];
+  function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
   function animate(){
-    var items=track.querySelectorAll('.bd-news-item');
-    if(!items.length)return;
-    var html=track.innerHTML;
-    track.innerHTML=html+html;
+    var original=track.innerHTML;
+    if(!original)return;
+    track.innerHTML=original+original;
     track.style.animation='none';
     track.offsetHeight;
     track.style.animation='bdNewsScroll 120s linear infinite';
   }
   function render(items){
-    if(!items.length)return;
+    if(!items||!items.length)return;
     var html='';
     for(var i=0;i<items.length;i++){
-      html+='<a class="bd-news-item" href="'+esc(items[i].link)+'" target="_blank" rel="noopener noreferrer">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></a>';
+      var link=String(items[i].link||'');
+      if(!/^https?:\\/\\//i.test(link))continue;
+      html+='<a class="bd-news-item" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></a>';
     }
+    if(!html)return;
     track.innerHTML=html;
     animate();
   }
-  function fetchOne(feed){
-    var url='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url);
-    return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(data){
-      if(data.status!=='ok'||!data.items)throw new Error('Feed error');
-      var out=[];
-      for(var i=0;i<Math.min(data.items.length,8);i++){
-        var x=data.items[i],title=clean(x.title),link=x.link||'';
-        if(title&&/^https?:\/\//i.test(link))out.push({title:title,link:link,source:feed.name});
-      }
-      return out;
-    }).catch(function(){
-      var proxy='https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url);
-      return fetch(proxy,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Proxy error');return r.text();}).then(function(xml){
-        var doc=(new DOMParser()).parseFromString(xml,'text/xml'),nodes=doc.getElementsByTagName('item'),out=[];
-        for(var i=0;i<Math.min(nodes.length,8);i++){
-          var title=clean(nodes[i].getElementsByTagName('title')[0]&&nodes[i].getElementsByTagName('title')[0].textContent);
-          var link=clean(nodes[i].getElementsByTagName('link')[0]&&nodes[i].getElementsByTagName('link')[0].textContent);
-          if(title&&/^https?:\/\//i.test(link))out.push({title:title,link:link,source:feed.name});
-        }
-        return out;
-      });
-    });
+  async function refresh(){
+    try{
+      var result=await client.functions.invoke('get-bd-news',{body:{}});
+      if(result.error)throw result.error;
+      var items=result.data&&Array.isArray(result.data.items)?result.data.items:[];
+      if(items.length){lastItems=items;render(items);}
+      else if(!lastItems.length){track.innerHTML='<span class="bd-news-item bd-news-loading">এই মুহূর্তে নতুন খবর পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা হবে।</span>';}
+    }catch(error){
+      console.warn('News update unavailable:',error);
+      if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">নিউজ আপডেট সাময়িকভাবে বন্ধ। আবার চেষ্টা করা হচ্ছে...</span>';
+    }
   }
-  function refresh(){
-    var jobs=feeds.map(function(feed){return fetchOne(feed).catch(function(){return [];});});
-    Promise.all(jobs).then(function(groups){
-      var all=[],seen={};
-      for(var i=0;i<groups.length;i++)for(var j=0;j<groups[i].length;j++){
-        var item=groups[i][j];
-        if(!seen[item.link]){seen[item.link]=true;all.push(item);}
-      }
-      if(all.length){render(all.slice(0,25));}else{track.innerHTML='<span class="bd-news-item bd-news-loading">এই মুহূর্তে খবর পাওয়া যাচ্ছে না। আবার চেষ্টা করা হচ্ছে...</span>';animate();}
-    }).catch(function(){});
-  }
-  animate();
   refresh();
   window.setInterval(refresh,5*60*1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
