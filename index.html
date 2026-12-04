@@ -1232,9 +1232,10 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 <div class="admin-tools">
 <h3>ফটো গ্যালারি পরিচালনা</h3>
 <form id="galleryAdminForm">
-<label>ছবির শিরোনাম</label><input id="galleryTitle" required maxlength="150">
-<label>ছবির URL</label><input id="galleryImage" type="url" required placeholder="https://...">
-<button type="submit">গ্যালারিতে ছবি যোগ করুন</button><div id="galleryAdminNotice" class="notice"></div>
+<label for="galleryTitle">ছবির শিরোনাম</label><input id="galleryTitle" required maxlength="150">
+<label for="galleryFile">মোবাইল বা কম্পিউটার থেকে ছবি বাছাই করুন (সর্বোচ্চ ৮ MB)</label><input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+<label for="galleryImage">অথবা ছবির URL দিন</label><input id="galleryImage" type="url" placeholder="https://...">
+<button id="gallerySubmit" type="submit">গ্যালারিতে ছবি যোগ করুন</button><div id="galleryAdminNotice" class="notice" role="status" aria-live="polite"></div>
 </form><div id="galleryAdminList" class="admin-list"></div>
 </div>
 <div class="admin-tools">
@@ -1492,10 +1493,31 @@ $('tourAdminForm').addEventListener('submit',async e=>{
  $('tourAdminForm').reset();notice('tourAdminNotice','নতুন প্যাকেজ যোগ হয়েছে।','ok');await loadAdminTravelContent();await loadPublicTravelContent();
 });
 $('galleryAdminForm').addEventListener('submit',async e=>{
- e.preventDefault();const image=validImage($('galleryImage').value);if(!image){notice('galleryAdminNotice','সঠিক ছবির URL দিন।','err');return;}
- const {error}=await supabase.from('gallery_items').insert({title:$('galleryTitle').value.trim(),image_url:image,alt_text:$('galleryTitle').value.trim(),active:true});
- if(error){notice('galleryAdminNotice','ছবি যোগ হয়নি: '+error.message,'err');return;}
- $('galleryAdminForm').reset();notice('galleryAdminNotice','ছবি গ্যালারিতে যোগ হয়েছে।','ok');await loadAdminTravelContent();await loadPublicTravelContent();
+ e.preventDefault();
+ const button=$('gallerySubmit'),file=$('galleryFile').files[0];
+ let image=validImage($('galleryImage').value);
+ if(!file&&!image){notice('galleryAdminNotice','একটি ছবি বাছাই করুন অথবা ছবির URL দিন।','err');return;}
+ if(file&&(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>8*1024*1024)){
+  notice('galleryAdminNotice','JPG, PNG, WEBP বা GIF ছবি দিন; ফাইল ৮ MB-এর বেশি হতে পারবে না।','err');return;
+ }
+ button.disabled=true;button.textContent='ছবি আপলোড হচ্ছে...';
+ let uploadedPath=null;
+ try{
+  if(file){
+   const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif' })[file.type];
+   uploadedPath='gallery/'+crypto.randomUUID()+'.'+ext;
+   const {error:uploadError}=await supabase.storage.from('travel-gallery').upload(uploadedPath,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+   if(uploadError)throw uploadError;
+   image=supabase.storage.from('travel-gallery').getPublicUrl(uploadedPath).data.publicUrl;
+  }
+  const {error}=await supabase.from('gallery_items').insert({title:$('galleryTitle').value.trim(),image_url:image,alt_text:$('galleryTitle').value.trim(),active:true});
+  if(error)throw error;
+  $('galleryAdminForm').reset();notice('galleryAdminNotice','ছবি সফলভাবে আপলোড হয়ে গ্যালারিতে যোগ হয়েছে।','ok');
+  await loadAdminTravelContent();await loadPublicTravelContent();
+ }catch(error){
+  if(uploadedPath){try{await supabase.storage.from('travel-gallery').remove([uploadedPath]);}catch(_){}}
+  notice('galleryAdminNotice','ছবি যোগ হয়নি: '+(error.message||'আবার চেষ্টা করুন।'),'err');
+ }finally{button.disabled=false;button.textContent='গ্যালারিতে ছবি যোগ করুন';}
 });
 $('faqAdminForm').addEventListener('submit',async e=>{
  e.preventDefault();const {error}=await supabase.from('faqs').insert({question:$('faqQuestion').value.trim(),answer:$('faqAnswer').value.trim(),active:true});
