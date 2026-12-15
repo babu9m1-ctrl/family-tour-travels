@@ -1318,6 +1318,7 @@ const ADMIN_EMAIL = 'babu9m1@gmail.com';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 window.__familyAppReady = true;
 window.supabaseClientForNews = supabase;
+window.dispatchEvent(new Event('family-news-client-ready'));
 const $ = id => document.getElementById(id);
 const defaults = {business_name:'ফ্যামিলি ট্যুর এন্ড ট্রাভেলস',tagline:'আপনার নিরাপদ ভ্রমণের বিশ্বস্ত সঙ্গী',phone:'01708000018',whatsapp:'01708000018',address:'নয়মাইল, শাজাহানপুর, বগুড়া, বাংলাদেশ।',facebook_url:'https://www.facebook.com/share/1AkRxurPgU/'};
 let currentSettings = {...defaults};
@@ -1911,6 +1912,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 
 <script id="bdNewsTickerScript">
 (function(){
+  function startNewsTicker(){
   var track=document.getElementById('bdNewsTrack');
   if(!track||!window.supabaseClientForNews)return;
   var client=window.supabaseClientForNews;
@@ -1951,6 +1953,9 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
   refresh();
   window.setInterval(refresh,5*60*1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
+  }
+  if(window.supabaseClientForNews) startNewsTicker();
+  else window.addEventListener('family-news-client-ready',startNewsTicker,{once:true});
 })();
 </script>
 
