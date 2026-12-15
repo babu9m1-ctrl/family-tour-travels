@@ -1040,27 +1040,34 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 
 </head>
 <body>
-<header id="home" class="site-brand-header">
-<div class="brand-lockup">
-  <img class="brand-logo-image" src="assets/family-tour-logo.svg" alt="ফ্যামিলি ট্যুর এন্ড ট্রাভেলস লোগো">
-  <div class="brand-copy">
-    <h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1>
-    <p id="tagline">আপনার ভ্রমণ হোক আনন্দময়</p>
-    <p class="brand-subline">বাংলাদেশের যেকোনো স্থানে ভ্রমণ ও ট্যুর সেবা</p>
-  </div>
+<div class="ft-info-bar">
+ <div class="ft-date"><span>◷</span><span id="clockDate">আজকের তারিখ</span><b>|</b><span id="clockTime">সময়</span></div>
+ <div class="ft-visitors">👥 ভিজিটর: <strong id="visitCount">লোড হচ্ছে...</strong></div>
+ <div class="ft-phones"><a href="tel:01708000018">☎ 01708000018</a><b>|</b><a href="tel:01710552381">01710-552381</a><a class="ft-social" href="https://www.facebook.com/share/1AkRxurPgU/" aria-label="Facebook">f</a><a class="ft-social wa" href="https://wa.me/8801708000018" aria-label="WhatsApp">◉</a></div>
 </div>
-<div class="top-clock" aria-label="বর্তমান সময় ও তারিখ"><div class="top-clock-label">🕒 বর্তমান সময়</div><div id="clockTime"></div><p id="clockDate"></p><div class="visit-counter">👁️ মোট ওয়েবসাইট ভিউ: <strong id="visitCount">লোড হচ্ছে...</strong></div></div>
+<header id="home" class="site-brand-header">
+ <a class="brand-lockup" href="#home" aria-label="Family Tour and Travels Home"><img class="brand-logo-image" src="assets/family-tour-logo.svg" alt="ফ্যামিলি ট্যুর এন্ড ট্রাভেলস লোগো"><span class="brand-copy"><h1 id="businessName">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</h1><p id="tagline">Explore the World with Us</p></span></a>
+ <nav class="ft-main-nav">
+  <a class="active" href="#home">⌂ Home</a><a href="#tourPackages">Tour Package⌄</a><a href="#ticket-services">Ticket Services⌄</a><a href="#gallery">Gallery</a><a href="#about">About Us</a><a href="#contact">Contact Us</a><a class="ft-booking" href="booking.html">▦ Online Booking</a>
+ </nav>
 </header>
-<nav>
-<a href="booking.html">অনলাইন বুকিং অনুরোধ</a><a href="#about">হোম</a><a href="#about">আমাদের সম্পর্কে</a><a href="#destinations">গন্তব্য</a><a href="packages.html">ট্যুর প্যাকেজ</a><a href="#gallery">গ্যালারি</a><a href="#reviews">রিভিউ</a><a href="#team">আমাদের টিম</a><a href="booking-status.html">বুকিং ট্র্যাক</a><a href="#contact">যোগাযোগ</a>
-</nav>
+<section class="ft-hero" aria-label="Family Tour and Travels">
+ <div class="ft-hero-copy"><span class="ft-hero-kicker">ঘুরে আসুন বাংলাদেশের প্রাকৃতিক সৌন্দর্যের মাঝে...</span><h2>Family Tour <em>and Travels</em></h2><p>Travel · Explore · Enjoy</p><a class="ft-hero-cta" href="#tourPackages">ট্যুর প্যাকেজ দেখুন →</a></div>
+ <div class="ft-hero-destinations"><span>সাজেক</span><span>কুয়াকাটা</span><span>সেন্টমার্টিন</span><span>সিলেট</span><span>কক্সবাজার</span></div>
+</section>
 <section class="bd-news-ticker" id="bdNewsTicker" aria-label="বাংলাদেশের সর্বশেষ খবর">
   <div class="bd-news-label"><span class="bd-news-live-dot"></span> ব্রেকিং নিউজ</div>
   <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><span class="bd-news-item bd-news-loading">বাংলাদেশের সর্বশেষ খবর সংগ্রহ করা হচ্ছে...</span></div></div>
   <div class="bd-news-all" aria-label="স্বয়ংক্রিয় সংবাদ আপডেট">লাইভ আপডেট</div>
 </section>
 <!-- Main promotional hero banner removed at the user's request. -->
-<main>
+<main><section class="ft-search-panel" aria-label="ট্যুর খুঁজুন">
+ <label>📍 <select id="ftDestination"><option value="">গন্তব্য নির্বাচন করুন</option><option>সাজেক</option><option>কুয়াকাটা</option><option>সেন্টমার্টিন</option><option>সিলেট</option><option>কক্সবাজার</option></select></label>
+ <label>▦ <input id="ftTravelDate" type="date" aria-label="তারিখ নির্বাচন করুন"></label>
+ <label>♟ <select id="ftGuests" aria-label="কতজন যাবেন?"><option value="">কতজন যাবেন?</option><option>১ জন</option><option>২ জন</option><option>৩ জন</option><option>৪ জন</option><option>৫ জন বা বেশি</option></select></label>
+ <button type="button" onclick="document.getElementById('tourPackages').scrollIntoView({behavior:'smooth'})">⌕ খুঁজুন</button>
+</section>
+
 <section id="about">
 <h2>আমাদের সম্পর্কে</h2>
 <p>ফ্যামিলি ট্যুর এন্ড ট্রাভেলস নিয়মিত বিভিন্ন গন্তব্যে পরিবার, বন্ধু ও ভ্রমণপ্রেমীদের জন্য ট্যুর আয়োজন করে। আমরা ভ্রমণ পরিকল্পনা, ট্যুর প্যাকেজ, গ্রুপ ও পারিবারিক ভ্রমণ এবং গ্রাহকের প্রয়োজন অনুযায়ী বুকিং ও ভ্রমণ-সংক্রান্ত সমন্বয়ে সহায়তা করি। আপনার পছন্দের গন্তব্য, সময় ও প্রয়োজন জানিয়ে আমাদের সঙ্গে যোগাযোগ করুন।</p>
@@ -1167,7 +1174,7 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 <a class="ticket-contact-btn train-ticket" href="https://wa.me/8801708000018?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%9F%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A8%20%E0%A6%9F%E0%A6%BF%E0%A6%95%E0%A6%BF%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><span>🚆</span><span><strong>ট্রেন টিকিটের জন্য যোগাযোগ করুন</strong><small>WhatsApp-এ মেসেজ পাঠান</small></span></a>
 <a class="ticket-contact-btn air-ticket" href="https://wa.me/8801708000018?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8%20%E0%A6%9F%E0%A6%BF%E0%A6%95%E0%A6%BF%E0%A6%9F%20%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><span>✈️</span><span><strong>বিমান টিকিটের জন্য যোগাযোগ করুন</strong><small>WhatsApp-এ মেসেজ পাঠান</small></span></a>
 </div>
-<section id="contact">
+<div class="ft-service-strip"><span>🛡️ নিরাপদ ভ্রমণ</span><i></i><span>🎧 ২৪/৭ সাপোর্ট</span><i></i><span>👥 দক্ষ টিম</span><i></i><span>⭐ সাশ্রয়ী প্যাকেজ</span><i></i><span>👍 বিশ্বস্ত সার্ভিস</span><a href="#contact">📍 যোগাযোগ　›</a></div><section id="contact">
 <h2>যোগাযোগ করুন</h2>
 <div class="contact-details-grid">
 <a class="contact-detail" id="contactPhoneLink" href="tel:01708000018"><span class="contact-detail-icon">☎️</span><span><small>মোবাইল নম্বর</small><strong id="contactPhone">01708000018</strong></span></a>
@@ -2027,6 +2034,57 @@ form button{border-radius:999px!important;background:linear-gradient(110deg,#087
 @media(prefers-reduced-motion:reduce){.hero,.site-brand-header,nav a{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="family-tour-exact-reference-theme">
+:root{--ft-blue:#064b93;--ft-deep:#07366b;--ft-sky:#20a9e5;--ft-green:#20b54b;--ft-ink:#122e50}
+body{background:#f3f9ff;color:var(--ft-ink);font-family:system-ui,"Noto Sans Bengali",Arial,sans-serif}
+.ft-info-bar{height:42px;padding:0 clamp(12px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(90deg,#052d5b,#064c89);color:#fff;font-size:14px;font-weight:750}
+.ft-date,.ft-phones{display:flex;align-items:center;gap:12px;white-space:nowrap}.ft-date #clockDate,.ft-date #clockTime{color:#fff;font-size:14px;font-weight:750;margin:0}.ft-visitors{padding:3px 13px;border-radius:30px;background:#138d43;color:#fff;white-space:nowrap}.ft-visitors strong{font-variant-numeric:tabular-nums}.ft-phones a{color:#fff;text-decoration:none}.ft-social{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0874e8;font-weight:950}.ft-social.wa{background:#10b85b}
+header.site-brand-header{min-height:88px!important;padding:9px clamp(12px,2.5vw,34px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;background:linear-gradient(100deg,#fff,#f4fbff)!important;border:0!important;border-bottom:3px solid #d5edff!important;box-shadow:0 5px 20px #0a4a7915!important}
+header.site-brand-header .brand-lockup{display:flex!important;align-items:center!important;gap:12px!important;max-width:440px!important;width:auto!important;text-decoration:none!important}
+header.site-brand-header .brand-logo-image{width:clamp(245px,28vw,410px)!important;max-height:80px!important;object-fit:contain!important;padding:0!important;filter:none!important}
+header.site-brand-header .brand-copy{display:none!important}
+header.site-brand-header .top-clock{display:none!important}
+.ft-main-nav{position:static!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:4px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.ft-main-nav a{color:#172b43!important;padding:10px 13px!important;border-radius:30px!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important;text-decoration:none!important}
+.ft-main-nav a.active,.ft-main-nav a:hover{background:linear-gradient(110deg,#0752a1,#0876c8)!important;color:#fff!important}
+.ft-main-nav a.ft-booking{margin-left:12px;padding:12px 21px!important;background:linear-gradient(110deg,#0752a1,#0876c8)!important;color:#fff!important;box-shadow:0 6px 18px #0752a133!important}
+.ft-hero{position:relative;isolation:isolate;overflow:hidden;min-height:375px;margin:0!important;padding:42px 4vw 24px!important;border-radius:0!important;border:0!important;background:linear-gradient(90deg,#052d5caa,#0875b044 54%,#05315b20),url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=90") center 52%/cover no-repeat!important;color:white!important;text-align:center!important;box-shadow:none!important}
+.ft-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#06345c50,transparent 65%)}
+.ft-hero-copy{max-width:900px;margin:0 auto;text-shadow:0 3px 15px #00274f88}
+.ft-hero-kicker{display:inline-block;padding:7px 22px;border-radius:30px;background:#063f8dcc;color:#fff;font-size:clamp(14px,2vw,22px);font-weight:900}
+.ft-hero-copy h2{margin:13px 0 0;color:#fff!important;font-size:clamp(38px,6vw,76px)!important;font-weight:1000!important;line-height:1.12!important;text-shadow:0 4px 14px #00224d!important}
+.ft-hero-copy h2 em{color:#21d06b;font-style:normal}.ft-hero-copy p{margin:0;color:#fff;font-family:Georgia,serif;font-size:clamp(20px,3vw,34px);font-style:italic;font-weight:800}
+.ft-hero-cta{display:inline-block;margin-top:13px;padding:10px 22px;border-radius:30px;background:#0753a2;color:white;text-decoration:none;font-weight:900;box-shadow:0 5px 17px #00274f55}
+.ft-hero-destinations{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px auto 0}.ft-hero-destinations span{padding:7px 19px;border:2px solid #fff;border-radius:30px;background:#064b8cdd;color:#fff;font-weight:900;box-shadow:0 4px 12px #00345a55}
+#bdNewsTicker{margin:0!important;border-radius:0!important;border:0!important;background:linear-gradient(90deg,#052f62,#07549b)!important;color:#fff!important;min-height:42px!important}
+#bdNewsTicker .bd-news-label{color:#fff!important;font-weight:950}
+main{max-width:1480px!important;margin:0 auto!important;padding:0 22px!important}
+.ft-search-panel{display:grid;grid-template-columns:1.1fr 1.1fr 1fr auto;gap:12px;align-items:center;margin:14px auto 20px!important;padding:10px 13px!important;border:1px solid #d9ebfa!important;border-radius:17px!important;background:#fff!important;box-shadow:0 6px 22px #15568b18!important}
+.ft-search-panel label{display:flex;align-items:center;gap:9px;min-width:0;margin:0!important;padding:4px 12px;border:1px solid #d9eaf7;border-radius:12px;background:#fff;color:#07547b;font-size:21px}
+.ft-search-panel select,.ft-search-panel input{min-width:0;min-height:39px;padding:5px 4px;border:0!important;box-shadow:none!important;background:transparent!important;color:#253a52;font-size:15px}
+.ft-search-panel button{min-width:190px;min-height:47px;margin:0!important;border-radius:30px!important;background:linear-gradient(110deg,#19b43e,#31c653)!important;color:#fff!important;font-size:18px!important;font-weight:950!important}
+#tourPackages{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 0 25px!important;margin:0!important}
+#tourPackages>h2{justify-content:center!important;margin:0!important;color:#06468a!important;font-size:clamp(27px,3vw,38px)!important}
+#tourPackages>h2:before{content:"✈"!important;width:auto!important;height:auto!important;background:none!important;font-size:28px}
+#tourPackages>h2:after{content:"✈";color:#0876c8;font-size:28px}
+#tourPackages>.hint{text-align:center;margin:0!important}
+.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;margin-top:14px!important}
+.package-card{border:2px solid #dcefff!important;border-radius:13px!important;box-shadow:0 7px 19px #0a589b20!important}
+.package-card img{height:185px!important}
+.package-copy{padding:14px!important}.package-copy h3{color:#064b91!important;font-size:20px!important}
+.package-copy .btn{background:linear-gradient(110deg,#0752a1,#0878c8)!important;color:white!important}
+.ft-service-strip{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;margin:8px 0 20px;padding:13px 12px;border:1px solid #dcecf8;border-radius:17px;background:#fff;box-shadow:0 5px 20px #12578c12;color:#142f4d;font-weight:850}
+.ft-service-strip span{white-space:nowrap}.ft-service-strip i{height:35px;border-left:1px solid #0a4b91}.ft-service-strip a{padding:10px 23px;border-radius:30px;background:linear-gradient(110deg,#0752a1,#0878c8);color:#fff;text-decoration:none}
+section#about,section#ticket-services,section#destinations,section#gallery,section#reviews,section#faq,section#team,section#booking,section#contact{border-radius:18px!important}
+@media(max-width:900px){header.site-brand-header{flex-direction:column!important;gap:8px!important}.ft-main-nav{width:100%!important;justify-content:flex-start!important;overflow-x:auto!important;padding-bottom:4px!important}.ft-main-nav a{font-size:13px!important;padding:8px 11px!important}.ft-hero{min-height:340px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.ft-info-bar{height:auto;min-height:38px;justify-content:center;flex-wrap:wrap;padding:6px 8px;gap:5px;font-size:11px}.ft-date{gap:6px}.ft-date #clockDate{display:none}.ft-date #clockTime{font-size:11px}.ft-phones{gap:7px;font-size:11px}.ft-visitors{font-size:11px;padding:1px 8px}
+header.site-brand-header{min-height:0!important;padding:8px 8px 5px!important}.ft-main-nav{gap:1px!important}.ft-main-nav a{font-size:12px!important;padding:7px 9px!important}.ft-main-nav a.ft-booking{margin-left:3px;padding:8px 12px!important}
+.ft-hero{min-height:340px;padding:32px 12px 20px!important;background-position:55% center!important}.ft-hero-copy h2{font-size:clamp(34px,9vw,51px)!important}.ft-hero-kicker{font-size:13px;padding:6px 12px}.ft-hero-destinations{gap:6px;margin-top:18px}.ft-hero-destinations span{font-size:12px;padding:5px 10px}
+main{padding:0 10px!important}.ft-search-panel{grid-template-columns:1fr 1fr!important;gap:7px!important;padding:8px!important}.ft-search-panel label{font-size:17px;padding:3px 7px}.ft-search-panel select,.ft-search-panel input{font-size:12px}.ft-search-panel button{grid-column:1/-1;width:100%;min-width:0}
+.package-grid{grid-template-columns:1fr!important}.package-card img{height:175px!important}.ft-service-strip{gap:9px;font-size:12px}.ft-service-strip i{display:none}.ft-service-strip span{white-space:normal}.ft-service-strip a{padding:8px 13px}
+}
+</style>
 </body>
 
 
