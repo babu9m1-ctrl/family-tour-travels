@@ -28,6 +28,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Render social preview PNG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1200 -h 630 assets/share-preview.svg -o assets/share-preview.png
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
