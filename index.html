@@ -1075,6 +1075,12 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
  <label>♟ <select id="ftGuests" aria-label="কতজন যাবেন?"><option value="">কতজন যাবেন?</option><option>১ জন</option><option>২ জন</option><option>৩ জন</option><option>৪ জন</option><option>৫ জন বা বেশি</option></select></label>
  <button type="button" onclick="document.getElementById('tourPackages').scrollIntoView({behavior:'smooth'})">⌕ খুঁজুন</button>
 </section>
+<section id="ft-bogura-weather" class="ft-weather" aria-label="বগুড়ার আজকের আবহাওয়া">
+ <div class="ft-weather-heading"><span>🌤️</span><div><strong>আজকের আবহাওয়া</strong><small>বগুড়া, বাংলাদেশ</small></div></div>
+ <div class="ft-weather-main"><strong id="ftWeatherTemp">--°C</strong><span id="ftWeatherDesc">আবহাওয়া লোড হচ্ছে...</span></div>
+ <div class="ft-weather-details"><span>🌡️ সর্বোচ্চ/সর্বনিম্ন <b id="ftWeatherRange">--° / --°</b></span><span>🌧️ বৃষ্টির সম্ভাবনা <b id="ftWeatherRain">--%</b></span><span>💨 বাতাস <b id="ftWeatherWind">-- কিমি/ঘণ্টা</b></span></div>
+ <small class="ft-weather-updated" id="ftWeatherUpdated">লাইভ আবহাওয়ার তথ্য</small>
+</section>
 <section id="tourPackages" class="feature-section">
 <h2>আমাদের ট্যুর প্যাকেজ</h2>
 <p class="hint">আপনার পছন্দের গন্তব্য বেছে নিন। মূল্য ও বুকিং নিশ্চিত করতে আমাদের সঙ্গে যোগাযোগ করুন।</p>
@@ -2153,6 +2159,31 @@ main{padding:0 10px!important}.ft-search-panel{grid-template-columns:1fr 1fr!imp
 @media(max-width:900px){.ft-ticket-dropdown>summary{font-size:13px;padding:8px 11px}}
 @media(max-width:620px){.ft-ticket-dropdown>summary{font-size:12px;padding:7px 9px}.ft-ticket-menu{position:fixed;top:auto;left:auto;min-width:165px}}
 </style>
+
+
+<style id="ft-bogura-weather-style">
+.ft-weather{display:grid;grid-template-columns:minmax(150px,1fr) auto 2fr auto;align-items:center;gap:16px;margin:12px 0 20px!important;padding:13px 18px!important;border:1px solid #cfe6f7!important;border-radius:15px!important;background:linear-gradient(110deg,#f1faff,#fff)!important;box-shadow:0 6px 20px #07528b12!important}
+.ft-weather-heading{display:flex;align-items:center;gap:10px;color:#064b91}.ft-weather-heading>span{font-size:28px}.ft-weather-heading strong,.ft-weather-heading small{display:block}.ft-weather-heading strong{font-size:16px}.ft-weather-heading small{color:#648097;font-size:12px}
+.ft-weather-main{display:flex;align-items:center;gap:9px;white-space:nowrap}.ft-weather-main strong{font-size:28px;color:#07569a;line-height:1}.ft-weather-main span{font-size:13px;color:#46657d}
+.ft-weather-details{display:flex;align-items:center;justify-content:space-around;gap:12px;flex-wrap:wrap;color:#547087;font-size:12px}.ft-weather-details b{color:#153e60}.ft-weather-updated{color:#7890a3;font-size:10px;text-align:right}
+@media(max-width:700px){.ft-weather{grid-template-columns:1fr auto;gap:9px 12px;padding:11px 13px!important}.ft-weather-main{justify-self:end}.ft-weather-details{grid-column:1/-1;justify-content:space-between;gap:7px;font-size:11px}.ft-weather-updated{grid-column:1/-1;text-align:left}}
+</style>
+<script id="ft-bogura-weather-script">
+(function(){
+ const el=id=>document.getElementById(id);
+ const labels={0:"পরিষ্কার আকাশ",1:"মূলত পরিষ্কার",2:"আংশিক মেঘলা",3:"মেঘলা",45:"কুয়াশা",48:"ঘন কুয়াশা",51:"হালকা গুঁড়ি বৃষ্টি",53:"গুঁড়ি বৃষ্টি",55:"ঘন গুঁড়ি বৃষ্টি",61:"হালকা বৃষ্টি",63:"মাঝারি বৃষ্টি",65:"ভারী বৃষ্টি",71:"হালকা তুষার",80:"বৃষ্টির ঝাপটা",81:"মাঝারি বৃষ্টির ঝাপটা",82:"ভারী বৃষ্টির ঝাপটা",95:"বজ্রসহ বৃষ্টি"};
+ const url="https://api.open-meteo.com/v1/forecast?latitude=24.8465&longitude=89.3773&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=Asia%2FDhaka";
+ fetch(url).then(r=>{if(!r.ok)throw Error("weather unavailable");return r.json()}).then(d=>{
+  const c=d.current,day=d.daily,code=c.weather_code;
+  el("ftWeatherTemp").textContent=Math.round(c.temperature_2m)+"°C";
+  el("ftWeatherDesc").textContent=labels[code]||"আবহাওয়ার তথ্য";
+  el("ftWeatherRange").textContent=Math.round(day.temperature_2m_max[0])+"° / "+Math.round(day.temperature_2m_min[0])+"°";
+  el("ftWeatherRain").textContent=(day.precipitation_probability_max?.[0]??0)+"%";
+  el("ftWeatherWind").textContent=Math.round(c.wind_speed_10m)+" কিমি/ঘণ্টা";
+  const t=new Date(c.time);el("ftWeatherUpdated").textContent="সর্বশেষ আপডেট: "+t.toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"});
+ }).catch(()=>{el("ftWeatherDesc").textContent="আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না";el("ftWeatherUpdated").textContent="ইন্টারনেট সংযোগ পেলে আবার চেষ্টা করবে";});
+})();
+</script>
 
 </body>
 
