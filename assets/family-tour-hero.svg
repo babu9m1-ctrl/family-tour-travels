@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#48c8ff"/><stop offset="1" stop-color="#d8f5ff"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#19b7d7"/><stop offset="1" stop-color="#0067a8"/></linearGradient></defs><rect width="1600" height="520" fill="url(#s)"/><circle cx="1340" cy="90" r="50" fill="#fff2ad"/><g fill="#fff" opacity=".8"><ellipse cx="230" cy="90" rx="120" ry="25"/><ellipse cx="290" cy="70" rx="70" ry="30"/><ellipse cx="1080" cy="80" rx="140" ry="25"/></g><path d="M0 250 Q250 220 500 255 T1000 250 T1600 250 V520 H0Z" fill="url(#w)"/><path d="M0 420 Q250 360 500 420 T1000 415 T1600 400 V520 H0Z" fill="#f4d18b" opacity=".8"/><g fill="#087b55"><path d="M0 270 Q40 155 100 260 Q145 145 200 265 Q245 160 300 275Z"/><path d="M1280 270 Q1330 150 1380 270 Q1430 150 1490 270 Q1540 160 1600 275Z"/></g><g stroke="#704321" stroke-width="13" fill="none"><path d="M95 280 Q115 195 145 125"/><path d="M1430 280 Q1440 200 1460 135"/></g><g fill="#087b55"><path d="M140 125 Q75 70 48 100 Q90 155 140 125 Q90 55 155 70 Q165 110 140 125 Q185 55 220 80 Q210 120 140 125Z"/><path d="M1460 135 Q1390 80 1370 108 Q1410 165 1460 135 Q1420 60 1480 75 Q1500 110 1460 135 Q1510 65 1550 95 Q1535 130 1460 135Z"/></g><g transform="translate(410 110) rotate(-8)"><path d="M0 28 L190 0 L152 25 L210 42 L206 52 L135 40 L95 70 L78 67 L105 35 L0 38Z" fill="#fff" stroke="#0755a5" stroke-width="4"/></g><g transform="translate(60 215)"><circle cx="95" cy="35" r="31" fill="#efc49a"/><path d="M60 35 Q95 -20 135 35Z" fill="#f2d38c"/><path d="M40 42 Q95 8 150 42 Q115 57 75 55Z" fill="#182c42"/><path d="M88 68 Q35 105 62 235 L160 235 Q185 130 120 68Z" fill="#f2a51d"/><path d="M80 90 L25 145 M125 90 L200 135" stroke="#efc49a" stroke-width="18" stroke-linecap="round"/><rect x="75" y="100" width="90" height="125" rx="24" fill="#d98212"/></g><g transform="translate(1180 145)"><rect width="210" height="145" rx="14" fill="#fff" transform="rotate(-8 105 72)"/><rect x="15" y="15" width="180" height="115" rx="8" fill="#58b45b" transform="rotate(-8 105 72)"/></g><g transform="translate(1370 290)"><rect width="190" height="145" rx="14" fill="#fff" transform="rotate(6 95 72)"/><rect x="13" y="13" width="164" height="119" rx="8" fill="#1aa5d5" transform="rotate(6 95 72)"/></g><text x="780" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="bold" fill="#064879">EXPLORE THE BEAUTY OF BANGLADESH</text><text x="780" y="250" text-anchor="middle" font-family="sans-serif" font-size="68" font-weight="bold" fill="#06469a">ফ্যামিলি ট্যুর এন্ড</text><text x="780" y="325" text-anchor="middle" font-family="sans-serif" font-size="72" font-weight="bold" fill="#e32636">ট্রাভেলস</text><text x="780" y="375" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#073b6d">সাথে থাকুক নতুন ভ্রমণের আনন্দ...</text><text x="530" y="425" font-family="sans-serif" font-size="23" font-weight="bold" fill="#064b79">✓ নিরাপদ ভ্রমণ</text><text x="720" y="425" font-family="sans-serif" font-size="23" font-weight="bold" fill="#064b79">✓ সাশ্রয়ী খরচ</text><text x="920" y="425" font-family="sans-serif" font-size="23" font-weight="bold" fill="#064b79">✓ সেরা সেবা</text><rect x="650" y="450" width="260" height="54" rx="27" fill="#e3222b"/><text x="780" y="486" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="bold" fill="#fff">এখনই বুকিং করুন ❯</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="নীল আকাশে উড়ন্ত যাত্রীবাহী বিমান">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9edcff"/><stop offset=".52" stop-color="#eaf7ff"/><stop offset="1" stop-color="#f8fcff"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcecf7"/></linearGradient>
+ <linearGradient id="plane" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#f1f6fb"/><stop offset="1" stop-color="#a9c0d3"/></linearGradient>
+ <linearGradient id="wing" x2="0" y2="1"><stop stop-color="#dce8f2"/><stop offset="1" stop-color="#829db4"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="600" fill="url(#sky)"/>
+<circle cx="1330" cy="110" r="78" fill="#fff5cf" opacity=".65" filter="url(#soft)"/>
+<g fill="url(#cloud)" opacity=".94">
+ <ellipse cx="90" cy="440" rx="240" ry="75"/><ellipse cx="250" cy="405" rx="180" ry="92"/><ellipse cx="440" cy="455" rx="240" ry="80"/>
+ <ellipse cx="1160" cy="490" rx="280" ry="95"/><ellipse cx="1430" cy="440" rx="250" ry="100"/><ellipse cx="1510" cy="530" rx="270" ry="80"/>
+ <ellipse cx="850" cy="555" rx="300" ry="70" opacity=".7"/>
+</g>
+<g transform="translate(520 90) rotate(-8 520 180)">
+ <ellipse cx="600" cy="285" rx="530" ry="32" fill="#4b789b" opacity=".16" filter="url(#shadow)"/>
+ <!-- far wing -->
+ <path d="M720 150 L1080 16 Q1115 4 1144 19 L1000 192 L816 220Z" fill="url(#wing)" stroke="#91a9bc" stroke-width="3"/>
+ <!-- tail fin -->
+ <path d="M95 160 L10 65 Q-4 48 16 46 L188 115 L238 175Z" fill="#1769a8" stroke="#0b568e" stroke-width="4"/>
+ <path d="M100 170 L-8 126 Q-26 117 -14 105 L178 125Z" fill="#eaf1f7" stroke="#9bb2c5" stroke-width="3"/>
+ <!-- fuselage -->
+ <path d="M70 178 Q130 130 290 124 L1040 160 Q1110 165 1152 192 Q1175 208 1142 220 Q1100 237 1030 236 L285 218 Q135 218 70 190 Q48 184 70 178Z" fill="url(#plane)" stroke="#829db4" stroke-width="3"/>
+ <path d="M104 187 Q175 166 305 169 L1082 197 Q1114 199 1135 208 Q1104 221 1067 220 L295 199 Q172 199 104 187Z" fill="#fff" opacity=".8"/>
+ <!-- cockpit -->
+ <path d="M1092 180 Q1132 185 1152 199 Q1140 208 1105 207 L1080 205Z" fill="#315a78"/>
+ <!-- windows -->
+ <g fill="#39789e" opacity=".9">
+  <rect x="300" y="164" width="16" height="8" rx="4"/><rect x="335" y="166" width="16" height="8" rx="4"/><rect x="370" y="167" width="16" height="8" rx="4"/><rect x="405" y="169" width="16" height="8" rx="4"/><rect x="440" y="170" width="16" height="8" rx="4"/><rect x="475" y="172" width="16" height="8" rx="4"/><rect x="510" y="173" width="16" height="8" rx="4"/><rect x="545" y="175" width="16" height="8" rx="4"/><rect x="580" y="176" width="16" height="8" rx="4"/><rect x="615" y="178" width="16" height="8" rx="4"/><rect x="650" y="179" width="16" height="8" rx="4"/><rect x="685" y="181" width="16" height="8" rx="4"/><rect x="720" y="182" width="16" height="8" rx="4"/><rect x="755" y="184" width="16" height="8" rx="4"/><rect x="790" y="185" width="16" height="8" rx="4"/><rect x="825" y="187" width="16" height="8" rx="4"/><rect x="860" y="188" width="16" height="8" rx="4"/><rect x="895" y="190" width="16" height="8" rx="4"/><rect x="930" y="191" width="16" height="8" rx="4"/><rect x="965" y="193" width="16" height="8" rx="4"/>
+ </g>
+ <!-- near wing -->
+ <path d="M590 204 L300 470 Q276 493 308 500 L520 467 L865 229 L810 211Z" fill="url(#wing)" stroke="#819db4" stroke-width="4"/>
+ <path d="M600 213 L357 445 L510 430 L810 222Z" fill="#f7fbff" opacity=".65"/>
+ <!-- engines -->
+ <g>
+  <path d="M560 217 Q570 196 606 201 L665 204 Q687 208 689 228 L678 248 Q664 262 630 253 L575 244 Q552 239 560 217Z" fill="#d9e5ee" stroke="#819caf" stroke-width="4"/>
+  <ellipse cx="575" cy="224" rx="17" ry="24" fill="#5d7489"/><ellipse cx="575" cy="224" rx="9" ry="16" fill="#263f55"/>
+  <path d="M820 226 Q830 205 864 210 L919 214 Q943 219 942 239 L931 256 Q918 269 883 260 L836 251 Q812 246 820 226Z" fill="#d9e5ee" stroke="#819caf" stroke-width="4"/>
+  <ellipse cx="835" cy="233" rx="16" ry="23" fill="#5d7489"/><ellipse cx="835" cy="233" rx="8" ry="15" fill="#263f55"/>
+ </g>
+ <path d="M285 209 Q180 207 108 190" fill="none" stroke="#1769a8" stroke-width="8"/>
+ <path d="M285 211 Q185 211 125 195" fill="none" stroke="#e34d54" stroke-width="4"/>
+</g>
+<g fill="#fff" opacity=".75"><ellipse cx="190" cy="130" rx="110" ry="27"/><ellipse cx="245" cy="112" rx="70" ry="35"/><ellipse cx="340" cy="145" rx="100" ry="24"/></g>
+</svg>
