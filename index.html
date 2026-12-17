@@ -2646,6 +2646,43 @@ section{border-radius:18px!important}
  .ft-hero-copy{max-width:82%!important}
 }
 </style>
+
+<style id="bd-news-ticker-final-visibility-fix">
+#bdNewsTicker.bd-news-ticker{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;min-height:46px!important;overflow:hidden!important;
+ align-items:center!important;background:#073f70!important;color:#fff!important;
+}
+#bdNewsTicker .bd-news-label{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ min-height:46px!important;padding:0 13px!important;background:#d93636!important;
+ color:#fff!important;font-size:13px!important;font-weight:900!important;
+}
+#bdNewsTicker .bd-news-window{
+ display:block!important;visibility:visible!important;flex:1 1 auto!important;
+ min-width:0!important;height:46px!important;overflow:hidden!important;
+ background:#073f70!important;
+}
+#bdNewsTicker .bd-news-track{
+ display:flex!important;visibility:visible!important;align-items:center!important;
+ flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;
+ height:46px!important;gap:0!important;animation:bdNewsScroll 55s linear infinite!important;
+}
+#bdNewsTicker .bd-news-item{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ height:46px!important;padding:0 22px!important;color:#fff!important;
+ font-size:13px!important;font-weight:700!important;line-height:46px!important;
+ white-space:nowrap!important;text-decoration:none!important;
+}
+#bdNewsTicker .bd-news-item:before{content:"◆";color:#ffd45c;margin-right:9px;font-size:10px}
+#bdNewsTicker .bd-news-all{display:none!important}
+@keyframes bdNewsScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){
+ #bdNewsTicker .bd-news-label{padding:0 9px!important;font-size:11px!important}
+ #bdNewsTicker .bd-news-item{padding:0 15px!important;font-size:12px!important}
+}
+</style>
+
 </body>
 
 
