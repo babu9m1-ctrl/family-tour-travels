@@ -2056,48 +2056,46 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
 <script id="bdNewsTickerScript">
 (function(){
   function startNewsTicker(){
-  var track=document.getElementById('bdNewsTrack');
-  if(!track||!window.supabaseClientForNews)return;
-  var client=window.supabaseClientForNews;
-  var lastItems=[];
-  function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
-  function animate(){
-    var original=track.innerHTML;
-    if(!original)return;
-    track.innerHTML=original+original;
-    track.style.animation='none';
-    track.offsetHeight;
-    track.style.animation='bdNewsScroll 120s linear infinite';
-  }
-  function render(items){
-    if(!items||!items.length)return;
-    var html='';
-    for(var i=0;i<items.length;i++){
-      var link=String(items[i].link||'');
-      if(!/^https?:\\/\\//i.test(link))continue;
-      html+='<a class="bd-news-item" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(items[i].title)+' <small>— '+esc(items[i].source)+'</small></a>';
+    var track=document.getElementById('bdNewsTrack');
+    if(!track||!window.supabaseClientForNews)return;
+    var client=window.supabaseClientForNews;
+    var lastItems=[];
+    var busy=false;
+    function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+    function render(items){
+      var html='';
+      items.forEach(function(item){
+        var link=String(item.link||'');
+        var title=String(item.title||'').trim();
+        if(!title||!/^https?:\/\//i.test(link))return;
+        html+='<a class="bd-news-item" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+' <small>— '+esc(item.source||'সংবাদ')+'</small></a>';
+      });
+      if(!html)return false;
+      track.style.animation='none';
+      track.innerHTML=html+html;
+      track.offsetHeight;
+      track.style.animation='bdNewsScroll 120s linear infinite';
+      return true;
     }
-    if(!html)return;
-    track.innerHTML=html;
-    animate();
-  }
-  async function refresh(){
-    try{
-      var result=await client.functions.invoke('get-bd-news',{body:{}});
-      if(result.error)throw result.error;
-      var items=result.data&&Array.isArray(result.data.items)?result.data.items:[];
-      if(items.length){lastItems=items;render(items);}
-      else if(!lastItems.length){track.innerHTML='<span class="bd-news-item bd-news-loading">এই মুহূর্তে নতুন খবর পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা হবে।</span>';}
-    }catch(error){
-      console.warn('News update unavailable:',error);
-      if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">নিউজ আপডেট সাময়িকভাবে বন্ধ। আবার চেষ্টা করা হচ্ছে...</span>';
+    async function refresh(){
+      if(busy)return;
+      busy=true;
+      try{
+        var result=await client.functions.invoke('get-bd-news',{body:{}});
+        if(result.error)throw result.error;
+        var items=result.data&&Array.isArray(result.data.items)?result.data.items:[];
+        if(items.length&&render(items))lastItems=items;
+        else if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">বাংলাদেশের সর্বশেষ খবর সংগ্রহ করা হচ্ছে—কিছুক্ষণ পর আবার চেষ্টা হবে।</span>';
+      }catch(error){
+        console.warn('Family Tour news feed:',error);
+        if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">নিউজ ফিডে সাময়িক সমস্যা—স্বয়ংক্রিয়ভাবে আবার চেষ্টা করা হচ্ছে।</span>';
+      }finally{busy=false;}
     }
+    refresh();
+    window.setInterval(refresh,2*60*1000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
   }
-  refresh();
-  window.setInterval(refresh,5*60*1000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
-  }
-  if(window.supabaseClientForNews) startNewsTicker();
+  if(window.supabaseClientForNews)startNewsTicker();
   else window.addEventListener('family-news-client-ready',startNewsTicker,{once:true});
 })();
 </script>
