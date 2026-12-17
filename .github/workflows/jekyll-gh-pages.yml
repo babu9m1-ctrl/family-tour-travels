@@ -1,4 +1,4 @@
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
+# Family Tour & Travels: build and publish the complete static website and social preview assets
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
