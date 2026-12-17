@@ -1412,7 +1412,7 @@ section>h2:after{display:none!important}
 </section>
 <section class="bd-news-ticker" id="bdNewsTicker" aria-label="বাংলাদেশের সর্বশেষ খবর">
   <div class="bd-news-label"><span class="bd-news-live-dot"></span> ব্রেকিং নিউজ</div>
-  <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><span class="bd-news-item bd-news-loading">বাংলাদেশের সর্বশেষ খবর সংগ্রহ করা হচ্ছে...</span></div></div>
+  <div class="bd-news-window"><div class="bd-news-track" id="bdNewsTrack"><a class="bd-news-item" href="https://news.google.com/topstories?hl=bn&gl=BD&ceid=BD:bn" target="_blank" rel="noopener">বাংলাদেশের সর্বশেষ খবর দেখুন</a><a class="bd-news-item" href="https://www.prothomalo.com/" target="_blank" rel="noopener">প্রথম আলো — সর্বশেষ সংবাদ</a><a class="bd-news-item" href="https://www.jugantor.com/" target="_blank" rel="noopener">যুগান্তর — সর্বশেষ সংবাদ</a></div></div>
   <div class="bd-news-all" aria-label="স্বয়ংক্রিয় সংবাদ আপডেট">লাইভ আপডেট</div>
 </section>
 <!-- Main promotional hero banner removed at the user's request. -->
@@ -2346,10 +2346,10 @@ header.site-brand-header .visit-counter strong{color:#126b9d!important}
         var payload=result.data||{};
         var items=Array.isArray(payload.items)?payload.items:(Array.isArray(payload)?payload:[]);
         if(items.length&&render(items))lastItems=items;
-        else if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">এই মুহূর্তে নতুন খবর পাওয়া যাচ্ছে না—কিছুক্ষণ পর আবার চেষ্টা হবে।</span>';
+        else if(!lastItems.length)track.innerHTML='<a class="bd-news-item" href="https://news.google.com/topstories?hl=bn&gl=BD&ceid=BD:bn" target="_blank" rel="noopener">বাংলাদেশের সর্বশেষ খবর Google News-এ পড়ুন</a><a class="bd-news-item" href="https://www.prothomalo.com/" target="_blank" rel="noopener">প্রথম আলো — সর্বশেষ সংবাদ</a><a class="bd-news-item" href="https://www.jugantor.com/" target="_blank" rel="noopener">যুগান্তর — সর্বশেষ সংবাদ</a>';
       }catch(error){
         console.warn('Family Tour news feed:',error);
-        if(!lastItems.length)track.innerHTML='<span class="bd-news-item bd-news-loading">নিউজ সংযোগে সাময়িক সমস্যা—স্বয়ংক্রিয়ভাবে আবার চেষ্টা করা হচ্ছে।</span>';
+        if(!lastItems.length)track.innerHTML='<a class="bd-news-item" href="https://news.google.com/topstories?hl=bn&gl=BD&ceid=BD:bn" target="_blank" rel="noopener">বাংলাদেশের সর্বশেষ খবর Google News-এ পড়ুন</a><a class="bd-news-item" href="https://www.prothomalo.com/" target="_blank" rel="noopener">প্রথম আলো — সর্বশেষ সংবাদ</a><a class="bd-news-item" href="https://www.jugantor.com/" target="_blank" rel="noopener">যুগান্তর — সর্বশেষ সংবাদ</a>';
       }finally{busy=false;}
     }
     refresh();
