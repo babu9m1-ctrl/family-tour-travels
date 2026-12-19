@@ -2780,6 +2780,29 @@ section{border-radius:18px!important}
 }
 </style>
 
+<style id="family-tour-visible-mountain-hero">
+/* Final hero override: make the mountain landscape clearly visible */
+section.ft-hero{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:470px!important;padding:clamp(45px,7vw,88px) clamp(20px,7vw,105px)!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ background-color:#315b78!important;
+ background-image:linear-gradient(90deg,rgba(4,35,65,.76) 0%,rgba(4,45,75,.48) 43%,rgba(4,45,75,.05) 78%),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90")!important;
+ background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;
+}
+section.ft-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(0deg,rgba(3,29,52,.24),transparent 60%)!important;pointer-events:none!important}
+section.ft-hero .ft-hero-copy{position:relative!important;z-index:2!important;width:min(100%,760px)!important;max-width:760px!important;text-align:left!important}
+section.ft-hero .ft-hero-kicker{background:rgba(5,61,105,.72)!important;color:#fff!important;border:1px solid #ffffff8c!important}
+section.ft-hero .ft-hero-copy h2{color:#fff!important;text-shadow:0 3px 18px #001d3c!important}
+section.ft-hero .ft-hero-copy h2 em{color:#ffdc75!important}
+section.ft-hero .ft-hero-copy p{color:#fff!important;text-shadow:0 2px 10px #001d3c!important}
+section.ft-hero .ft-hero-cta{background:linear-gradient(110deg,#ffdc35,#ffae00)!important;color:#17324e!important}
+@media(max-width:700px){
+ section.ft-hero{min-height:380px!important;padding:42px 19px!important;background-image:linear-gradient(90deg,rgba(4,35,65,.72),rgba(4,45,75,.28)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85")!important;background-position:center 48%!important}
+ section.ft-hero .ft-hero-copy{width:100%!important}
+ section.ft-hero .ft-hero-copy h2{font-size:clamp(34px,9vw,49px)!important}
+}
+</style>
 </body>
 
 
