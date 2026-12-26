@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
 <title id="title">ফ্যামিলি ট্যুর এন্ড ট্রাভেলস</title><desc id="desc">সমুদ্রের ঢেউ, সূর্য ও নারকেল গাছসহ ভ্রমণ প্রতিষ্ঠানের লোগো</desc>
-<defs>
+<rect width="1200" height="330" fill="#ffffff"/><defs>
  <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39b9e8"/><stop offset="1" stop-color="#075ca7"/></linearGradient>
  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe77c"/><stop offset="1" stop-color="#ffae32"/></linearGradient>
  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#073b83"/><stop offset="1" stop-color="#1689c8"/></linearGradient>
