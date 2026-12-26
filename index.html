@@ -1545,6 +1545,16 @@ section.ft-hero .ft-hero-copy h2{color:#fff!important;text-shadow:0 3px 22px rgb
 @media(max-width:700px){section.ft-hero>video.ft-ocean-wave-video{object-position:center center!important}}
 </style>
 
+
+<style id="family-ocean-final-fix-20261226">
+section.ft-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background-color:#087d91!important;background-image:url("https://images.pexels.com/videos/30886101/4k-beach-waves-4k-drone-abstract-beauty-access-to-the-beach-30886101.jpeg?auto=compress&dpr=1&h=750&w=1260")!important;background-position:center!important;background-size:cover!important}
+section.ft-hero>video.ft-ocean-wave-video{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;background:transparent!important}
+section.ft-hero::before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;display:block!important;background:linear-gradient(180deg,rgba(0,35,55,.22),rgba(0,55,75,.05) 45%,rgba(0,35,55,.35))!important;pointer-events:none!important}
+section.ft-hero>.ft-hero-copy,section.ft-hero>.ft-price-stamp,section.ft-hero>.ft-hero-destinations,section.ft-hero>.ft-reference-booking,section.ft-hero>.ft-hero-signoff{position:relative!important;z-index:2!important}
+section.ft-hero .ft-hero-copy h2{color:#fff!important;text-shadow:0 3px 22px rgba(0,24,44,.8)!important}
+@media(max-width:700px){section.ft-hero>video.ft-ocean-wave-video{object-position:center!important}}
+</style>
+
 </head>
 <body>
 <div class="ft-info-bar">
@@ -2998,6 +3008,20 @@ section#reviews,section#destinations,section#gallery,section#about,section#ticke
  v.addEventListener('canplay',start,{once:true});
  document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)start();});
  start();
+})();
+</script>
+
+
+<script id="family-ocean-final-video-script">
+(function(){
+ var v=document.getElementById('family-ocean-wave-video-20261226');
+ if(!v)return;
+ v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+ function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+ v.addEventListener('canplay',play);
+ v.addEventListener('error',function(){v.style.display='none';});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)play();});
+ play();
 })();
 </script>
 
