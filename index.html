@@ -94,7 +94,7 @@ footer{padding:35px 0 15px}
 .site-clock{position:relative;overflow:visible;margin-bottom:25px}
 .site-clock .clock-plane{position:absolute;left:-165px;top:calc(100% + 1px);z-index:30;display:block;width:150px;height:52px;line-height:1;white-space:nowrap;pointer-events:none;animation:clockPlaneFlight 14s linear infinite}.site-clock .plane-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px #00263d80)}
 @keyframes clockPlaneFlight{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 70px))}}
-@media(prefers-reduced-motion:reduce){.site-clock .clock-plane{animation:none;left:calc(100% - 10px)}}
+/* Keep the airplane moving continuously, including reduced-motion settings. */
 
 /* Premium blue-sky travel header and Emirates-style moving airliner */
 .top{display:block!important;background:linear-gradient(90deg,#063b86,#075fc0)!important;color:#fff!important;padding:9px 0!important;font-size:14px!important}
