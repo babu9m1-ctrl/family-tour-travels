@@ -1682,18 +1682,18 @@ section.ft-hero>.ft-hero-copy,section.ft-hero>.ft-price-stamp,section.ft-hero>.f
 
  <div class="ft-booking-widget" aria-label="ভ্রমণ ও থাকার ব্যবস্থা খুঁজুন">
   <div class="ft-booking-tabs" role="tablist" aria-label="সেবার ধরন">
-   <button type="button" class="ft-book-tab active" data-kind="হোটেল" aria-selected="true">▦<span>হোটেল</span></button>
+   <button type="button" class="ft-book-tab active" data-kind="হোটেল" aria-selected="true">▦<span>হোটেল বুকিং</span></button>
    <button type="button" class="ft-book-tab" data-kind="ফ্লাইট" aria-selected="false">✈<span>ফ্লাইট</span></button>
    <button type="button" class="ft-book-tab" data-kind="শিপ" aria-selected="false">≋<span>শিপ</span></button>
    <button type="button" class="ft-book-tab" data-kind="ট্যুর" aria-selected="false">♧<span>ট্যুর</span></button>
   </div>
   <div class="ft-booking-fields">
-   <label class="ft-book-destination"><small>গন্তব্য</small><input id="ftBookPlace" type="text" placeholder="গন্তব্য নির্বাচন করুন"></label>
+   <label class="ft-book-destination"><small id="ftPlaceLabel">শহর / হোটেলের নাম</small><input id="ftBookPlace" type="text" placeholder="যেমন: কক্সবাজার বা হোটেলের নাম"></label>
    <label><small id="ftStartLabel">চেক-ইন</small><input id="ftBookStart" type="date"></label>
    <label><small id="ftEndLabel">চেক-আউট</small><input id="ftBookEnd" type="date"></label>
-   <label class="ft-book-guests"><small>যাত্রী / রুম</small><select id="ftBookGuests"><option>২ জন প্রাপ্তবয়স্ক · ১টি রুম</option><option>১ জন</option><option>৩ জন</option><option>৪ জন</option><option>৫ জন বা বেশি</option></select></label>
+   <label class="ft-book-guests"><small id="ftGuestsLabel">অতিথি ও রুম</small><select id="ftBookGuests"><option>২ জন প্রাপ্তবয়স্ক · ১টি রুম</option><option>১ জন প্রাপ্তবয়স্ক · ১টি রুম</option><option>৩ জন প্রাপ্তবয়স্ক · ১টি রুম</option><option>৪ জন প্রাপ্তবয়স্ক · ২টি রুম</option><option>৫ জন বা বেশি · একাধিক রুম</option></select></label>
    <button type="button" class="ft-book-submit" id="ftBookSubmit">⌕　হোটেল খুঁজুন</button>
-   <p class="ft-book-note">আপনার পছন্দের তথ্য পাঠান—আমাদের টিম যোগাযোগ করে বুকিং নিশ্চিত করবে।</p>
+   <p class="ft-book-note">হোটেলের বুকিং অনুরোধ WhatsApp-এ পাঠান। হোটেলের রুম খালি থাকা ও ভাড়া যাচাই করে আমাদের টিম বুকিং নিশ্চিত করবে।</p>
   </div>
  </div>
 </section>
@@ -3170,8 +3170,9 @@ section.ft-hero .ft-hero-copy p{color:#fff!important;text-shadow:0 2px 10px #001
   const start=document.getElementById('ftBookStart').value;
   const end=document.getElementById('ftBookEnd').value;
   const guests=document.getElementById('ftBookGuests').value;
-  if(!place||!start){alert('অনুগ্রহ করে গন্তব্য ও যাত্রার তারিখ দিন।');return;}
-  const msg='আসসালামু আলাইকুম, Family Tour & Travels। আমি '+kind+' বুকিং সম্পর্কে জানতে চাই। গন্তব্য: '+place+'; যাত্রার তারিখ: '+start+'; ফেরার/চেক-আউট: '+(end||'জানানো হয়নি')+'; যাত্রী/রুম: '+guests;
+  if(!place||!start){alert('অনুগ্রহ করে শহর/হোটেলের নাম এবং চেক-ইন/যাত্রার তারিখ দিন।');return;}
+  if(kind==='হোটেল'&&(!end||end<=start)){alert('হোটেল বুকিংয়ের জন্য চেক-আউটের তারিখ চেক-ইন তারিখের পরের দিন বা তার পরে দিন।');return;}
+  const msg='আসসালামু আলাইকুম, Family Tour & Travels। আমি '+kind+' বুকিংয়ের অনুরোধ করতে চাই। '+(kind==='হোটেল'?'শহর/হোটেল: ':'গন্তব্য: ')+place+'; '+(kind==='হোটেল'?'চেক-ইন: ':'যাত্রার তারিখ: ')+start+'; '+(kind==='হোটেল'?'চেক-আউট: ':'ফেরার তারিখ: ')+(end||'জানানো হয়নি')+'; '+(kind==='হোটেল'?'অতিথি/রুম: ':'যাত্রী: ')+guests+'. অনুগ্রহ করে ভাড়া ও খালি থাকার তথ্য জানাবেন।';
   window.open('https://wa.me/8801708000018?text='+encodeURIComponent(msg),'_blank','noopener');
  });
 })();
