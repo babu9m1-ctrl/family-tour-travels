@@ -34,7 +34,7 @@
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://kjrdvxnssrqvlbjmwvag.supabase.co','sb_publishable_XmKNviFd-m9noSSn7DJj0A_iEMWpP7j');
-const email='babu9m1@gmail.com', msg=document.getElementById('msg'), btn=document.getElementById('loginBtn');
+const email='babu9m1@gmail.com', msg=document.getElementById('msg'), btn=document.getElementById('loginBtn');\nlet recoveryMode=new URLSearchParams(location.search).get('mode')==='reset';\nfunction showRecovery(){recoveryMode=true;document.querySelector('.sub').textContent='নতুন পাসওয়ার্ড সেট করুন';btn.textContent='নতুন পাসওয়ার্ড সংরক্ষণ করুন';say('নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৮ অক্ষর)।');}\nsupabase.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')showRecovery();});
 function say(t){msg.textContent=t;msg.style.display='block'}
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();btn.disabled=true;btn.textContent='যাচাই হচ্ছে…';msg.style.display='none';
@@ -46,7 +46,7 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
   const check=await supabase.rpc('is_site_admin');
   if(check.error)throw check.error;
   if(check.data!==true)throw new Error('এই ইমেইলে অ্যাডমিন অনুমতি পাওয়া যায়নি।');
-  location.href='./index.html#adminPanel';
+  location.href='./admin-dashboard.html';
  }catch(err){say('লগইন হয়নি: '+(err.message||'আবার চেষ্টা করুন।'));btn.disabled=false;btn.textContent='লগইন করুন'}
 });
 document.getElementById('forgot').addEventListener('click',async e=>{
