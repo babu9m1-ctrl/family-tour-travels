@@ -1535,6 +1535,16 @@ section.ft-hero>.ft-hero-copy,section.ft-hero>.ft-price-stamp,section.ft-hero>.f
 @media(prefers-reduced-motion:reduce){section.ft-hero>.ft-ocean-wave-video{display:none!important}}
 </style>
 
+
+<style id="family-ocean-video-autoplay-fix">
+section.ft-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#087d91!important}
+section.ft-hero>video.ft-ocean-wave-video{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;object-fit:cover!important;object-position:center center!important;opacity:1!important;visibility:visible!important}
+section.ft-hero::before{z-index:1!important;background:linear-gradient(180deg,rgba(0,35,55,.24),rgba(0,55,75,.06) 44%,rgba(0,35,55,.35))!important}
+section.ft-hero>.ft-hero-copy,section.ft-hero>.ft-price-stamp,section.ft-hero>.ft-hero-destinations,section.ft-hero>.ft-reference-booking,section.ft-hero>.ft-hero-signoff{position:relative!important;z-index:2!important}
+section.ft-hero .ft-hero-copy h2{color:#fff!important;text-shadow:0 3px 22px rgba(0,24,44,.8)!important}
+@media(max-width:700px){section.ft-hero>video.ft-ocean-wave-video{object-position:center center!important}}
+</style>
+
 </head>
 <body>
 <div class="ft-info-bar">
@@ -1549,7 +1559,7 @@ section.ft-hero>.ft-hero-copy,section.ft-hero>.ft-price-stamp,section.ft-hero>.f
  </nav>
 </header>
 <section class="ft-hero" aria-label="Family Tour and Travels">
- <video id="family-ocean-wave-video-20261226" class="ft-ocean-wave-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80" aria-hidden="true">
+ <video id="family-ocean-wave-video-20261226" class="ft-ocean-wave-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1800&q=80" aria-hidden="true">
   <source src="https://videos.pexels.com/video-files/30886101/30886101-hd_1920_1080_30fps.mp4" type="video/mp4">
  </video>
  <div class="ft-hero-copy"><span class="ft-hero-kicker">Explore The Beauty Of Bangladesh</span><h2>ফ্যামিলি ট্যুর <em>এন্ড ট্রাভেলস</em></h2><p>সাথে থাকুক নতুন ভ্রমণের আনন্দ...</p><a class="ft-hero-cta" href="#tourPackages">এখনই বুকিং করুন →</a></div>
@@ -2976,6 +2986,20 @@ section#reviews,section#destinations,section#gallery,section#about,section#ticke
  .sv-newsletter a{margin-left:0!important}
 }
 </style>
+
+
+<script id="family-ocean-video-autoplay-fix">
+(function(){
+ var v=document.getElementById('family-ocean-wave-video-20261226');
+ if(!v) return;
+ v.muted=true; v.defaultMuted=true; v.playsInline=true;
+ var start=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};
+ v.addEventListener('loadeddata',start,{once:true});
+ v.addEventListener('canplay',start,{once:true});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&v.paused)start();});
+ start();
+})();
+</script>
 
 </body>
 
