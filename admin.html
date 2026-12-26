@@ -39,6 +39,7 @@ function say(t){msg.textContent=t;msg.style.display='block'}
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();btn.disabled=true;btn.textContent='যাচাই হচ্ছে…';msg.style.display='none';
  try{
+  if(recoveryMode){const newPassword=document.getElementById('password').value;if(newPassword.length<8)throw new Error('পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');const {error}=await supabase.auth.updateUser({password:newPassword});if(error)throw error;say('নতুন পাসওয়ার্ড সংরক্ষণ হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।');await supabase.auth.signOut();recoveryMode=false;document.querySelector('.sub').textContent='ফ্যামিলি ট্যুর এন্ড ট্রাভেলস';btn.disabled=false;btn.textContent='লগইন করুন';return;}
   const {error}=await supabase.auth.signInWithPassword({email,password:document.getElementById('password').value});
   if(error)throw error;
   const claim=await supabase.rpc('claim_initial_admin');
